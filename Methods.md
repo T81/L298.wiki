@@ -118,20 +118,39 @@ In case the motor is accelerating or braking, then it returns the current speed 
 ## Acceleration functionality
 Enabled by default.
 
-Disable by commenting out the definition in L298.h header file.
+Disable by commenting out the definition in **L298.h** header file.
 ```
 // comment out the following line to disable "ACCELERATION" functions
 #define ACCELERATION_FUNCTIONS
 ```
-#### Note: `update()` method should run periodically in `main()` loop if acceleration functions are enabled. Make sure your code is non blocking for smooth operation. In extreme circumstances it can be called multiple times in a loop.
+#### Note: `update()` method should run periodically in the `void loop()` if acceleration functions are enabled. Make sure your code is non blocking for smooth operation. It can be called multiple times in a loop if needed (rare).
 
 ### `void update()`
 Responsible for the transition of speed between current speed and desired speed, set by `setSpeed` method, in the time-frame set by `setAccelerationTime` method
+```
+void loop() {
+// maybe other code
+
+motor.update();
+
+// other code
+}
+```
 
 ### `setAccelerationTime(unsigned long milliSeconds)`
 Sets the transition time between the current speed and the desired speed, set by calling `setSpeed()` method, in milliseconds.
 
+`motor.setAccelerationTime(5000);`
 
+### bool isAccelerating()
+Returns true if motor is accelerating
+
+`motor.isAccelerating();`
+
+### bool isBraking()
+Returns true if motor is decelerating
+
+`motor.isBraking();`
 
 
 
