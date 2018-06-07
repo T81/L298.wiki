@@ -83,6 +83,11 @@ It accepts values between **0 - 255** mapped to **0% - 100%**, respectively.
 
 `motor.setSpeed(127); // set motor speed to 50%`
 
+Functionality of `setSpeed `method is expanded
+- if [acceleration functions](https://github.com/T81/L298/wiki/Methods/_edit#setspeedunsigned-char-speed) are enabled
+- if limiting functions are enabled
+
+
 ### void setDirection(bool direction)
 `direction` parameter accepts the following: `CW`, `CCW`, `FORWARD`, `BACKWARDS`, `UP`, `DOWN`, `LEFT`, `RIGHT`
 
@@ -116,7 +121,7 @@ Returns the last speed that has been set by `setSpeed()` method.
 In case the motor is accelerating or braking, then it returns the current speed of the motor which is the speed of the motor at the time the method is called.
 
 ## Acceleration functionality
-Enabled by default.
+**Enabled by default.**
 
 Disable by commenting out the definition in **L298.h** header file.
 ```
@@ -136,6 +141,8 @@ motor.update();
 // other code
 }
 ```
+### `setSpeed(unsigned char speed)`
+Additional to the [basic functionality](https://github.com/T81/L298/wiki/Methods#void-setspeedunsigned-char-speed), when called it computes the slope (dV/dt) for the transition from current speed to `speed` in time set by `setAccelerationTime `method
 
 ### `setAccelerationTime(unsigned long milliSeconds)`
 Sets the transition time between the current speed and the desired speed, set by calling `setSpeed()` method, in milliseconds.
@@ -152,5 +159,13 @@ Returns true if motor is decelerating
 
 `motor.isBraking();`
 
+## Limiting functionality
+Enabled by default.
 
+Disable by commenting out the definition in **L298.h** header file.
+```
+// comment out the following line to disable "LIMITING" functions
+#define LIMITING_FUNCTIONS
+```
+#### Note: `update()` method should run periodically in the `void loop()` if acceleration functions are enabled. Make sure your code is non blocking for smooth operation. It can be called multiple times in a loop if needed (rare).
 
