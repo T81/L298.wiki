@@ -68,7 +68,7 @@ motor.brake(OFF); // releases motor brake
 ```
 
 ### `void coast()`
-It allows the motor to coast and **sets** the **COAST** status flag, returned by [`isCoasting()`](https://github.com/T81/L298/wiki/Methods#bool-iscoasting) method.
+It allows the motor to coast and **sets** the `COAST` status flag, returned by [`isCoasting()`](https://github.com/T81/L298/wiki/Methods#bool-iscoasting) method.
 
 Coast is described in the datasheet as **Free Running Motor Stop**
 
@@ -91,9 +91,11 @@ Functionality of `setSpeed `method is expanded
 - if [acceleration functions](https://github.com/T81/L298/wiki/Methods#setspeedunsigned-char-speed) are enabled
 - if limiting functions are enabled
 
-
 ### `void setDirection(bool direction)`
-`direction` parameter accepts the following: `CW`, `CCW`, `FORWARD`, `BACKWARDS`, `UP`, `DOWN`, `LEFT`, `RIGHT`
+`direction` parameter accepts the following literals: `CW`, `CCW`, `FORWARD`, `BACKWARDS`, `UP`, `DOWN`, `LEFT`, `RIGHT`
+
+Sets the `DIRECTION` status flag in case of  `CCW`, `FORWARD`, `UP` or `RIGHT`
+Clears the `DIRECTION`status flag in case of `CW`, `BACKWARDS`, `DOWN` or `LEFT`
 
 ```
 motorX.setDirection(FORWARD);
@@ -107,17 +109,17 @@ Returns `true `if direction is set either to `CCW`, `FORWARD`, `UP `or `RIGHT`
 Returns `false` if direction is set either to `CW`, `BACKWARDS`, `DOWN` or `LEFT`
 
 ### `bool isRunning()`
-Returns `true` if motor is running
+Returns `true` if motor is running, `false` otherwise.
 
 ### `bool isCoasting()`
-Returns `true` if motor is coasting
+Returns `true` if motor is coasting, `false` on all other cases.
 
 ### `bool isBrakeOn()`
 Returns `true` if motor brake has been engaged
 
-Returns false if motor brake has been released.
+Returns `false` if motor brake has been released
 
-Note that if brake has been engaged, user must release the brake first, by calling the `brake()` method with parameter `OFF`, in order to run the motor again.
+Note that if brake has been engaged, user must release the brake first, by calling the [`brake(bool state)`](https://github.com/T81/L298/wiki/Methods#void-brakebool-state) method with parameter `OFF`, in order to run the motor again.
 
 ### `unsigned char getSpeed()`
 Returns the last speed that has been set by `setSpeed()` method.
