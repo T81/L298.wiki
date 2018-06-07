@@ -119,7 +119,7 @@ Returns `true` if motor brake has been engaged
 
 Returns `false` if motor brake has been released
 
-Note that if brake has been engaged, user must release the brake first, by calling the [`brake(bool state)`](https://github.com/T81/L298/wiki/Methods#void-brakebool-state) method with parameter `OFF`, in order to run the motor again.
+**If brake has been engaged, user must release the brake first, by calling the [`brake(bool state)`](https://github.com/T81/L298/wiki/Methods#void-brakebool-state) method with parameter `OFF`, in order to restore the motor functionality.**
 
 ### `unsigned char getSpeed()`
 Returns the last speed that has been set by `setSpeed()` method.
@@ -134,10 +134,10 @@ Disable by commenting out the definition in **L298.h** header file.
 // comment out the following line to disable "ACCELERATION" functions
 #define ACCELERATION_FUNCTIONS
 ```
-#### Note: `update()` method should run periodically in the `void loop()` if acceleration functions are enabled. Make sure your code is non blocking for smooth operation. It can be called multiple times in a loop if needed (rare).
+**The `update()` method should run periodically in the `void loop()` if acceleration functions are enabled. Make sure your code is non blocking for smooth operation. It can be called multiple times in `void loop()` if needed.**
 
 ### `void update()`
-Responsible for the transition of speed between current speed and desired speed, set by `setSpeed` method, in the time-frame set by `setAccelerationTime` method
+Responsible for the transition of speed between current speed and desired speed, set by [`setSpeed(unsigned char speed)`](https://github.com/T81/L298/wiki/Methods#void-setspeedunsigned-char-speed) method, in the time-frame set by [`setAccelerationTime(unsigned long milliSeconds)`](https://github.com/T81/L298/wiki/Methods#setaccelerationtimeunsigned-long-milliseconds) method
 ```
 void loop() {
 // maybe other code
@@ -147,10 +147,10 @@ motor.update();
 // other code
 }
 ```
-### `setSpeed(unsigned char speed)` (extension of basic functionality)
-Computes the slope (dV/dt) for the transition from current speed to selected `speed`, in time (ms) set by `setAccelerationTime `method. This is used by update method for setting the 
+### `setSpeed(unsigned char speed)` (extends the [basic](https://github.com/T81/L298/wiki/Methods#void-setspeedunsigned-char-speed) functionality)
+Computes the slope (dV/dt) for the transition from current speed to selected `speed`, in time (ms) set by `setAccelerationTime `method. This slope then is used by the [`update()`](https://github.com/T81/L298/wiki/Methods#void-update) method, responsible for the speed transition. 
 
-Same functionality as the [basic](https://github.com/T81/L298/wiki/Methods#void-setspeedunsigned-char-speed), if setAccelerationTime(0) is called.
+Calling [`setAccelerationTime(unsigned long milliSeconds)`](setAccelerationTime(unsigned long milliSeconds)) with parameter `milliSeconds` set to **0**, reverts functionality back to [basic](https://github.com/T81/L298/wiki/Methods#void-setspeedunsigned-char-speed).
 
 Additional to the , when called it computes the slope (dV/dt) for the transition from current speed to `speed` in time set by `setAccelerationTime `method. This is used by update method for setting the 
 
