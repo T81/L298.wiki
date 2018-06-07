@@ -55,7 +55,7 @@ for (int thisMotor = 0; thisMotor < numberOfMotors; thisMotor++) {
 ```
 
 ## Basic functionality
-### void brake(bool state)
+### `void brake(bool state)`
 If state is `ON` the motor brakes and the **MOTOR_BRAKE** flag is set.
 
 In this case. every other command is **discarded** unless user explicitly calls the function with the `OFF` parameter.
@@ -67,7 +67,7 @@ motor.brake(ON);  // engages motor brake
 motor.brake(OFF); // releases motor brake
 ```
 
-### void coast()
+### `void coast()`
 It allows the motor to coast.
 
 Coast is described in the datasheet as **Free Running Motor Stop**
@@ -76,10 +76,14 @@ Motor **brake** should be **OFF** in order to **coast**.
 
 `motor.coast();`
 
-### void setSpeed(unsigned char speed)
+### `void setSpeed(unsigned char speed)`
 `speed` parameter sets the speed of of the motor by changing the duty cycle of `enable` pin.
 
-It accepts values between **0 - 255** mapped to **0% - 100%**, respectively.
+It accepts values between **0 - 255**, mapped to **0% - 100%** speed, respectively.
+
+Sets the `RUNNING` status flag if `speed` > 0
+
+Clears the `RUNNING` status flag if `speed` = 0
 
 `motor.setSpeed(127); // set motor speed to 50%`
 
@@ -88,7 +92,7 @@ Functionality of `setSpeed `method is expanded
 - if limiting functions are enabled
 
 
-### void setDirection(bool direction)
+### `void setDirection(bool direction)`
 `direction` parameter accepts the following: `CW`, `CCW`, `FORWARD`, `BACKWARDS`, `UP`, `DOWN`, `LEFT`, `RIGHT`
 
 ```
@@ -97,25 +101,25 @@ motorY.setDirection(DOWN);
 motorZ.setDirection(RIGHT);
 ```
 
-### bool getDirection()
+### `bool getDirection()`
 Returns `true `if direction is set either to `CCW`, `FORWARD`, `UP `or `RIGHT`
 
 Returns `false` if direction is set either to `CW`, `BACKWARDS`, `DOWN` or `LEFT`
 
-### bool isRunning()
+### `bool isRunning()`
 Returns `true` if motor is running
 
-### bool isCoasting()
+### `bool isCoasting()`
 Returns `true` if motor is coasting
 
-### bool isBrakeOn()
+### `bool isBrakeOn()`
 Returns `true` if motor brake has been engaged
 
 Returns false if motor brake has been released.
 
 Note that if brake has been engaged, user must release the brake first, by calling the `brake()` method with parameter `OFF`, in order to run the motor again.
 
-### unsigned char getSpeed()
+### `unsigned char getSpeed()`
 Returns the last speed that has been set by `setSpeed()` method.
 
 In case the motor is accelerating or braking, then it returns the current speed of the motor which is the speed of the motor at the time the method is called.
@@ -141,8 +145,12 @@ motor.update();
 // other code
 }
 ```
-### `setSpeed(unsigned char speed)`
-Additional to the [basic functionality](https://github.com/T81/L298/wiki/Methods#void-setspeedunsigned-char-speed), when called it computes the slope (dV/dt) for the transition from current speed to `speed` in time set by `setAccelerationTime `method
+### `setSpeed(unsigned char speed)` (extension of basic functionality)
+Computes the slope (dV/dt) for the transition from current speed to selected `speed`, in time (ms) set by `setAccelerationTime `method. This is used by update method for setting the 
+
+Same functionality as the [basic](https://github.com/T81/L298/wiki/Methods#void-setspeedunsigned-char-speed), if setAccelerationTime(0) is called.
+
+Additional to the , when called it computes the slope (dV/dt) for the transition from current speed to `speed` in time set by `setAccelerationTime `method. This is used by update method for setting the 
 
 ### `setAccelerationTime(unsigned long milliSeconds)`
 Sets the transition time between the current speed and the desired speed, set by calling `setSpeed()` method, in milliseconds.
