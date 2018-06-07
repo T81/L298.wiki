@@ -147,7 +147,7 @@ motor.update();
 // other code
 }
 ```
-### `setSpeed(unsigned char speed)` (extends the [basic](https://github.com/T81/L298/wiki/Methods#void-setspeedunsigned-char-speed) functionality)
+### `setSpeed(unsigned char speed)` (extends method's [basic](https://github.com/T81/L298/wiki/Methods#void-setspeedunsigned-char-speed) functionality)
 Computes the slope (dV/dt) for the transition from current speed to selected `speed`, in time (ms) set by `setAccelerationTime(unsigned long milliSeconds)`method. This slope then is used by the [`update()`](https://github.com/T81/L298/wiki/Methods#void-update) method, responsible for the speed transition. 
 
 Calling [`setAccelerationTime(unsigned long milliSeconds)`](setAccelerationTime(unsigned long milliSeconds)) with parameter `milliSeconds` set to **0**, reverts functionality back to [basic](https://github.com/T81/L298/wiki/Methods#void-setspeedunsigned-char-speed).
@@ -174,8 +174,10 @@ Disable by commenting out the definition in **L298.h** header file.
 ```
 // comment out the following line to disable "LIMITING" functions
 #define LIMITING_FUNCTIONS
-Limiting functions are particularly useful in linear motion systems in order to check for and avoid collisions.
 ```
+
+Limiting functions are particularly useful in linear motion systems in order to check for and avoid collisions.
+
 #### Note: `update()` method should run periodically in the `void loop()` if limiting functions are enabled. Make sure your code is non blocking for smooth operation. It can be called multiple times in a loop if needed (rare).
 
 ### `setLimitPins(unsigned char limitCWpin, unsigned char limitCCWpin)`
@@ -183,7 +185,14 @@ Limiting functions are particularly useful in linear motion systems in order to 
 `limitCCWpin` corresponds to Arduino pin used for the absolute `CCW`, `FORWARD`, `UP` or `RIGHT` limit
 
 ### `limitsConfiguration`(unsigned char pullup)
-Configures the pins selected when `setLimitPins(unsigned char limitCWpin, unsigned char limitCCWpin)` called
-`pullup` parameter can either `NO_PULLUP`, `EXTERNAL_PULLUP`, `INTERNAL_PULLUP`
-- `NO_PULLUP`: No pullup resistors are used. When digital pins `limitCWpin`, `limitCCWpin` read `HIGH` then collision is detected and `checkCollision(bool limit)` method returns `true`
-- `EXTERNAL_PULLUP`: 
+Configures the pins selected by `setLimitPins(unsigned char limitCWpin, unsigned char limitCCWpin)` method.
+
+`pullup` parameter can be either `NO_PULLUP`, `EXTERNAL_PULLUP`, `INTERNAL_PULLUP`
+
+- `NO_PULLUP`: No pullup resistors are used. Reading `HIGH` on digital pins `limitCWpin`, `limitCCWpin` means collision is detected.
+- `EXTERNAL_PULLUP`: External pullup resistors are in use. A collision condition is detected if reading `LOW` on digital pins `limitCWpin`, `limitCCWpin`.
+- `INTERNAL_PULLUP`: Sets up Arduino's internal pullup resistors. A collision condition is detected if reading `LOW` on digital pins `limitCWpin`, `limitCCWpin`.
+
+### `checkCollision(bool limit)`
+`limit` parameter accepts literals `CW`, `CCW`, `FORWARD`, `BACKWARDS`, `UP`, `DOWN`, `LEFT`, `RIGHT`
+Returns `true` if a collision condition is detected
