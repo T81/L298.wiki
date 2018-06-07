@@ -8,7 +8,7 @@
   - [`void setSpeed(unsigned char speed)`](https://github.com/T81/L298/wiki/Methods#void-setspeedunsigned-char-speed)
   - [`void setDirection(bool direction)`](https://github.com/T81/L298/wiki/Methods#void-setdirectionbool-direction)
 
-
+## General
 ### `void L298()`
 Instantiates an L298 object
 
@@ -111,6 +111,26 @@ Returns false if motor brake has been released.
 Note that if brake has been engaged, user must release the brake first, by calling the `brake()` method with parameter `OFF`, in order to run the motor again.
 
 ### unsigned char getSpeed()
-Returns the last speed that has been set by setSpeed() method.
+Returns the last speed that has been set by `setSpeed()` method.
 
 In case the motor is accelerating or braking, then it returns the current speed of the motor which is the speed of the motor at the time the method is called.
+
+## Acceleration functionality
+Enabled by default.
+
+Disable by commenting out the definition in L298.h header file.
+```
+// comment out the following line to disable "ACCELERATION" functions
+#define ACCELERATION_FUNCTIONS
+```
+#### Note: `update()` method should run periodically in `main()` loop if acceleration functions are enabled. Make sure your code is non blocking for smooth operation. In extreme circumstances it can be called multiple times in a loop.
+
+### `void update()`
+
+### setAccelerationTime(unsigned long milliSeconds)
+Sets the transition time between the current speed and the desired speed, set by calling `setSpeed()` method, in milliseconds.
+
+
+
+
+
