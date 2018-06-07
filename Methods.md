@@ -92,10 +92,19 @@ Functionality of `setSpeed `method is expanded
 - if limiting functions are enabled
 
 ### `void setDirection(bool direction)`
-`direction` parameter accepts the following literals: `CW`, `CCW`, `FORWARD`, `BACKWARDS`, `UP`, `DOWN`, `LEFT`, `RIGHT`
+`direction` parameter accepts the following literals:
+- `CW`
+- `CCW`
+- `FORWARD`
+- `BACKWARDS`
+- `UP`
+- `DOWN`
+- `LEFT`
+- `RIGHT`
 
-Sets the `DIRECTION` status flag in case of  `CCW`, `FORWARD`, `UP` or `RIGHT`
 Clears the `DIRECTION`status flag in case of `CW`, `BACKWARDS`, `DOWN` or `LEFT`
+Sets the `DIRECTION` status flag in case of  `CCW`, `FORWARD`, `UP` or `RIGHT`
+
 
 ```
 motorX.setDirection(FORWARD);
