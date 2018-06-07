@@ -10,9 +10,9 @@ Instantiates an L298 object
 
 `L298() motor;`
 
-Even though the L298 supports two motors, the library does not has this constrain.
+Even though the L298 IC supports two motors, the library does not has this constrain.
 
-Using for example two (2) L298 ICs available with three (3) motors
+Using for example two L298 ICs with three motors
 ```
 L298() motorX;
 L298() motorY;
