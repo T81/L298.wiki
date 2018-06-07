@@ -93,6 +93,24 @@ motorZ.setDirection(RIGHT);
 ```
 
 ### bool getDirection()
-Returns `True `if direction is set either to `CCW`, `FORWARD`, `UP `or `RIGHT`.
+Returns `true `if direction is set either to `CCW`, `FORWARD`, `UP `or `RIGHT`
 
-Returns `False` if direction is set either to `CW`, `BACKWARDS`, `DOWN` or `LEFT`
+Returns `false` if direction is set either to `CW`, `BACKWARDS`, `DOWN` or `LEFT`
+
+### bool isRunning()
+Returns `true` if motor is running
+
+### bool isCoasting()
+Returns `true` if motor is coasting
+
+### bool isBrakeOn()
+Returns `true` if motor brake has been engaged
+
+Returns false if motor brake has been released.
+
+Note that if brake has been engaged, user must release the brake first, by calling the `brake()` method with parameter `OFF`, in order to run the motor again.
+
+### unsigned char getSpeed()
+Returns the last speed that has been set by setSpeed() method.
+
+In case the motor is accelerating or braking, then it returns the current speed of the motor which is the speed of the motor at the time the method is called.
