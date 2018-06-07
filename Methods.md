@@ -91,3 +91,6 @@ motorX.setDirection(FORWARD);
 motorY.setDirection(DOWN);
 motorZ.setDirection(RIGHT);
 ```
+
+### bool getDirection()
+Returns `True `if direction is set either to `CCW`, `FORWARD`, `UP `or `RIGHT`. Returns `False` if direction is set either to `CW`, `BACKWARDS`, `DOWN` or `LEFT`
