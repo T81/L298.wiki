@@ -1,0 +1,87 @@
+# Contents
+- 1
+- 2
+- 3
+
+### `void L298()`
+Instantiates an L298 object
+
+`L298() motor;`
+
+Even though the L298 supports two motors, the library does not has this constrain.
+
+Using for example two (2) L298 ICs available with three (3) motors
+```
+L298() motorX;
+L298() motorY;
+L298() motorZ;
+```
+or by declaring an array of instances
+```
+const int numberOfMotors = 3;
+
+L298 motor[numberOfMotors] = {
+    L298,
+    L298,
+    L298
+};
+
+```
+
+# Methods
+### `void begin(unsigned char enable, unsigned char inputA, unsigned char inputB)`
+Run once in `Setup()` loop.
+
+Select which Arduino pins are connected to IC's `Enable`, `Input 1` and  `Input 2` pins, respectively.
+
+`Enable` pin should be a **PWM** capable pin.
+
+Once run, it configures the pins, sets direction to `CW` and coasts the motor.
+
+`motor.begin(2, 3, 4);`
+
+or if an array of instances has been previously declared
+
+```
+for (int thisMotor = 0; thisMotor < numberOfMotors; thisMotor++) {
+   motor[thisMotor].begin();
+}
+```
+
+## Basic functionality
+### void brake(bool state)
+If state is `ON` the motor brakes and the **MOTOR_BRAKE** flag is set.
+
+In this case. every other command is **discarded** unless user explicitly calls the function with the `OFF` parameter.
+
+In this case the motor gets in **coast** mode, the **MOTOR_BRAKE** flag is cleared and the motor functionality is restored.
+
+```
+motor.brake(ON);  // engages motor brake
+motor.brake(OFF); // releases motor brake
+```
+
+### void coast()
+It allows the motor to coast.
+
+Coast is described in the datasheet as **Free Running Motor Stop**
+
+Motor **brake** should be **OFF** in order to **coast**.
+
+`motor.coast();`
+
+### void setSpeed(unsigned char speed)
+`speed` parameter sets the speed of of the motor by changing the duty cycle of `enable` pin.
+
+It accepts values between **0 - 255** mapped to **0% - 100%**, respectively.
+
+`motor.setSpeed(127); // set motor speed to 50%`
+
+### void setDirection(bool direction)
+`direction` parameter accepts the following: `CW`, `CCW`, `FORWARD`, `BACKWARDS`, `UP`, `DOWN`, `LEFT`, `RIGHT`
+
+```
+motorX.setDirection(FORWARD);
+motorY.setDirection(DOWN);
+motorZ.setDirection(RIGHT);
+```
