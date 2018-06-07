@@ -42,7 +42,7 @@ Select which Arduino pins are connected to IC's `Enable`, `Input 1` and `Input 2
 
 `Enable` pin should be a **PWM** capable pin.
 
-Configures the pins, sets direction to `CW` and coasts the motor.
+Configures the pins, sets direction to `CW` and [coasts](https://github.com/T81/L298/wiki/Methods#void-coast) the motor.
 
 `motor.begin(2, 3, 4);`
 
@@ -81,9 +81,9 @@ Motor **brake** should be **OFF** in order to **coast**.
 
 It accepts values between **0 - 255**, mapped to **0% - 100%** speed, respectively.
 
-Sets the `RUNNING` status flag if `speed` > 0
+Clears the `RUNNING` status flag, return by [isRunning()](isRunn) method, if `speed` = 0
 
-Clears the `RUNNING` status flag if `speed` = 0
+Sets the `RUNNING` status flag, return by [isRunning()](isRunn) method, if `speed` > 0
 
 `motor.setSpeed(127); // set motor speed to 50%`
 
@@ -102,8 +102,9 @@ Functionality of `setSpeed `method is expanded
 - `LEFT`
 - `RIGHT`
 
-Clears the `DIRECTION`status flag in case of `CW`, `BACKWARDS`, `DOWN` or `LEFT`
-Sets the `DIRECTION` status flag in case of  `CCW`, `FORWARD`, `UP` or `RIGHT`
+Clears the `DIRECTION`status flag, returned by [`getDirection()`](https://github.com/T81/L298/wiki/Methods#bool-getdirection), method in case of `CW`, `BACKWARDS`, `DOWN` or `LEFT`
+
+Sets the `DIRECTION` status flag, returned by [`getDirection()`](https://github.com/T81/L298/wiki/Methods#bool-getdirection), in case of  `CCW`, `FORWARD`, `UP` or `RIGHT`
 
 
 ```
@@ -113,7 +114,7 @@ motorZ.setDirection(RIGHT);
 ```
 
 ### `bool getDirection()`
-Returns `true `if direction is set either to `CCW`, `FORWARD`, `UP `or `RIGHT`
+Returns `true` if direction is set either to `CCW`, `FORWARD`, `UP` or `RIGHT`
 
 Returns `false` if direction is set either to `CW`, `BACKWARDS`, `DOWN` or `LEFT`
 
