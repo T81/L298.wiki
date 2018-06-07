@@ -58,7 +58,7 @@ for (int thisMotor = 0; thisMotor < numberOfMotors; thisMotor++) {
 ### `void brake(bool state)`
 If state is `ON` the motor brakes and the `MOTOR_BRAKE` status flag, returned by [`isBrakeOn()`](https://github.com/T81/L298/wiki/Methods#bool-isbrakeon) method, is **set**.
 
-Every other command is **discarded** unless user explicitly calls the function with the `OFF` parameter.
+Every other command is **discarded** unless the user explicitly calls the function with the `OFF` parameter.
 
 When called with `OFF` parameter, the motor gets in **coast** mode, the `MOTOR_BRAKE` status flag is **cleared** and the motor functionality is restored.
 
