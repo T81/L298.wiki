@@ -56,11 +56,11 @@ for (int thisMotor = 0; thisMotor < numberOfMotors; thisMotor++) {
 
 ## Basic functionality
 ### `void brake(bool state)`
-If state is `ON` the motor brakes and the **MOTOR_BRAKE** flag is set.
+If state is `ON` the motor brakes and the `MOTOR_BRAKE` status flag, returned by `isBrakeOn` method, is **set**.
 
-In this case. every other command is **discarded** unless user explicitly calls the function with the `OFF` parameter.
+Every other command is **discarded** unless user explicitly calls the function with the `OFF` parameter.
 
-In this case the motor gets in **coast** mode, the **MOTOR_BRAKE** flag is cleared and the motor functionality is restored.
+When called with `OFF` parameter, the motor gets in **coast** mode, the `MOTOR_BRAKE` status flag is **cleared** and the motor functionality is restored.
 
 ```
 motor.brake(ON);  // engages motor brake
@@ -68,7 +68,7 @@ motor.brake(OFF); // releases motor brake
 ```
 
 ### `void coast()`
-It allows the motor to coast.
+It allows the motor to coast and **sets** the **COAST** status flag, returned by [`isCoasting()`](https://github.com/T81/L298/wiki/Methods#bool-iscoasting) method.
 
 Coast is described in the datasheet as **Free Running Motor Stop**
 
