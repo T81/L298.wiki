@@ -3,6 +3,8 @@
 - 2
 - 3
 
+# Methods
+
 ### `void L298()`
 Instantiates an L298 object
 
@@ -28,7 +30,7 @@ L298 motor[numberOfMotors] = {
 
 ```
 
-# Methods
+
 ### `void begin(unsigned char enable, unsigned char inputA, unsigned char inputB)`
 Run once in `Setup()` loop.
 
