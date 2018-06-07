@@ -189,6 +189,8 @@ Configures the pins selected by `setLimitPins(unsigned char limitCWpin, unsigned
 
 `pullup` parameter can be either `NO_PULLUP`, `EXTERNAL_PULLUP`, `INTERNAL_PULLUP`
 
+Once this method is called, the pins and its configuration can not be changed.
+
 - `NO_PULLUP`: No pullup resistors are used. Reading `HIGH` on digital pins `limitCWpin`, `limitCCWpin` means collision is detected.
 - `EXTERNAL_PULLUP`: External pullup resistors are in use. A collision condition is detected if reading `LOW` on digital pins `limitCWpin`, `limitCCWpin`.
 - `INTERNAL_PULLUP`: Sets up Arduino's internal pullup resistors. A collision condition is detected if reading `LOW` on digital pins `limitCWpin`, `limitCCWpin`.
