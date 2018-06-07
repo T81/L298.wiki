@@ -58,9 +58,9 @@ for (int thisMotor = 0; thisMotor < numberOfMotors; thisMotor++) {
 ### `void brake(bool state)`
 If state is `ON` the motor brakes and the `MOTOR_BRAKE` status flag, returned by [`isBrakeOn()`](https://github.com/T81/L298/wiki/Methods#bool-isbrakeon) method, is **set**.
 
-Every other command is **discarded** unless the user explicitly calls the function with the `OFF` parameter.
+Every other command is **discarded** unless the user explicitly calls the function with the `OFF` literal.
 
-When called with `OFF` parameter, the motor gets in **coast** mode, the `MOTOR_BRAKE` status flag is **cleared** and the motor functionality is restored.
+When called with the `OFF` literal, the motor gets in **coast** mode, the `MOTOR_BRAKE` status flag is **cleared** and the motor functionality is restored.
 
 ```
 motor.brake(ON);  // engages motor brake
@@ -129,7 +129,7 @@ Returns `true` if motor brake has been engaged
 
 Returns `false` if motor brake has been released
 
-**If brake has been engaged, user must release the brake first, by calling the [`brake(bool state)`](https://github.com/T81/L298/wiki/Methods#void-brakebool-state) method with parameter `OFF`, in order to restore the motor functionality.**
+**If brake has been engaged, user must release the brake first, by calling the [`brake(bool state)`](https://github.com/T81/L298/wiki/Methods#void-brakebool-state) method with literal `OFF`, in order to restore the motor functionality.**
 
 ### `unsigned char getSpeed()`
 Returns the last speed that has been set by `setSpeed()` method.
@@ -168,12 +168,12 @@ Sets the transition time between the current speed and the desired speed, set by
 `motor.setAccelerationTime(5000);`
 
 ### bool isAccelerating()
-Returns true if motor is accelerating
+Returns `true `if motor is accelerating
 
 `motor.isAccelerating();`
 
 ### bool `isBraking()`
-Returns true if motor is decelerating
+Returns `true` if motor is decelerating
 
 `motor.isBraking();`
 
@@ -197,7 +197,7 @@ Limiting functions are particularly useful in linear motion systems in order to 
 ### `limitsConfiguration`(unsigned char pullup)
 Configures the pins selected by `setLimitPins(unsigned char limitCWpin, unsigned char limitCCWpin)` method.
 
-`pullup` parameter can be either `NO_PULLUP`, `EXTERNAL_PULLUP`, `INTERNAL_PULLUP`
+`pullup` parameter can be either literal `NO_PULLUP`, `EXTERNAL_PULLUP` or `INTERNAL_PULLUP`
 
 Once this method is called, the pins and its configuration can not be changed.
 
@@ -206,5 +206,5 @@ Once this method is called, the pins and its configuration can not be changed.
 - `INTERNAL_PULLUP`: Sets up Arduino's internal pullup resistors. A collision condition is detected if reading `LOW` on digital pins `limitCWpin`, `limitCCWpin`.
 
 ### `checkCollision(bool limit)`
-`limit` parameter accepts literals `CW`, `CCW`, `FORWARD`, `BACKWARDS`, `UP`, `DOWN`, `LEFT`, `RIGHT`
-Returns `true` if a collision condition is detected
+`limit` parameter accepts the direction literals `CW`, `CCW`, `FORWARD`, `BACKWARDS`, `UP`, `DOWN`, `LEFT`, `RIGHT`
+Returns `true` if a collision is detected
