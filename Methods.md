@@ -88,8 +88,8 @@ Sets the `RUNNING` status flag, return by [isRunning()](isRunn) method, if `spee
 `motor.setSpeed(127); // set motor speed to 50%`
 
 Functionality of `setSpeed `method is expanded
-- if [acceleration functions](https://github.com/T81/L298/wiki/Methods#setspeedunsigned-char-speed) are enabled
-- if limiting functions are enabled
+- if [acceleration functions](https://github.com/T81/L298/wiki/Methods#acceleration-functionality) are enabled
+- if [limiting functions](https://github.com/T81/L298/wiki/Methods#limiting-functionality) are enabled
 
 ### `void setDirection(bool direction)`
 `direction` parameter accepts the following literals:
@@ -208,3 +208,14 @@ Once this method is called, the pins and its configuration can not be changed.
 ### `checkCollision(bool limit)`
 `limit` parameter accepts the direction literals `CW`, `CCW`, `FORWARD`, `BACKWARDS`, `UP`, `DOWN`, `LEFT`, `RIGHT`
 Returns `true` if a collision is detected
+
+## Current functionality
+#### Note: `update()` method should run periodically in the `void loop()` if current functions are enabled. Make sure your code is non blocking for smooth operation. It can be called multiple times in a loop if needed (rare).
+
+### `void configCurrentSense(unsigned char currentPin, double supplyVoltageMax, double senseResistor)`
+- `currentPin` is the Arduino AI pin for current sense
+- `supplyVoltage` the Vs value of the L298 IC power supply in Volts
+- `senseResistor` the value of the current sense resistor in Ohms
+
+### double `getCurrent()`
+returns the current in amperes
