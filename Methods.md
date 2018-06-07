@@ -126,8 +126,9 @@ Disable by commenting out the definition in L298.h header file.
 #### Note: `update()` method should run periodically in `main()` loop if acceleration functions are enabled. Make sure your code is non blocking for smooth operation. In extreme circumstances it can be called multiple times in a loop.
 
 ### `void update()`
+Responsible for the transition of speed between current speed and desired speed, set by `setSpeed` method, in the time-frame set by `setAccelerationTime` method
 
-### setAccelerationTime(unsigned long milliSeconds)
+### `setAccelerationTime(unsigned long milliSeconds)`
 Sets the transition time between the current speed and the desired speed, set by calling `setSpeed()` method, in milliseconds.
 
 
