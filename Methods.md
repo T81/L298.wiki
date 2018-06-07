@@ -84,7 +84,7 @@ It accepts values between **0 - 255** mapped to **0% - 100%**, respectively.
 `motor.setSpeed(127); // set motor speed to 50%`
 
 Functionality of `setSpeed `method is expanded
-- if [acceleration functions](https://github.com/T81/L298/wiki/Methods/_edit#setspeedunsigned-char-speed) are enabled
+- if [acceleration functions](https://github.com/T81/L298/wiki/Methods#setspeedunsigned-char-speed) are enabled
 - if limiting functions are enabled
 
 
