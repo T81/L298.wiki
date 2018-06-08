@@ -33,7 +33,7 @@
 ### `void L298()`
 Instantiates an L298 object
 
-`L298() motor;`
+`c L298() motor;`
 
 Even though the L298 IC supports two motors, the library does not has this constrain.
 
