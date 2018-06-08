@@ -33,7 +33,7 @@
 ### `void L298()`
 Instantiates an L298 object
 
-```c
+```C
 L298() motor;
 ```
 
@@ -46,7 +46,7 @@ L298() motorY;
 L298() motorZ;
 ```
 or by declaring an array of instances
-```c
+```C++
 const int numberOfMotors = 3;
 
 L298 motor[numberOfMotors] = {
