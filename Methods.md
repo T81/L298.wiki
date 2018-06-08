@@ -20,7 +20,7 @@
   - [`setAccelerationTime(unsigned long milliSeconds)`](https://github.com/T81/L298/wiki/Methods#void-setaccelerationtimeunsigned-long-milliseconds)
   - [`bool isAccelerating()`](https://github.com/T81/L298/wiki/Methods#bool-isaccelerating)
 
-- [Limiting functionality](https://github.com/T81/L298/wiki/Methods#limiting-functionality)
+- [Limits functionality](https://github.com/T81/L298/wiki/Methods#limits-functionality)
   - [`void setLimitPins(unsigned char limitCWpin, unsigned char limitCCWpin)`](https://github.com/T81/L298/wiki/Methods#void-setlimitpinsunsigned-char-limitcwpin-unsigned-char-limitccwpin)
   - [`void limitsConfiguration(unsigned char pullup)`](https://github.com/T81/L298/wiki/Methods#void-limitsconfigurationunsigned-char-pullup)
   - [`bool checkCollision(bool limit)`](https://github.com/T81/L298/wiki/Methods#bool-checkcollisionbool-limit)
@@ -124,7 +124,7 @@ motor.setSpeed(127); // set motor speed to 50%
 
 Functionality of `setSpeed `method is expanded
 - if [acceleration functions](https://github.com/T81/L298/wiki/Methods#acceleration-functionality) are enabled
-- if [limiting functions](https://github.com/T81/L298/wiki/Methods#limiting-functionality) are enabled
+- if [limits functions](https://github.com/T81/L298/wiki/Methods#limits-functionality) are enabled
 
 
 ### `void setDirection(bool direction)`
@@ -196,7 +196,7 @@ In case the motor is accelerating or braking, then it returns the current speed 
 **Enabled by default.**
 
 Disable by commenting out the definition in **L298.h** header file.
-```
+```C++
 // comment out the following line to disable "ACCELERATION" functions
 #define ACCELERATION_FUNCTIONS
 ```
@@ -240,18 +240,18 @@ Returns `true` if motor is decelerating
 `motor.isBraking();`
 
 
-## Limiting functionality
+## Limits functionality
 Enabled by default.
 
 Disable by commenting out the definition in **L298.h** header file.
-```
-// comment out the following line to disable "LIMITING" functions
-#define LIMITING_FUNCTIONS
+```C++
+// comment out the following line to disable "LIMITS" functions
+#define LIMITS_FUNCTIONS
 ```
 
-Limiting functions are particularly useful in linear motion systems in order to check for and avoid collisions.
+Limits functions are particularly useful in linear motion systems in order to check for and avoid collisions.
 
-**Note: `update()` method should run periodically in the `void loop()` if limiting functions are enabled. Make sure your code is non blocking for smooth operation. It can be called multiple times in a loop if needed (rare).**
+**Note: `update()` method should run periodically in the `void loop()` if limits functions are enabled. Make sure your code is non blocking for smooth operation. It can be called multiple times in a loop if needed (rare).**
 
 
 ### `void setLimitPins(unsigned char limitCWpin, unsigned char limitCCWpin)`
