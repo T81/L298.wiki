@@ -38,7 +38,7 @@ Instantiates an L298 object
 Even though the L298 IC supports two motors, the library does not has this constrain.
 
 Using for example two L298 ICs with three motors
-```
+```c
 L298() motorX;
 L298() motorY;
 L298() motorZ;
