@@ -46,7 +46,7 @@ L298() motorY;
 L298() motorZ;
 ```
 or by declaring an array of instances
-```
+```c
 const int numberOfMotors = 3;
 
 L298 motor[numberOfMotors] = {
@@ -63,11 +63,13 @@ Run once in `Setup()` loop.
 
 Select which Arduino pins are connected to IC's `Enable`, `Input 1` and `Input 2` pins, respectively.
 
-`Enable` pin should be a **PWM** capable pin.
+```c Enable ``` pin should be a **PWM** capable pin.
 
 Configures the pins, sets direction to `CW` and [coasts](https://github.com/T81/L298/wiki/Methods#void-coast) the motor.
 
-`motor.begin(2, 3, 4);`
+```c
+motor.begin(2, 3, 4);
+```
 
 or if an array of instances has been previously declared
 
