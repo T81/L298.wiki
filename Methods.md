@@ -7,6 +7,22 @@
   - [`void coast()`](https://github.com/T81/L298/wiki/Methods#void-coast)
   - [`void setSpeed(unsigned char speed)`](https://github.com/T81/L298/wiki/Methods#void-setspeedunsigned-char-speed)
   - [`void setDirection(bool direction)`](https://github.com/T81/L298/wiki/Methods#void-setdirectionbool-direction)
+  - [`bool getDirection()`](https://github.com/T81/L298/wiki/Methods#bool-getdirection)
+  - [`bool isRunning()`](https://github.com/T81/L298/wiki/Methods#bool-isrunning)
+  - [`bool bool isCoasting()`](https://github.com/T81/L298/wiki/Methods#bool-isrunning)
+  - [`bool isBrakeOn()`](https://github.com/T81/L298/wiki/Methods#bool-isbrakeon)
+  - [`unsigned char getSpeed()`](https://github.com/T81/L298/wiki/Methods#unsigned-char-getspeed)
+- Acceleration functionality
+  - [`void update()`](https://github.com/T81/L298/wiki/Methods#void-update)
+  - [`void setSpeed(unsigned char speed)`](https://github.com/T81/L298/wiki/Methods#setspeedunsigned-char-speed-extends-methods-basic-functionality)
+  - [`setAccelerationTime(unsigned long milliSeconds)`](https://github.com/T81/L298/wiki/Methods#setaccelerationtimeunsigned-long-milliseconds)
+  - [`bool isAccelerating()`](https://github.com/T81/L298/wiki/Methods#bool-isaccelerating)
+- Limiting functionality
+  - [`void setLimitPins(unsigned char limitCWpin, unsigned char limitCCWpin)`](https://github.com/T81/L298/wiki/Methods#setlimitpinsunsigned-char-limitcwpin-unsigned-char-limitccwpin)
+  - [`void limitsConfiguration(unsigned char pullup)`](https://github.com/T81/L298/wiki/Methods#limitsconfigurationunsigned-char-pullup)
+  - [`bool checkCollision(bool limit)`](https://github.com/T81/L298/wiki/Methods#checkcollisionbool-limit)
+  - [`void configCurrentSense(unsigned char currentPin, double supplyVoltageMax, double senseResistor)`](https://github.com/T81/L298/wiki/Methods#void-configcurrentsenseunsigned-char-currentpin-double-supplyvoltagemax-double-senseresistor)
+  - [`double getCurrent()`](https://github.com/T81/L298/wiki/Methods#double-getcurrent)
 
 ## General
 ### `void L298()`
@@ -157,12 +173,12 @@ motor.update();
 // other code
 }
 ```
-### `setSpeed(unsigned char speed)` (extends method's [basic](https://github.com/T81/L298/wiki/Methods#void-setspeedunsigned-char-speed) functionality)
+### `void setSpeed(unsigned char speed)` (extends method's [basic](https://github.com/T81/L298/wiki/Methods#void-setspeedunsigned-char-speed) functionality)
 Computes the slope (dV/dt) for the transition from current speed to selected `speed`, in time (ms) set by `setAccelerationTime(unsigned long milliSeconds)`method. This slope then is used by the [`update()`](https://github.com/T81/L298/wiki/Methods#void-update) method, responsible for the speed transition. 
 
 Calling [`setAccelerationTime(unsigned long milliSeconds)`](setAccelerationTime(unsigned long milliSeconds)) with parameter `milliSeconds` set to **0**, reverts functionality back to [basic](https://github.com/T81/L298/wiki/Methods#void-setspeedunsigned-char-speed).
 
-### `setAccelerationTime(unsigned long milliSeconds)`
+### `void setAccelerationTime(unsigned long milliSeconds)`
 Sets the transition time between the current speed and the desired speed, set by calling `setSpeed()` method, in milliseconds.
 
 `motor.setAccelerationTime(5000);`
@@ -190,11 +206,11 @@ Limiting functions are particularly useful in linear motion systems in order to 
 
 #### Note: `update()` method should run periodically in the `void loop()` if limiting functions are enabled. Make sure your code is non blocking for smooth operation. It can be called multiple times in a loop if needed (rare).
 
-### `setLimitPins(unsigned char limitCWpin, unsigned char limitCCWpin)`
+### `void setLimitPins(unsigned char limitCWpin, unsigned char limitCCWpin)`
 `limitCWpin` corresponds to Arduino pin used for the absolute `CW`, `BACKWARDS`, `DOWN` or `LEFT` limit
 `limitCCWpin` corresponds to Arduino pin used for the absolute `CCW`, `FORWARD`, `UP` or `RIGHT` limit
 
-### `limitsConfiguration`(unsigned char pullup)
+### `void limitsConfiguration`(unsigned char pullup)
 Configures the pins selected by `setLimitPins(unsigned char limitCWpin, unsigned char limitCCWpin)` method.
 
 `pullup` parameter can be either literal `NO_PULLUP`, `EXTERNAL_PULLUP` or `INTERNAL_PULLUP`
@@ -205,7 +221,7 @@ Once this method is called, the pins and its configuration can not be changed.
 - `EXTERNAL_PULLUP`: External pullup resistors are in use. A collision condition is detected if reading `LOW` on digital pins `limitCWpin`, `limitCCWpin`.
 - `INTERNAL_PULLUP`: Sets up Arduino's internal pullup resistors. A collision condition is detected if reading `LOW` on digital pins `limitCWpin`, `limitCCWpin`.
 
-### `checkCollision(bool limit)`
+### `bool checkCollision(bool limit)`
 `limit` parameter accepts the direction literals `CW`, `CCW`, `FORWARD`, `BACKWARDS`, `UP`, `DOWN`, `LEFT`, `RIGHT`
 Returns `true` if a collision is detected
 
