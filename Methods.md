@@ -18,7 +18,7 @@
   - [`setAccelerationTime(unsigned long milliSeconds)`](https://github.com/T81/L298/wiki/Methods#setaccelerationtimeunsigned-long-milliseconds)
   - [`bool isAccelerating()`](https://github.com/T81/L298/wiki/Methods#bool-isaccelerating)
 - Limiting functionality
-  - [`void setLimitPins(unsigned char limitCWpin, unsigned char limitCCWpin)`](https://github.com/T81/L298/wiki/Methods#setlimitpinsunsigned-char-limitcwpin-unsigned-char-limitccwpin)
+  - [`void setLimitPins(unsigned char limitCWpin, unsigned char limitCCWpin)`](https://github.com/T81/L298/wiki/Methods#void-setlimitpinsunsigned-char-limitcwpin-unsigned-char-limitccwpin)
   - [`void limitsConfiguration(unsigned char pullup)`](https://github.com/T81/L298/wiki/Methods#limitsconfigurationunsigned-char-pullup)
   - [`bool checkCollision(bool limit)`](https://github.com/T81/L298/wiki/Methods#checkcollisionbool-limit)
 - Current functionality  
