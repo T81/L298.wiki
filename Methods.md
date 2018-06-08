@@ -225,7 +225,9 @@ Calling [`setAccelerationTime(unsigned long milliSeconds)`](setAccelerationTime(
 ### `void setAccelerationTime(unsigned long milliSeconds)`
 Sets the transition time between the current speed and the desired speed, set by calling `setSpeed()` method, in milliseconds.
 
-`motor.setAccelerationTime(5000);`
+```C++
+motor.setAccelerationTime(5000);
+```
 
 
 ### bool isAccelerating()
