@@ -33,26 +33,29 @@
 ### `void L298()`
 Instantiates an L298 object
 
-```C
+```C++
 L298() motor;
 ```
 
 Even though the L298 IC supports two motors, the library does not has this constrain.
 
 Using for example two L298 ICs with three motors
-```c
+
+```C++
 L298() motorX;
 L298() motorY;
 L298() motorZ;
 ```
+
 or by declaring an array of instances
+
 ```C++
 const int numberOfMotors = 3;
 
 L298 motor[numberOfMotors] = {
-    L298,
-    L298,
-    L298
+    L298(),
+    L298(),
+    L298()
 };
 
 ```
@@ -63,21 +66,22 @@ Run once in `Setup()` loop.
 
 Select which Arduino pins are connected to IC's `Enable`, `Input 1` and `Input 2` pins, respectively.
 
-```c Enable ``` pin should be a **PWM** capable pin.
+`Enable` pin should be a **PWM** capable pin.
 
 Configures the pins, sets direction to `CW` and [coasts](https://github.com/T81/L298/wiki/Methods#void-coast) the motor.
 
-```c
+```C++
 motor.begin(2, 3, 4);
 ```
 
 or if an array of instances has been previously declared
 
-```
+```C++
 for (int thisMotor = 0; thisMotor < numberOfMotors; thisMotor++) {
    motor[thisMotor].begin();
 }
 ```
+
 
 ## Basic functionality
 ### `void brake(bool state)`
@@ -87,10 +91,11 @@ Every other command is **discarded** unless the user explicitly calls the functi
 
 When called with the `OFF` literal, the motor gets in **coast** mode, the `MOTOR_BRAKE` status flag is **cleared** and the motor functionality is restored.
 
-```
+```C++
 motor.brake(ON);  // engages motor brake
 motor.brake(OFF); // releases motor brake
 ```
+
 
 ### `void coast()`
 It allows the motor to coast and **sets** the `COAST` status flag, returned by [`isCoasting()`](https://github.com/T81/L298/wiki/Methods#bool-iscoasting) method.
@@ -99,7 +104,10 @@ Coast is described in the datasheet as **Free Running Motor Stop**
 
 Motor **brake** should be **OFF** in order to **coast**.
 
-`motor.coast();`
+```C++
+motor.coast();
+```
+
 
 ### `void setSpeed(unsigned char speed)`
 `speed` parameter sets the speed of of the motor by changing the duty cycle of `enable` pin.
@@ -110,11 +118,14 @@ Clears the `RUNNING` status flag, return by [isRunning()](isRunn) method, if `sp
 
 Sets the `RUNNING` status flag, return by [isRunning()](isRunn) method, if `speed` > 0
 
-`motor.setSpeed(127); // set motor speed to 50%`
+```C++
+motor.setSpeed(127); // set motor speed to 50%
+```
 
 Functionality of `setSpeed `method is expanded
 - if [acceleration functions](https://github.com/T81/L298/wiki/Methods#acceleration-functionality) are enabled
 - if [limiting functions](https://github.com/T81/L298/wiki/Methods#limiting-functionality) are enabled
+
 
 ### `void setDirection(bool direction)`
 `direction` parameter accepts the following literals:
@@ -131,35 +142,55 @@ Clears the `DIRECTION`status flag, returned by [`getDirection()`](https://github
 
 Sets the `DIRECTION` status flag, returned by [`getDirection()`](https://github.com/T81/L298/wiki/Methods#bool-getdirection), in case of  `CCW`, `FORWARD`, `UP` or `RIGHT`
 
-
-```
+```C++
 motorX.setDirection(FORWARD);
 motorY.setDirection(DOWN);
 motorZ.setDirection(RIGHT);
 ```
 
+
 ### `bool getDirection()`
 Returns `true` if direction is set either to `CCW`, `FORWARD`, `UP` or `RIGHT`
 
 Returns `false` if direction is set either to `CW`, `BACKWARDS`, `DOWN` or `LEFT`
+```C++
+motor.getDirection();
+```
+
 
 ### `bool isRunning()`
 Returns `true` if motor is running, `false` otherwise.
+```C++
+motor.isRunning();
+```
+
 
 ### `bool isCoasting()`
 Returns `true` if motor is coasting, `false` on all other cases.
+```C++
+motor.isCoasting();
+```
+
 
 ### `bool isBrakeOn()`
 Returns `true` if motor brake has been engaged
 
 Returns `false` if motor brake has been released
+```C++
+motor.isBrakeON();
+```
 
 **If brake has been engaged, user must release the brake first, by calling the [`brake(bool state)`](https://github.com/T81/L298/wiki/Methods#void-brakebool-state) method with literal `OFF`, in order to restore the motor functionality.**
 
+
 ### `unsigned char getSpeed()`
 Returns the last speed that has been set by `setSpeed()` method.
+```C++
+motor.getSpeed();
+```
 
 In case the motor is accelerating or braking, then it returns the current speed of the motor, which is the speed of the motor at the time the method is called.
+
 
 ## Acceleration functionality
 **Enabled by default.**
@@ -171,9 +202,10 @@ Disable by commenting out the definition in **L298.h** header file.
 ```
 **The `update()` method should run periodically in the `void loop()` if acceleration functions are enabled. Make sure your code is non blocking for smooth operation. It can be called multiple times in `void loop()` if needed.**
 
+
 ### `void update()`
 Responsible for the transition of speed between current speed and desired speed, set by [`setSpeed(unsigned char speed)`](https://github.com/T81/L298/wiki/Methods#void-setspeedunsigned-char-speed) method, in the time-frame set by [`setAccelerationTime(unsigned long milliSeconds)`](https://github.com/T81/L298/wiki/Methods#setaccelerationtimeunsigned-long-milliseconds) method
-```
+```C++
 void loop() {
 // maybe other code
 
@@ -182,25 +214,31 @@ motor.update();
 // other code
 }
 ```
+
+
 ### `void setSpeed(unsigned char speed)` (extends method's [basic](https://github.com/T81/L298/wiki/Methods#void-setspeedunsigned-char-speed) functionality)
 Computes the slope (dV/dt) for the transition from current speed to selected `speed`, in time (ms) set by `setAccelerationTime(unsigned long milliSeconds)`method. This slope then is used by the [`update()`](https://github.com/T81/L298/wiki/Methods#void-update) method, responsible for the speed transition. 
 
 Calling [`setAccelerationTime(unsigned long milliSeconds)`](setAccelerationTime(unsigned long milliSeconds)) with parameter `milliSeconds` set to **0**, reverts functionality back to [basic](https://github.com/T81/L298/wiki/Methods#void-setspeedunsigned-char-speed).
+
 
 ### `void setAccelerationTime(unsigned long milliSeconds)`
 Sets the transition time between the current speed and the desired speed, set by calling `setSpeed()` method, in milliseconds.
 
 `motor.setAccelerationTime(5000);`
 
+
 ### bool isAccelerating()
 Returns `true `if motor is accelerating
 
 `motor.isAccelerating();`
 
+
 ### bool `isBraking()`
 Returns `true` if motor is decelerating
 
 `motor.isBraking();`
+
 
 ## Limiting functionality
 Enabled by default.
@@ -213,11 +251,13 @@ Disable by commenting out the definition in **L298.h** header file.
 
 Limiting functions are particularly useful in linear motion systems in order to check for and avoid collisions.
 
-#### Note: `update()` method should run periodically in the `void loop()` if limiting functions are enabled. Make sure your code is non blocking for smooth operation. It can be called multiple times in a loop if needed (rare).
+**Note: `update()` method should run periodically in the `void loop()` if limiting functions are enabled. Make sure your code is non blocking for smooth operation. It can be called multiple times in a loop if needed (rare).**
+
 
 ### `void setLimitPins(unsigned char limitCWpin, unsigned char limitCCWpin)`
 `limitCWpin` corresponds to Arduino pin used for the absolute `CW`, `BACKWARDS`, `DOWN` or `LEFT` limit
 `limitCCWpin` corresponds to Arduino pin used for the absolute `CCW`, `FORWARD`, `UP` or `RIGHT` limit
+
 
 ### `void limitsConfiguration`(unsigned char pullup)
 Configures the pins selected by `setLimitPins(unsigned char limitCWpin, unsigned char limitCCWpin)` method.
@@ -230,17 +270,21 @@ Once this method is called, the pins and its configuration can not be changed.
 - `EXTERNAL_PULLUP`: External pullup resistors are in use. A collision condition is detected if reading `LOW` on digital pins `limitCWpin`, `limitCCWpin`.
 - `INTERNAL_PULLUP`: Sets up Arduino's internal pullup resistors. A collision condition is detected if reading `LOW` on digital pins `limitCWpin`, `limitCCWpin`.
 
+
 ### `bool checkCollision(bool limit)`
 `limit` parameter accepts the direction literals `CW`, `CCW`, `FORWARD`, `BACKWARDS`, `UP`, `DOWN`, `LEFT`, `RIGHT`
 Returns `true` if a collision is detected
 
+
 ## Current functionality
-#### Note: `update()` method should run periodically in the `void loop()` if current functions are enabled. Make sure your code is non blocking for smooth operation. It can be called multiple times in a loop if needed (rare).
+**Note: `update()` method should run periodically in the `void loop()` if current functions are enabled. Make sure your code is non blocking for smooth operation. It can be called multiple times in a loop if needed (rare).**
+
 
 ### `void configCurrentSense(unsigned char currentPin, double supplyVoltageMax, double senseResistor)`
 - `currentPin` is the Arduino AI pin for current sense
 - `supplyVoltage` the Vs value of the L298 IC power supply in Volts
 - `senseResistor` the value of the current sense resistor in Ohms
+
 
 ### double `getCurrent()`
 returns the current in amperes
