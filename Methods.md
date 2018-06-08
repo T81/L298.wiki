@@ -9,18 +9,18 @@
   - [`void setDirection(bool direction)`](https://github.com/T81/L298/wiki/Methods#void-setdirectionbool-direction)
   - [`bool getDirection()`](https://github.com/T81/L298/wiki/Methods#bool-getdirection)
   - [`bool isRunning()`](https://github.com/T81/L298/wiki/Methods#bool-isrunning)
-  - [`bool bool isCoasting()`](https://github.com/T81/L298/wiki/Methods#bool-isrunning)
+  - [`bool isCoasting()`](https://github.com/T81/L298/wiki/Methods#bool-isrunning)
   - [`bool isBrakeOn()`](https://github.com/T81/L298/wiki/Methods#bool-isbrakeon)
   - [`unsigned char getSpeed()`](https://github.com/T81/L298/wiki/Methods#unsigned-char-getspeed)
 - Acceleration functionality
   - [`void update()`](https://github.com/T81/L298/wiki/Methods#void-update)
-  - [`void setSpeed(unsigned char speed)`](https://github.com/T81/L298/wiki/Methods#setspeedunsigned-char-speed-extends-methods-basic-functionality)
-  - [`setAccelerationTime(unsigned long milliSeconds)`](https://github.com/T81/L298/wiki/Methods#setaccelerationtimeunsigned-long-milliseconds)
+  - [`void setSpeed(unsigned char speed)`](https://github.com/T81/L298/wiki/Methods#void-setspeedunsigned-char-speed-extends-methods-basic-functionality)
+  - [`setAccelerationTime(unsigned long milliSeconds)`](https://github.com/T81/L298/wiki/Methods#void-setaccelerationtimeunsigned-long-milliseconds)
   - [`bool isAccelerating()`](https://github.com/T81/L298/wiki/Methods#bool-isaccelerating)
 - Limiting functionality
   - [`void setLimitPins(unsigned char limitCWpin, unsigned char limitCCWpin)`](https://github.com/T81/L298/wiki/Methods#void-setlimitpinsunsigned-char-limitcwpin-unsigned-char-limitccwpin)
-  - [`void limitsConfiguration(unsigned char pullup)`](https://github.com/T81/L298/wiki/Methods#limitsconfigurationunsigned-char-pullup)
-  - [`bool checkCollision(bool limit)`](https://github.com/T81/L298/wiki/Methods#checkcollisionbool-limit)
+  - [`void limitsConfiguration(unsigned char pullup)`](https://github.com/T81/L298/wiki/Methods#void-limitsconfigurationunsigned-char-pullup)
+  - [`bool checkCollision(bool limit)`](https://github.com/T81/L298/wiki/Methods#bool-checkcollisionbool-limit)
 - Current functionality  
   - [`void configCurrentSense(unsigned char currentPin, double supplyVoltageMax, double senseResistor)`](https://github.com/T81/L298/wiki/Methods#void-configcurrentsenseunsigned-char-currentpin-double-supplyvoltagemax-double-senseresistor)
   - [`double getCurrent()`](https://github.com/T81/L298/wiki/Methods#double-getcurrent)
