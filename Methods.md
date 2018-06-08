@@ -204,7 +204,7 @@ Disable by commenting out the definition in **L298.h** header file.
 
 
 ### `void update()`
-Responsible for the transition of speed between current speed and desired speed, set by [`setSpeed(unsigned char speed)`](https://github.com/T81/L298/wiki/Methods#void-setspeedunsigned-char-speed) method, in the time-frame set by [`setAccelerationTime(unsigned long milliSeconds)`](https://github.com/T81/L298/wiki/Methods#setaccelerationtimeunsigned-long-milliseconds) method
+Responsible for the transition of speed between current speed and desired speed, set by [`setSpeed(unsigned char speed)`](https://github.com/T81/L298/wiki/Methods#void-setspeedunsigned-char-speed) method, in the time-frame set by [`setAccelerationTime(unsigned long milliSeconds)`](https://github.com/T81/L298/wiki/Methods#void-setaccelerationtimeunsigned-long-milliseconds) method
 ```C++
 void loop() {
 // maybe other code
