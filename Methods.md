@@ -21,7 +21,8 @@
   - [`void setLimitPins(unsigned char limitCWpin, unsigned char limitCCWpin)`](https://github.com/T81/L298/wiki/Methods#setlimitpinsunsigned-char-limitcwpin-unsigned-char-limitccwpin)
   - [`void limitsConfiguration(unsigned char pullup)`](https://github.com/T81/L298/wiki/Methods#limitsconfigurationunsigned-char-pullup)
   - [`bool checkCollision(bool limit)`](https://github.com/T81/L298/wiki/Methods#checkcollisionbool-limit)
-  - [`void configCurrentSense(unsigned char currentPin, double supplyVoltageMax, double senseResistor)`](https://github.com/T81/L298/wiki/Methods#void-configcurrentsenseunsigned-char-currentpin-double-supplyvoltagemax-double-senseresistor)
+- Current functionality  
+- [`void configCurrentSense(unsigned char currentPin, double supplyVoltageMax, double senseResistor)`](https://github.com/T81/L298/wiki/Methods#void-configcurrentsenseunsigned-char-currentpin-double-supplyvoltagemax-double-senseresistor)
   - [`double getCurrent()`](https://github.com/T81/L298/wiki/Methods#double-getcurrent)
 
 ## General
