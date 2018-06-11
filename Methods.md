@@ -35,8 +35,9 @@
   - [`void resetCurrent()`](./Methods#void-resetcurrent)
 
 - [Position functionality](./Methods#position-functionality)
-  - [`void positionPin`](dsadsfdfsdfsd)
-  - ['
+  - [`void positionPin(unsigned char pin)`]()
+  - [`void positionLimits(int lowerLimit, int upperLimit)`]()
+  - [`int getPosition()`]()
 
 ## General
 ### `void L298()`
