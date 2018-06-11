@@ -106,6 +106,7 @@ It allows the motor to coast and **sets** the `COAST` status flag, returned by [
 Coast is described in the datasheet as **Free Running Motor Stop**
 
 Motor **brake** should be **OFF** in order to **coast**.
+
 ```C++
 motor.coast();
 ```
@@ -155,6 +156,7 @@ motorZ.setDirection(RIGHT);
 Returns `true` if direction is set either to `CCW`, `FORWARD`, `UP` or `RIGHT`
 
 Returns `false` if direction is set either to `CW`, `BACKWARDS`, `DOWN` or `LEFT`
+
 ```C++
 motor.getDirection();
 ```
@@ -162,6 +164,7 @@ motor.getDirection();
 
 ### `bool isRunning()`
 Returns `true` if motor is running, `false` otherwise.
+
 ```C++
 motor.isRunning();
 ```
@@ -176,8 +179,8 @@ motor.isCoasting();
 
 ### `bool isBrakeOn()`
 Returns `true` if motor brake has been engaged
-
 Returns `false` if motor brake has been released
+
 ```C++
 motor.isBrakeON();
 ```
