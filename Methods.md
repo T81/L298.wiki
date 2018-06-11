@@ -32,6 +32,8 @@
   - [`double maxcurrent()`](./Methods#double-maxcurrent)
   - [`void resetCurrent()`](./Methods#void-resetcurrent)
 
+- [Position functionality](./Methods#position-functionality)
+
 ## General
 ### `void L298()`
 Instantiates an L298 object
@@ -280,7 +282,7 @@ Configures the pins selected by `setLimitPins(unsigned char limitCWpin, unsigned
 
 `pullup` parameter can be either literal `NO_PULLUP`, `EXTERNAL_PULLUP` or `INTERNAL_PULLUP`
 
-Once this method is called, the pins and its configuration can not be changed.
+Once this method is called, the pins and its configuration can not be changed in runtime (while program is running).
 
 - `NO_PULLUP`: No pullup resistors are used. Reading `HIGH` on digital pins `limitCWpin`, `limitCCWpin` means collision is detected.
 - `EXTERNAL_PULLUP`: External pullup resistors are in use. A collision condition is detected if reading `LOW` on digital pins `limitCWpin`, `limitCCWpin`.
@@ -326,16 +328,22 @@ motor.getCurrent();
 
 `false` otherwise or if [`setCurrent(double current)`](./Methods#void-setcurrentdouble-amperes) set to zero (0)
 
-`motor.checkOvercurrent();`
+```C++
+motor.checkOvercurrent();
+```
 
 
 ### `double maxCurrent()`
 returns the maximum recording of current in amperes
 
-`motor.maxCurrent();`
+```C++
+motor.maxCurrent();
+```
 
 
 ### `void resetCurrent()`
 resets the maximum recording of current
 
-`motor.resetCurrent()`;
+```C++
+motor.resetCurrent();
+```
