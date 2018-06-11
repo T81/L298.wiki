@@ -256,6 +256,7 @@ Returns `true` if motor is accelerating
 motor.isAccelerating();
 ```
 
+
 ### bool isDecelerating()
 Returns `true` if motor is decelerating
 
@@ -263,14 +264,14 @@ Returns `true` if motor is decelerating
 motor.isDecelerating();
 ```
 
+
 ### ~~bool `isBraking()`~~
 ~~Returns `true` if motor is braking~~
 
-~~
 ```C++
 motor.isBraking();
 ```
-~~
+
 
 ## Limits functionality
 Enabled by default.
