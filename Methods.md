@@ -306,9 +306,9 @@ motor.getCurrent();
 ```
 
 ### `bool checkOvercurrent()`
-`true` if current is more or equal to the current value set by `setCurrent(double current)` method
+`true` if current is more or equal to the current value set by [`setCurrent(double current)`](https://github.com/T81/L298/wiki/Methods#void-setcurrentdouble-amperes) method
 
-`false` otherwise
+`false` otherwise or if [`setCurrent(double current)`](https://github.com/T81/L298/wiki/Methods#void-setcurrentdouble-amperes) set to zero (0)
 
 `motor.checkOvercurrent();`
 
