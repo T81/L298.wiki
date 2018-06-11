@@ -228,7 +228,7 @@ motor.update();
 
 ### `void setSpeed(unsigned char speed)` (extends method's [basic](https://github.com/T81/L298/wiki/Methods#void-setspeedunsigned-char-speed) functionality)
 
-Computes the slope (dV/dt) for the transition from current speed to selected `speed`, in time (ms) set by `setAccelerationTime(unsigned long milliSeconds)`method. This slope then is used by the [`update()`](https://github.com/T81/L298/wiki/Methods#void-update) method, responsible for the speed transition. 
+Computes the slope (dV/dt) for the transition from current speed to selected `speed`, in time (ms) set by `setAccelerationTime(unsigned long milliSeconds)`method. This slope then is used by the [`update()`(https://github.com/T81/L298/wiki/Methods#void-update) method, responsible for the speed transition. 
 
 Calling [`setAccelerationTime(unsigned long milliSeconds)`](setAccelerationTime(unsigned long milliSeconds)) with parameter `milliSeconds` set to **0**, reverts functionality back to [basic](https://github.com/T81/L298/wiki/Methods#void-setspeedunsigned-char-speed).
 
