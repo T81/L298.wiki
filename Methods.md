@@ -263,11 +263,11 @@ Returns `true` if motor is decelerating
 motor.isDecelerating();
 ```
 
-### bool `isBraking()` **NOT IMPLEMENTED YET**
-Returns `true` if motor is braking
+### ~~bool `isBraking()`~~
+~~Returns `true` if motor is braking~~
 
 ```C++
-motor.isBraking();
+~~motor.isBraking();~~
 ```
 
 
