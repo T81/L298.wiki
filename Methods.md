@@ -29,7 +29,7 @@
   - [`void configCurrentSense(unsigned char currentPin, double supplyVoltageMax, double senseResistor)`](https://github.com/T81/L298/wiki/Methods#void-configcurrentsenseunsigned-char-currentpin-double-supplyvoltagemax-double-senseresistor)
   - [`double getCurrent()`](https://github.com/T81/L298/wiki/Methods#double-getcurrent)
   - [`bool checkOvercurrent()`](https://github.com/T81/L298/wiki/Methods#bool-checkovercurrent)
-  - [`https://github.com/T81/L298/wiki/Methods#double-maxcurrent`](https://github.com/T81/L298/wiki/Methods#double-maxcurrent)
+  - [`double maxcurrent()`](https://github.com/T81/L298/wiki/Methods#double-maxcurrent)
   - [`void resetCurrent()`](https://github.com/T81/L298/wiki/Methods#void-resetcurrent)
 
 ## General
