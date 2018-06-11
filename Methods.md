@@ -91,6 +91,7 @@ for (int thisMotor = 0; thisMotor < numberOfMotors; thisMotor++) {
 If state is `ON` the motor brakes and the `MOTOR_BRAKE` status flag, returned by [`isBrakeOn()`](https://github.com/T81/L298/wiki/Methods#bool-isbrakeon) method, is **set**.
 
 Every other command is **discarded** unless the user explicitly calls the function with the `OFF` literal.
+
 When called with the `OFF` literal, the motor gets in **coast** mode, the `MOTOR_BRAKE` status flag is **cleared** and the motor functionality is restored.
 
 ```C++
@@ -105,7 +106,6 @@ It allows the motor to coast and **sets** the `COAST` status flag, returned by [
 Coast is described in the datasheet as **Free Running Motor Stop**
 
 Motor **brake** should be **OFF** in order to **coast**.
-
 ```C++
 motor.coast();
 ```
