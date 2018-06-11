@@ -19,6 +19,8 @@
   - [`void setSpeed(unsigned char speed)`](./Methods#void-setspeedunsigned-char-speed-extends-methods-basic-functionality)
   - [`setAccelerationTime(unsigned long milliSeconds)`](./Methods#void-setaccelerationtimeunsigned-long-milliseconds)
   - [`bool isAccelerating()`](./Methods#bool-isaccelerating)
+  - [`bool isDecelerating()`](./Methods#bool-isdecelerating)
+  - [`bool isBraking()`](./Methods#bool-isbraking) **NOT IMPLEMENTD YET**
 
 - [Limits functionality](./Methods#limits-functionality)
   - [`void setLimitPins(unsigned char limitCWpin, unsigned char limitCCWpin)`](./Methods#void-setlimitpinsunsigned-char-limitcwpin-unsigned-char-limitccwpin)
@@ -33,6 +35,8 @@
   - [`void resetCurrent()`](./Methods#void-resetcurrent)
 
 - [Position functionality](./Methods#position-functionality)
+  - [`void positionPin`](dsadsfdfsdfsd)
+  - ['
 
 ## General
 ### `void L298()`
@@ -252,9 +256,15 @@ Returns `true` if motor is accelerating
 motor.isAccelerating();
 ```
 
-
-### bool `isBraking()`
+### bool isDecelerating()
 Returns `true` if motor is decelerating
+
+```C++
+motor.isDecelerating();
+```
+
+### bool `isBraking()` **NOT IMPLEMENTED YET**
+Returns `true` if motor is braking
 
 ```C++
 motor.isBraking();
