@@ -266,10 +266,11 @@ motor.isDecelerating();
 ### ~~bool `isBraking()`~~
 ~~Returns `true` if motor is braking~~
 
+~~
 ```C++
-~~motor.isBraking();~~
+motor.isBraking();
 ```
-
+~~
 
 ## Limits functionality
 Enabled by default.
