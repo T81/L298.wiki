@@ -287,6 +287,38 @@ Returns `true` if a collision is detected
 - `supplyVoltage` the Vs value of the L298 IC power supply in Volts
 - `senseResistor` the value of the current sense resistor in Ohms
 
+```C++
+motor.configCurrentSense(A3, 24, 0.001);
+```
 
-### double `getCurrent()`
-returns the current in amperes
+### `void setCurrent(double amperes)`
+Set the maximum current in amperes.
+
+```C++
+motor.setCurrent(1.25);
+```
+
+### `double getCurrent()`
+returns the current ampere measurement
+
+```C++
+motor.getCurrent();
+```
+
+### `bool checkOvercurrent()`
+`true` if current is more or equal to the current value set by `setCurrent(double current)` method
+
+`false` otherwise
+
+`motor.checkOvercurrent();`
+
+
+### `double maxCurrent()`
+returns the maximum recording of current in amperes
+
+`motor.maxCurrent();`
+
+### `void resetCurrent()`
+resets the maximum recording of current
+
+`motor.resetCurrent()`;
