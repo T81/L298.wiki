@@ -178,8 +178,8 @@ motor.isCoasting();
 
 
 ### `bool isBrakeOn()`
-Returns `true` if motor brake has been engaged
-Returns `false` if motor brake has been released
+Returns `true` if motor brake has been engaged.
+Returns `false` if motor brake has been released.
 
 ```C++
 motor.isBrakeON();
