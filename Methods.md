@@ -248,13 +248,17 @@ motor.setAccelerationTime(5000);
 ### bool isAccelerating()
 Returns `true` if motor is accelerating
 
-`motor.isAccelerating();`
+```C++
+motor.isAccelerating();
+```
 
 
 ### bool `isBraking()`
 Returns `true` if motor is decelerating
 
-`motor.isBraking();`
+```C++
+motor.isBraking();
+```
 
 
 ## Limits functionality
