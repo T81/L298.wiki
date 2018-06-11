@@ -178,8 +178,8 @@ motor.isCoasting();
 
 
 ### `bool isBrakeOn()`
-
 Returns `true` if motor brake has been engaged
+
 Returns `false` if motor brake has been released
 
 ```C++
@@ -191,6 +191,7 @@ motor.isBrakeON();
 
 ### `unsigned char getSpeed()`
 Returns the last speed that has been set by `setSpeed()` method.
+
 ```C++
 motor.getSpeed();
 ```
@@ -202,15 +203,18 @@ In case the motor is accelerating or braking, then it returns the current speed 
 **Enabled by default.**
 
 Disable by commenting out the definition in **L298.h** header file.
+
 ```C++
 // comment out the following line to disable "ACCELERATION" functions
 #define ACCELERATION_FUNCTIONS
 ```
+
 **The `update()` method should run periodically in the `void loop()` if acceleration functions are enabled. Make sure your code is non blocking for smooth operation. It can be called multiple times in `void loop()` if needed.**
 
 
 ### `void update()`
 Responsible for the transition of speed between current speed and desired speed, set by [`setSpeed(unsigned char speed)`](https://github.com/T81/L298/wiki/Methods#void-setspeedunsigned-char-speed) method, in the time-frame set by [`setAccelerationTime(unsigned long milliSeconds)`](https://github.com/T81/L298/wiki/Methods#void-setaccelerationtimeunsigned-long-milliseconds) method
+
 ```C++
 void loop() {
 // maybe other code
@@ -223,6 +227,7 @@ motor.update();
 
 
 ### `void setSpeed(unsigned char speed)` (extends method's [basic](https://github.com/T81/L298/wiki/Methods#void-setspeedunsigned-char-speed) functionality)
+
 Computes the slope (dV/dt) for the transition from current speed to selected `speed`, in time (ms) set by `setAccelerationTime(unsigned long milliSeconds)`method. This slope then is used by the [`update()`](https://github.com/T81/L298/wiki/Methods#void-update) method, responsible for the speed transition. 
 
 Calling [`setAccelerationTime(unsigned long milliSeconds)`](setAccelerationTime(unsigned long milliSeconds)) with parameter `milliSeconds` set to **0**, reverts functionality back to [basic](https://github.com/T81/L298/wiki/Methods#void-setspeedunsigned-char-speed).
@@ -252,6 +257,7 @@ Returns `true` if motor is decelerating
 Enabled by default.
 
 Disable by commenting out the definition in **L298.h** header file.
+
 ```C++
 // comment out the following line to disable "LIMITS" functions
 #define LIMITS_FUNCTIONS
@@ -287,7 +293,6 @@ Returns `true` if a collision is detected
 ## Current functionality
 **Note: `update()` method should run periodically in the `void loop()` if current functions are enabled. Make sure your code is non blocking for smooth operation. It can be called multiple times in a loop if needed (rare).**
 
-
 ### `void configCurrentSense(unsigned char currentPin, double supplyVoltageMax, double senseResistor)`
 - `currentPin` is the Arduino AI pin for current sense
 - `supplyVoltage` the Vs value of the L298 IC power supply in Volts
@@ -296,6 +301,7 @@ Returns `true` if a collision is detected
 ```C++
 motor.configCurrentSense(A3, 24, 0.001);
 ```
+
 
 ### `void setCurrent(double amperes)`
 Set the maximum current in amperes.
@@ -307,9 +313,11 @@ motor.setCurrent(1.25);
 ### `double getCurrent()`
 returns the current ampere measurement
 
+
 ```C++
 motor.getCurrent();
 ```
+
 
 ### `bool checkOvercurrent()`
 `true` if current is more or equal to the current value set by [`setCurrent(double current)`](https://github.com/T81/L298/wiki/Methods#void-setcurrentdouble-amperes) method
@@ -323,6 +331,7 @@ motor.getCurrent();
 returns the maximum recording of current in amperes
 
 `motor.maxCurrent();`
+
 
 ### `void resetCurrent()`
 resets the maximum recording of current
