@@ -1,36 +1,36 @@
 # Contents
-- [General](https://github.com/T81/L298/wiki/Methods#general)
-  - [`void L298()`](https://github.com/T81/L298/wiki/Methods#void-l298)
-  - [`void begin(unsigned char enable, unsigned char inputA, unsigned char inputB)`](https://github.com/T81/L298/wiki/Methods#void-beginunsigned-char-enable-unsigned-char-inputa-unsigned-char-inputb)
+- [General](./Methods#general)
+  - [`void L298()`](./Methods#void-l298)
+  - [`void begin(unsigned char enable, unsigned char inputA, unsigned char inputB)`](./Methods#void-beginunsigned-char-enable-unsigned-char-inputa-unsigned-char-inputb)
 
-- [Basic functionality](https://github.com/T81/L298/wiki/Methods#basic-functionality)
-  - [`void brake(bool state)`](https://github.com/T81/L298/wiki/Methods#void-brakebool-state)
-  - [`void coast()`](https://github.com/T81/L298/wiki/Methods#void-coast)
-  - [`void setSpeed(unsigned char speed)`](https://github.com/T81/L298/wiki/Methods#void-setspeedunsigned-char-speed)
-  - [`void setDirection(bool direction)`](https://github.com/T81/L298/wiki/Methods#void-setdirectionbool-direction)
-  - [`bool getDirection()`](https://github.com/T81/L298/wiki/Methods#bool-getdirection)
-  - [`bool isRunning()`](https://github.com/T81/L298/wiki/Methods#bool-isrunning)
-  - [`bool isCoasting()`](https://github.com/T81/L298/wiki/Methods#bool-isrunning)
-  - [`bool isBrakeOn()`](https://github.com/T81/L298/wiki/Methods#bool-isbrakeon)
-  - [`unsigned char getSpeed()`](https://github.com/T81/L298/wiki/Methods#unsigned-char-getspeed)
+- [Basic functionality](./Methods#basic-functionality)
+  - [`void brake(bool state)`](./Methods#void-brakebool-state)
+  - [`void coast()`](./Methods#void-coast)
+  - [`void setSpeed(unsigned char speed)`](./Methods#void-setspeedunsigned-char-speed)
+  - [`void setDirection(bool direction)`](./Methods#void-setdirectionbool-direction)
+  - [`bool getDirection()`](./Methods#bool-getdirection)
+  - [`bool isRunning()`](./Methods#bool-isrunning)
+  - [`bool isCoasting()`](./Methods#bool-isrunning)
+  - [`bool isBrakeOn()`](./Methods#bool-isbrakeon)
+  - [`unsigned char getSpeed()`](./Methods#unsigned-char-getspeed)
 
-- [Acceleration functionality](https://github.com/T81/L298/wiki/Methods#acceleration-functionality)
-  - [`void update()`](https://github.com/T81/L298/wiki/Methods#void-update)
-  - [`void setSpeed(unsigned char speed)`](https://github.com/T81/L298/wiki/Methods#void-setspeedunsigned-char-speed-extends-methods-basic-functionality)
-  - [`setAccelerationTime(unsigned long milliSeconds)`](https://github.com/T81/L298/wiki/Methods#void-setaccelerationtimeunsigned-long-milliseconds)
-  - [`bool isAccelerating()`](https://github.com/T81/L298/wiki/Methods#bool-isaccelerating)
+- [Acceleration functionality](./Methods#acceleration-functionality)
+  - [`void update()`](./Methods#void-update)
+  - [`void setSpeed(unsigned char speed)`](./Methods#void-setspeedunsigned-char-speed-extends-methods-basic-functionality)
+  - [`setAccelerationTime(unsigned long milliSeconds)`](./Methods#void-setaccelerationtimeunsigned-long-milliseconds)
+  - [`bool isAccelerating()`](./Methods#bool-isaccelerating)
 
-- [Limits functionality](https://github.com/T81/L298/wiki/Methods#limits-functionality)
-  - [`void setLimitPins(unsigned char limitCWpin, unsigned char limitCCWpin)`](https://github.com/T81/L298/wiki/Methods#void-setlimitpinsunsigned-char-limitcwpin-unsigned-char-limitccwpin)
-  - [`void limitsConfiguration(unsigned char pullup)`](https://github.com/T81/L298/wiki/Methods#void-limitsconfigurationunsigned-char-pullup)
-  - [`bool checkCollision(bool limit)`](https://github.com/T81/L298/wiki/Methods#bool-checkcollisionbool-limit)
+- [Limits functionality](./Methods#limits-functionality)
+  - [`void setLimitPins(unsigned char limitCWpin, unsigned char limitCCWpin)`](./Methods#void-setlimitpinsunsigned-char-limitcwpin-unsigned-char-limitccwpin)
+  - [`void limitsConfiguration(unsigned char pullup)`](./Methods#void-limitsconfigurationunsigned-char-pullup)
+  - [`bool checkCollision(bool limit)`](./Methods#bool-checkcollisionbool-limit)
 
-- [Current functionality](https://github.com/T81/L298/wiki/Methods#current-functionality)
-  - [`void configCurrentSense(unsigned char currentPin, double supplyVoltageMax, double senseResistor)`](https://github.com/T81/L298/wiki/Methods#void-configcurrentsenseunsigned-char-currentpin-double-supplyvoltagemax-double-senseresistor)
-  - [`double getCurrent()`](https://github.com/T81/L298/wiki/Methods#double-getcurrent)
-  - [`bool checkOvercurrent()`](https://github.com/T81/L298/wiki/Methods#bool-checkovercurrent)
-  - [`double maxcurrent()`](https://github.com/T81/L298/wiki/Methods#double-maxcurrent)
-  - [`void resetCurrent()`](https://github.com/T81/L298/wiki/Methods#void-resetcurrent)
+- [Current functionality](./Methods#current-functionality)
+  - [`void configCurrentSense(unsigned char currentPin, double supplyVoltageMax, double senseResistor)`](./Methods#void-configcurrentsenseunsigned-char-currentpin-double-supplyvoltagemax-double-senseresistor)
+  - [`double getCurrent()`](./Methods#double-getcurrent)
+  - [`bool checkOvercurrent()`](./Methods#bool-checkovercurrent)
+  - [`double maxcurrent()`](./Methods#double-maxcurrent)
+  - [`void resetCurrent()`](./Methods#void-resetcurrent)
 
 ## General
 ### `void L298()`
@@ -71,7 +71,7 @@ Select which Arduino pins are connected to IC's `Enable`, `Input 1` and `Input 2
 
 `Enable` pin should be a **PWM** capable pin.
 
-Configures the pins, sets direction to `CW` and [coasts](https://github.com/T81/L298/wiki/Methods#void-coast) the motor.
+Configures the pins, sets direction to `CW` and [coasts](./Methods#void-coast) the motor.
 
 ```C++
 motor.begin(2, 3, 4);
@@ -88,7 +88,7 @@ for (int thisMotor = 0; thisMotor < numberOfMotors; thisMotor++) {
 
 ## Basic functionality
 ### `void brake(bool state)`
-If state is `ON` the motor brakes and the `MOTOR_BRAKE` status flag, returned by [`isBrakeOn()`](https://github.com/T81/L298/wiki/Methods#bool-isbrakeon) method, is **set**.
+If state is `ON` the motor brakes and the `MOTOR_BRAKE` status flag, returned by [`isBrakeOn()`](./Methods#bool-isbrakeon) method, is **set**.
 
 Every other command is **discarded** unless the user explicitly calls the function with the `OFF` literal.
 
@@ -101,7 +101,7 @@ motor.brake(OFF); // releases motor brake
 
 
 ### `void coast()`
-It allows the motor to coast and **sets** the `COAST` status flag, returned by [`isCoasting()`](https://github.com/T81/L298/wiki/Methods#bool-iscoasting) method.
+It allows the motor to coast and **sets** the `COAST` status flag, returned by [`isCoasting()`](./Methods#bool-iscoasting) method.
 
 Coast is described in the datasheet as **Free Running Motor Stop**
 
@@ -126,8 +126,8 @@ motor.setSpeed(127); // set motor speed to 50%
 ```
 
 Functionality of `setSpeed` method is expanded
-- if [acceleration functions](https://github.com/T81/L298/wiki/Methods#acceleration-functionality) are enabled
-- if [limits functions](https://github.com/T81/L298/wiki/Methods#limits-functionality) are enabled
+- if [acceleration functions](./Methods#acceleration-functionality) are enabled
+- if [limits functions](./Methods#limits-functionality) are enabled
 
 
 ### `void setDirection(bool direction)`
@@ -141,9 +141,9 @@ Functionality of `setSpeed` method is expanded
 - `LEFT`
 - `RIGHT`
 
-Clears the `DIRECTION`status flag, returned by [`getDirection()`](https://github.com/T81/L298/wiki/Methods#bool-getdirection), method in case of `CW`, `BACKWARDS`, `DOWN` or `LEFT`
+Clears the `DIRECTION`status flag, returned by [`getDirection()`](./Methods#bool-getdirection), method in case of `CW`, `BACKWARDS`, `DOWN` or `LEFT`
 
-Sets the `DIRECTION` status flag, returned by [`getDirection()`](https://github.com/T81/L298/wiki/Methods#bool-getdirection), in case of `CCW`, `FORWARD`, `UP` or `RIGHT`
+Sets the `DIRECTION` status flag, returned by [`getDirection()`](./Methods#bool-getdirection), in case of `CCW`, `FORWARD`, `UP` or `RIGHT`
 
 ```C++
 motorX.setDirection(FORWARD);
@@ -186,7 +186,7 @@ Returns `false` if motor brake has been released
 motor.isBrakeON();
 ```
 
-**If brake has been engaged, user must release the brake first, by calling the [`brake(bool state)`](https://github.com/T81/L298/wiki/Methods#void-brakebool-state) method with literal `OFF`, in order to restore the motor functionality.**
+**If brake has been engaged, user must release the brake first, by calling the [`brake(bool state)`](./Methods#void-brakebool-state) method with literal `OFF`, in order to restore the motor functionality.**
 
 
 ### `unsigned char getSpeed()`
@@ -213,7 +213,7 @@ Disable by commenting out the definition in **L298.h** header file.
 
 
 ### `void update()`
-Responsible for the transition of speed between current speed and desired speed, set by [`setSpeed(unsigned char speed)`](https://github.com/T81/L298/wiki/Methods#void-setspeedunsigned-char-speed) method, in the time-frame set by [`setAccelerationTime(unsigned long milliSeconds)`](https://github.com/T81/L298/wiki/Methods#void-setaccelerationtimeunsigned-long-milliseconds) method
+Responsible for the transition of speed between current speed and desired speed, set by [`setSpeed(unsigned char speed)`](./Methods#void-setspeedunsigned-char-speed) method, in the time-frame set by [`setAccelerationTime(unsigned long milliSeconds)`](./Methods#void-setaccelerationtimeunsigned-long-milliseconds) method
 
 ```C++
 void loop() {
@@ -226,13 +226,13 @@ motor.update();
 ```
 
 
-### `void setSpeed(unsigned char speed)` (extends method's [basic](https://github.com/T81/L298/wiki/Methods#void-setspeedunsigned-char-speed) functionality)
+### `void setSpeed(unsigned char speed)` (extends method's [basic](./Methods#void-setspeedunsigned-char-speed) functionality)
 
 Computes the slope (dV/dt) for the transition from current speed to selected `speed`, in time (ms) set by [`setAccelerationTime(unsigned long milliSeconds)`](./Methods#void-setaccelerationtimeunsigned-long-milliseconds) method.
 
-This slope then is used by the [`update()`](https://github.com/T81/L298/wiki/Methods#void-update) method, responsible for the speed transition. 
+This slope then is used by the [`update()`](./Methods#void-update) method, responsible for the speed transition. 
 
-Calling [`setAccelerationTime(unsigned long milliSeconds)`](./Methods#void-setaccelerationtimeunsigned-long-milliseconds) with parameter `milliSeconds` set to **0**, reverts functionality back to [basic](https://github.com/T81/L298/wiki/Methods#void-setspeedunsigned-char-speed).
+Calling [`setAccelerationTime(unsigned long milliSeconds)`](./Methods#void-setaccelerationtimeunsigned-long-milliseconds) with parameter `milliSeconds` set to **0**, reverts functionality back to [basic](./Methods#void-setspeedunsigned-char-speed).
 
 
 ### `void setAccelerationTime(unsigned long milliSeconds)`
@@ -322,9 +322,9 @@ motor.getCurrent();
 
 
 ### `bool checkOvercurrent()`
-`true` if current is more or equal to the current value set by [`setCurrent(double current)`](https://github.com/T81/L298/wiki/Methods#void-setcurrentdouble-amperes) method
+`true` if current is more or equal to the current value set by [`setCurrent(double current)`](./Methods#void-setcurrentdouble-amperes) method
 
-`false` otherwise or if [`setCurrent(double current)`](https://github.com/T81/L298/wiki/Methods#void-setcurrentdouble-amperes) set to zero (0)
+`false` otherwise or if [`setCurrent(double current)`](./Methods#void-setcurrentdouble-amperes) set to zero (0)
 
 `motor.checkOvercurrent();`
 
