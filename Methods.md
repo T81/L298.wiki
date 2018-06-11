@@ -20,7 +20,7 @@
   - [`setAccelerationTime(unsigned long milliSeconds)`](./Methods#void-setaccelerationtimeunsigned-long-milliseconds)
   - [`bool isAccelerating()`](./Methods#bool-isaccelerating)
   - [`bool isDecelerating()`](./Methods#bool-isdecelerating)
-  - [`bool isBraking()`](./Methods#bool-isbraking) **NOT IMPLEMENTD YET**
+  - ~~[`bool isBraking()`](./Methods#bool-isbraking)~~
 
 - [Limits functionality](./Methods#limits-functionality)
   - [`void setLimitPins(unsigned char limitCWpin, unsigned char limitCCWpin)`](./Methods#void-setlimitpinsunsigned-char-limitcwpin-unsigned-char-limitccwpin)
