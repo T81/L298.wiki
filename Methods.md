@@ -125,7 +125,7 @@ Sets the `RUNNING` status flag, return by [isRunning()](isRunn) method, if `spee
 motor.setSpeed(127); // set motor speed to 50%
 ```
 
-Functionality of `setSpeed `method is expanded
+Functionality of `setSpeed` method is expanded
 - if [acceleration functions](https://github.com/T81/L298/wiki/Methods#acceleration-functionality) are enabled
 - if [limits functions](https://github.com/T81/L298/wiki/Methods#limits-functionality) are enabled
 
@@ -143,7 +143,7 @@ Functionality of `setSpeed `method is expanded
 
 Clears the `DIRECTION`status flag, returned by [`getDirection()`](https://github.com/T81/L298/wiki/Methods#bool-getdirection), method in case of `CW`, `BACKWARDS`, `DOWN` or `LEFT`
 
-Sets the `DIRECTION` status flag, returned by [`getDirection()`](https://github.com/T81/L298/wiki/Methods#bool-getdirection), in case of  `CCW`, `FORWARD`, `UP` or `RIGHT`
+Sets the `DIRECTION` status flag, returned by [`getDirection()`](https://github.com/T81/L298/wiki/Methods#bool-getdirection), in case of `CCW`, `FORWARD`, `UP` or `RIGHT`
 
 ```C++
 motorX.setDirection(FORWARD);
@@ -242,7 +242,7 @@ motor.setAccelerationTime(5000);
 
 
 ### bool isAccelerating()
-Returns `true `if motor is accelerating
+Returns `true` if motor is accelerating
 
 `motor.isAccelerating();`
 
