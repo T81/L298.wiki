@@ -282,48 +282,6 @@ motor.isBraking();
 ```
 
 
-## Limits functionality
-Enabled by default.
-
-Disable by commenting out the definition in **L298.h** header file.
-
-```C++
-// comment out the following line to disable "LIMITS" functions
-#define LIMITS_FUNCTIONS
-```
-
-Limits functions are particularly useful in linear motion systems in order to check for and avoid collisions.
-
-**Note: [`update()`](./Methods#void-update-1) method should run periodically in the `void loop()` if limits functions are enabled. Make sure your code is non blocking for smooth operation. It can be called multiple times in a loop if needed (rare).**
-
-
-### `void update()`
-Checks the limit pins set by [`void setLimitPins(unsigned char limitCWpin, unsigned char limitCCWpin)`](./Methods#void-setlimitpinsunsigned-char-limitcwpin-unsigned-char-limitccwpin) method
-## Digital limits
-### `void setLimitPins(unsigned char limitCWpin, unsigned char limitCCWpin)`
-`limitCWpin` corresponds to Arduino pin used for the absolute `CW`, `BACKWARDS`, `DOWN` or `LEFT` limit
-
-`limitCCWpin` corresponds to Arduino pin used for the absolute `CCW`, `FORWARD`, `UP` or `RIGHT` limit
-
-
-### `void limitsConfiguration`(unsigned char pullup)
-Configures the pins selected by `setLimitPins(unsigned char limitCWpin, unsigned char limitCCWpin)` method.
-
-`pullup` parameter can be either literal `NO_PULLUP`, `EXTERNAL_PULLUP` or `INTERNAL_PULLUP`
-
-Once this method is called, the pins and its configuration can not be changed in runtime (while program is running).
-
-- `NO_PULLUP`: No pullup resistors are used. Reading `HIGH` on digital pins `limitCWpin`, `limitCCWpin` means collision is detected.
-- `EXTERNAL_PULLUP`: External pullup resistors are in use. A collision condition is detected if reading `LOW` on digital pins `limitCWpin`, `limitCCWpin`.
-- `INTERNAL_PULLUP`: Sets up Arduino's internal pullup resistors. A collision condition is detected if reading `LOW` on digital pins `limitCWpin`, `limitCCWpin`.
-
-
-### `bool checkCollision(bool limit)`
-`limit` parameter accepts the direction literals `CW`, `CCW`, `FORWARD`, `BACKWARDS`, `UP`, `DOWN`, `LEFT`, `RIGHT`
-
-Returns `true` if a collision is detected
-
-
 ## Current functionality
 **Note: `update()` method should run periodically in the `void loop()` if current functions are enabled. Make sure your code is non blocking for smooth operation. It can be called multiple times in a loop if needed (rare).**
 
@@ -378,6 +336,48 @@ resets the maximum recording of current
 ```C++
 motor.resetCurrent();
 ```
+
+
+## Limits functionality
+Enabled by default.
+
+Disable by commenting out the definition in **L298.h** header file.
+
+```C++
+// comment out the following line to disable "LIMITS" functions
+#define LIMITS_FUNCTIONS
+```
+
+Limits functions are particularly useful in linear motion systems in order to check for and avoid collisions.
+
+**Note: [`update()`](./Methods#void-update-1) method should run periodically in the `void loop()` if limits functions are enabled. Make sure your code is non blocking for smooth operation. It can be called multiple times in a loop if needed (rare).**
+
+
+### `void update()`
+Checks the limit pins set by [`void setLimitPins(unsigned char limitCWpin, unsigned char limitCCWpin)`](./Methods#void-setlimitpinsunsigned-char-limitcwpin-unsigned-char-limitccwpin) method
+## Digital limits
+### `void setLimitPins(unsigned char limitCWpin, unsigned char limitCCWpin)`
+`limitCWpin` corresponds to Arduino pin used for the absolute `CW`, `BACKWARDS`, `DOWN` or `LEFT` limit
+
+`limitCCWpin` corresponds to Arduino pin used for the absolute `CCW`, `FORWARD`, `UP` or `RIGHT` limit
+
+
+### `void limitsConfiguration`(unsigned char pullup)
+Configures the pins selected by `setLimitPins(unsigned char limitCWpin, unsigned char limitCCWpin)` method.
+
+`pullup` parameter can be either literal `NO_PULLUP`, `EXTERNAL_PULLUP` or `INTERNAL_PULLUP`
+
+Once this method is called, the pins and its configuration can not be changed in runtime (while program is running).
+
+- `NO_PULLUP`: No pullup resistors are used. Reading `HIGH` on digital pins `limitCWpin`, `limitCCWpin` means collision is detected.
+- `EXTERNAL_PULLUP`: External pullup resistors are in use. A collision condition is detected if reading `LOW` on digital pins `limitCWpin`, `limitCCWpin`.
+- `INTERNAL_PULLUP`: Sets up Arduino's internal pullup resistors. A collision condition is detected if reading `LOW` on digital pins `limitCWpin`, `limitCCWpin`.
+
+
+### `bool checkCollision(bool limit)`
+`limit` parameter accepts the direction literals `CW`, `CCW`, `FORWARD`, `BACKWARDS`, `UP`, `DOWN`, `LEFT`, `RIGHT`
+
+Returns `true` if a collision is detected
 
 
 ## Position functionality
