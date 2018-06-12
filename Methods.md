@@ -45,8 +45,8 @@
 
 
 
-### **General**
-#### `void L298()`
+## **General**
+### `void L298()`
 Instantiates an L298 object
 
 ```C++
@@ -79,7 +79,7 @@ L298 motor[numberOfMotors] = {
 ```
 
 
-#### `void begin(unsigned char enable, unsigned char inputA, unsigned char inputB)`
+### `void begin(unsigned char enable, unsigned char inputA, unsigned char inputB)`
 Run once in `Setup()` loop.
 
 Select which Arduino pins are connected to IC's `Enable`, `Input 1` and `Input 2` pins, respectively.
@@ -101,8 +101,8 @@ for (int thisMotor = 0; thisMotor < numberOfMotors; thisMotor++) {
 ```
 
 
-### **Basic**
-#### `void brake(bool state)`
+## **Basic**
+### `void brake(bool state)`
 If state is `ON` the motor brakes and the `MOTOR_BRAKE` status flag, returned by [`isBrakeOn()`](./Methods#bool-isbrakeon) method, is **set**.
 
 Every other command is **discarded** unless the user explicitly calls the function with the `OFF` literal.
@@ -115,7 +115,7 @@ motor.brake(OFF); // releases motor brake
 ```
 
 
-#### `void coast()`
+### `void coast()`
 It allows the motor to coast and **sets** the `COAST` status flag, returned by [`isCoasting()`](./Methods#bool-iscoasting) method.
 
 Coast is described in the datasheet as **Free Running Motor Stop**
@@ -127,7 +127,7 @@ motor.coast();
 ```
 
 
-#### `void setSpeed(unsigned char speed)`
+### `void setSpeed(unsigned char speed)`
 `speed` parameter sets the speed of of the motor by changing the duty cycle of `enable` pin.
 
 It accepts values between **0 - 255**, mapped to **0% - 100%** speed, respectively.
@@ -145,7 +145,7 @@ Functionality of `setSpeed` method is expanded
 - if [limits functions](./Methods#limits-functionality) are enabled
 
 
-#### `void setDirection(bool direction)`
+### `void setDirection(bool direction)`
 `direction` parameter accepts the following literals:
 - `CW`
 - `CCW`
@@ -167,7 +167,7 @@ motorZ.setDirection(RIGHT);
 ```
 
 
-#### `bool getDirection()`
+### `bool getDirection()`
 Returns `true` if direction is set either to `CCW`, `FORWARD`, `UP` or `RIGHT`
 
 Returns `false` if direction is set either to `CW`, `BACKWARDS`, `DOWN` or `LEFT`
@@ -177,7 +177,7 @@ motor.getDirection();
 ```
 
 
-#### `bool isRunning()`
+### `bool isRunning()`
 Returns `true` if motor is running, `false` otherwise.
 
 ```C++
@@ -185,14 +185,14 @@ motor.isRunning();
 ```
 
 
-#### `bool isCoasting()`
+### `bool isCoasting()`
 Returns `true` if motor is coasting, `false` on all other cases.
 ```C++
 motor.isCoasting();
 ```
 
 
-#### `bool isBrakeOn()`
+### `bool isBrakeOn()`
 Returns `true` if motor brake has been engaged
 
 Returns `false` if motor brake has been released
@@ -204,7 +204,7 @@ motor.isBrakeON();
 **If brake has been engaged, user must release the brake first, by calling the [`brake(bool state)`](./Methods#void-brakebool-state) method with literal `OFF`, in order to restore the motor functionality.**
 
 
-#### `unsigned char getSpeed()`
+### `unsigned char getSpeed()`
 Returns the last speed that has been set by `setSpeed()` method.
 
 ```C++
@@ -214,7 +214,7 @@ motor.getSpeed();
 In case the motor is accelerating or braking, then it returns the current speed of the motor, which is the speed of the motor at the time the method is called.
 
 
-### **Acceleration**
+## **Acceleration**
 **Enabled by default.**
 
 Disable by commenting out the definition in **L298.h** header file.
@@ -225,7 +225,7 @@ Disable by commenting out the definition in **L298.h** header file.
 ```
 
 
-#### `void update()`
+### `void update()`
 Responsible for the transition of speed between current speed and desired speed, set by [`setSpeed(unsigned char speed)`](./Methods#void-setspeedunsigned-char-speed) method, in the time-frame set by [`setAccelerationTime(unsigned long milliSeconds)`](./Methods#void-setaccelerationtimeunsigned-long-milliseconds) method
 
 ```C++
@@ -241,7 +241,7 @@ void loop() {
 **The [`update()`](./Methods#void-update) method should run periodically in the `void loop()` when acceleration functions are enabled. Make sure your code is non blocking for smooth operation. It can be called multiple times in `void loop()` if needed.**
 
 
-#### `void setSpeed(unsigned char speed)` (extends method's [basic](./Methods#void-setspeedunsigned-char-speed) functionality)
+### `void setSpeed(unsigned char speed)` (extends method's [basic](./Methods#void-setspeedunsigned-char-speed) functionality)
 
 Computes the slope (dV/dt) for the transition from current speed to selected `speed`, in time (ms) set by [`setAccelerationTime(unsigned long milliSeconds)`](./Methods#void-setaccelerationtimeunsigned-long-milliseconds) method.
 
@@ -250,7 +250,7 @@ This slope then is used by the [`update()`](./Methods#void-update) method, respo
 Calling [`setAccelerationTime(unsigned long milliSeconds)`](./Methods#void-setaccelerationtimeunsigned-long-milliseconds) with parameter `milliSeconds` set to **0**, reverts functionality back to [basic](./Methods#void-setspeedunsigned-char-speed).
 
 
-#### `void setAccelerationTime(unsigned long milliSeconds)`
+### `void setAccelerationTime(unsigned long milliSeconds)`
 Sets the transition time between the current speed and the desired speed, set by calling `setSpeed()` method, in milliseconds.
 
 ```C++
@@ -258,7 +258,7 @@ motor.setAccelerationTime(5000);
 ```
 
 
-#### `bool isAccelerating()`
+### `bool isAccelerating()`
 Returns `true` if motor is accelerating
 
 ```C++
@@ -266,7 +266,7 @@ motor.isAccelerating();
 ```
 
 
-#### `bool isDecelerating()`
+### `bool isDecelerating()`
 Returns `true` if motor is decelerating
 
 ```C++
@@ -274,7 +274,7 @@ motor.isDecelerating();
 ```
 
 
-#### ~~`bool isBraking()`~~
+### ~~`bool isBraking()`~~
 ~~Returns `true` if motor is braking~~
 
 ```C++
@@ -282,17 +282,17 @@ motor.isBraking();
 ```
 
 
-### **Current**
+## **Current**
 **Enabled by default.**
 
 
-#### void update
+### void update
 gfdhdfghfdh
 
 **Note: [`update()`](./Methods#void-update-1) method should run periodically in the `void loop()` if current functions are enabled. Make sure your code is non blocking for smooth operation. It can be called multiple times in a loop if needed.**
 
 
-#### `void configCurrentSense(unsigned char sensePin, double supplyVoltageMax, double senseResistor)`
+### `void configCurrentSense(unsigned char sensePin, double supplyVoltageMax, double senseResistor)`
 - `sensePin` is the Arduino AI pin for current sense
 - `supplyVoltage` the Vs value of the L298 IC power supply in Volts
 - `senseResistor` the value of the current sense resistor in Ohms
@@ -302,7 +302,7 @@ motor.configCurrentSense(A3, 24, 0.001);
 ```
 
 
-#### `void setCurrent(double amperes)`
+### `void setCurrent(double amperes)`
 Set the maximum current in amperes.
 
 Disable
@@ -312,7 +312,7 @@ motor.setCurrent(1.25);
 ```
 
 
-#### `double getCurrent()`
+### `double getCurrent()`
 returns the current ampere measurement
 
 
@@ -321,7 +321,7 @@ motor.getCurrent();
 ```
 
 
-#### `bool checkOvercurrent()`
+### `bool checkOvercurrent()`
 `true` if current is more or equal to the current value set by [`setCurrent(double current)`](./Methods#void-setcurrentdouble-amperes) method
 
 `false` otherwise
@@ -331,7 +331,7 @@ motor.checkOvercurrent();
 ```
 
 
-#### `double maxCurrent()`
+### `double maxCurrent()`
 returns the maximum recording of current in amperes
 
 ```C++
@@ -339,7 +339,7 @@ motor.maxCurrent();
 ```
 
 
-#### `void resetCurrent()`
+### `void resetCurrent()`
 resets the maximum recording of current
 
 ```C++
@@ -347,7 +347,7 @@ motor.resetCurrent();
 ```
 
 
-### Limits
+## Limits
 **Enabled by default.**
 
 Disable by commenting out the definition in **L298.h** header file.
@@ -372,14 +372,14 @@ motor.update();
 **Note: [`update()`](./Methods#void-update-2) method should run periodically in the `void loop()` if limits functions are enabled. Make sure your code is non blocking for smooth operation. It can be called multiple times in a loop if needed.**
 
 
-### **Position**
+## **Position**
 
-#### `void update()`
+### `void update()`
 **Note: `update()` method should run periodically in the `void loop()` if current functions are enabled. Make sure your code is non blocking for smooth operation. It can be called multiple times in a loop if needed (rare).**
 
 ### Analog
 
-#### `void positionPin(unsigned char pin)`
+### `void positionPin(unsigned char pin)`
 `pin` the Arduino AI pin used for position sensor reading (e.g potentiometer)
 
 ```C++
@@ -387,16 +387,16 @@ motor.positionPin(A0);
 ```
 
 
-#### `int getPosition()`
+### `int getPosition()`
 Return the current position of the motor in terms of bits (0 - 1023)
 
 ```C++
 motor.getPosition();
 ```
 
-### Analog limits
+## Analog limits
 
-#### `void setPositionLimits(int lowerLimit, int upperLimit)`
+### `void setPositionLimits(int lowerLimit, int upperLimit)`
 `lowerLimit` the lower limit of position sensor reading at which or below the motor is stopped. Range: 0 - 1023
 
 `upperLimit` the upper limit of position sensor reading at which or above the motor is stopped. Range: 0 - 1023
@@ -406,7 +406,7 @@ motor.getPosition();
 When called the analog limits are enabled.
 
 
-#### `void analogLimits(bool enable)`
+### `void analogLimits(bool enable)`
 `enable` parameter can be `ON` or `OFF`.
 
 Enable or disable the analog limits.
@@ -415,14 +415,14 @@ Enable or disable the analog limits.
 motor.analogLimits(OFF);
 ```
 
-### Digital limits
-#### `void setLimitPins(unsigned char limitCWpin, unsigned char limitCCWpin)`
+## Digital limits
+### `void setLimitPins(unsigned char limitCWpin, unsigned char limitCCWpin)`
 `limitCWpin` corresponds to Arduino pin used for the absolute `CW`, `BACKWARDS`, `DOWN` or `LEFT` limit
 
 `limitCCWpin` corresponds to Arduino pin used for the absolute `CCW`, `FORWARD`, `UP` or `RIGHT` limit
 
 
-#### `void limitsConfiguration`(unsigned char pullup)
+### `void limitsConfiguration`(unsigned char pullup)
 Configures the pins selected by `setLimitPins(unsigned char limitCWpin, unsigned char limitCCWpin)` method.
 
 `pullup` parameter can be either literal `NO_PULLUP`, `EXTERNAL_PULLUP` or `INTERNAL_PULLUP`
@@ -434,7 +434,7 @@ Once this method is called, the pins and its configuration can not be changed in
 - `INTERNAL_PULLUP`: Sets up Arduino's internal pullup resistors. A collision condition is detected if reading `LOW` on digital pins `limitCWpin`, `limitCCWpin`.
 
 
-#### `bool checkCollision(bool limit)`
+### `bool checkCollision(bool limit)`
 `limit` parameter accepts the direction literals `CW`, `CCW`, `FORWARD`, `BACKWARDS`, `UP`, `DOWN`, `LEFT`, `RIGHT`
 
 Returns `true` if a collision is detected
