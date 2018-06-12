@@ -29,19 +29,20 @@
   - [`double maxcurrent()`](./Methods#double-maxcurrent)
   - [`void resetCurrent()`](./Methods#void-resetcurrent)
 
-- [Limits functionality](./Methods#limits-functionality)
-  - [Digital limits](./Methods#digital-limits)
-    - [`void setLimitPins(unsigned char limitCWpin, unsigned char limitCCWpin)`](./Methods#void-setlimitpinsunsigned-char-limitcwpin-unsigned-char-limitccwpin)
-    - [`void configLimitPins(unsigned char pullup)`](./Methods#void-limitsconfigurationunsigned-char-pullup)
-    - [`bool checkCollision(bool limit)`](./Methods#bool-checkcollisionbool-limit)
-  - Analog limits
-    - df
-
 - [Position functionality](./Methods#position-functionality)
-  - [`void positionPin(unsigned char pin)`](./Methods#void-positionpinunsigned-char-pin)
-  - [`void setPositionLimits(int lowerLimit, int upperLimit)`](./Methods#void-setpositionlimitsint-lowerlimit-int-upperlimit)
-  - [`void analogLimits(bool enable)`](./Methods#void-analoglimitsbool-enable)
-  - [`int getPosition()`](./Methods#int-getposition)
+  - [Analog]
+    - [`void positionPin(unsigned char pin)`](./Methods#void-positionpinunsigned-char-pin)
+    - [`void setPositionLimits(int lowerLimit, int upperLimit)`](./Methods#void-setpositionlimitsint-lowerlimit-int-upperlimit)
+    - [`int getPosition()`](./Methods#int-getposition)
+    - [Analog limits]
+      - [`void analogLimits(bool enable)`](./Methods#void-analoglimitsbool-enable)
+  - [Digital]
+    - [Digital limits]
+      - [`void setLimitPins(unsigned char limitCWpin, unsigned char limitCCWpin)`](./Methods#void-setlimitpinsunsigned-char-limitcwpin-unsigned-char-limitccwpin)
+      - [`void configLimitPins(unsigned char pullup)`](./Methods#void-limitsconfigurationunsigned-char-pullup)
+      - [`bool checkCollision(bool limit)`](./Methods#bool-checkcollisionbool-limit)
+
+
 
 
 ## General
