@@ -24,7 +24,7 @@
 
 - [Current](./Methods#current-functionality)
   - [`void configCurrentSense(unsigned char currentPin, double supplyVoltageMax, double senseResistor)`](./Methods#void-configcurrentsenseunsigned-char-currentpin-double-supplyvoltagemax-double-senseresistor)
-  - [`void setCurrent(double amperes)`](./Methods#void-setcurrentdouble amperes)
+  - [`void setCurrent(double amperes)`](./Methods#void-setcurrentdouble-amperes)
   - [`double getCurrent()`](./Methods#double-getcurrent)
   - [`bool checkOvercurrent()`](./Methods#bool-checkovercurrent)
   - [`double maxcurrent()`](./Methods#double-maxcurrent)
