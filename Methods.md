@@ -1,9 +1,10 @@
-## Contents
-- [General](./Methods#general)
+Contents
+========
+- **[General](./Methods#general)**
   - [`void L298()`](./Methods#void-l298)
   - [`void begin(unsigned char enable, unsigned char inputA, unsigned char inputB)`](./Methods#void-beginunsigned-char-enable-unsigned-char-inputa-unsigned-char-inputb)
 
-- [Basic](./Methods#basic-functionality) 
+- **[Basic](./Methods#basic-functionality)**
   - [`void brake(bool state)`](./Methods#void-brakebool-state)
   - [`void coast()`](./Methods#void-coast)
   - [`void setSpeed(unsigned char speed)`](./Methods#void-setspeedunsigned-char-speed)
@@ -14,7 +15,7 @@
   - [`bool isBrakeOn()`](./Methods#bool-isbrakeon)
   - [`unsigned char getSpeed()`](./Methods#unsigned-char-getspeed)
 
-- [Acceleration](./Methods#acceleration-functionality)
+- **[Acceleration](./Methods#acceleration-functionality)**
   - [`void update()`](./Methods#void-update)
   - [`void setSpeed(unsigned char speed)`](./Methods#void-setspeedunsigned-char-speed-extends-methods-basic-functionality)
   - [`void setAccelerationTime(unsigned long milliSeconds)`](./Methods#void-setaccelerationtimeunsigned-long-milliseconds)
@@ -22,7 +23,7 @@
   - [`bool isDecelerating()`](./Methods#bool-isdecelerating)
   - ~~[`bool isBraking()`](./Methods#bool-isbraking)~~
 
-- [Current](./Methods#current-functionality)
+- **[Current](./Methods#current-functionality)**
   - [`void configCurrentSense(unsigned char currentPin, double supplyVoltageMax, double senseResistor)`](./Methods#void-configcurrentsenseunsigned-char-currentpin-double-supplyvoltagemax-double-senseresistor)
   - [`void setCurrent(double amperes)`](./Methods#void-setcurrentdouble-amperes)
   - [`double getCurrent()`](./Methods#double-getcurrent)
@@ -30,14 +31,14 @@
   - [`double maxcurrent()`](./Methods#double-maxcurrent)
   - [`void resetCurrent()`](./Methods#void-resetcurrent)
 
-- [Position](./Methods#position-functionality)
-  - [Analog]
+- **[Position](./Methods#position-functionality)**
+  - **[Analog]**
     - [`void positionPin(unsigned char pin)`](./Methods#void-positionpinunsigned-char-pin)
     - [`void setPositionLimits(int lowerLimit, int upperLimit)`](./Methods#void-setpositionlimitsint-lowerlimit-int-upperlimit)
     - [`int getPosition()`](./Methods#int-getposition)
-  - [Analog limits]
+  - **[Analog limits]**
     - [`void analogLimits(bool enable)`](./Methods#void-analoglimitsbool-enable)
-  - [Digital limits]
+  - **[Digital limits]**
     - [`void setLimitPins(unsigned char limitCWpin, unsigned char limitCCWpin)`](./Methods#void-setlimitpinsunsigned-char-limitcwpin-unsigned-char-limitccwpin)
     - [`void configLimitPins(unsigned char pullup)`](./Methods#void-limitsconfigurationunsigned-char-pullup)
     - [`bool checkCollision(bool limit)`](./Methods#bool-checkcollisionbool-limit)
