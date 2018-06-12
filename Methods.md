@@ -3,7 +3,7 @@
   - [`void L298()`](./Methods#void-l298)
   - [`void begin(unsigned char enable, unsigned char inputA, unsigned char inputB)`](./Methods#void-beginunsigned-char-enable-unsigned-char-inputa-unsigned-char-inputb)
 
-- [Basic functionality](./Methods#basic-functionality) 
+- [Basic](./Methods#basic-functionality) 
   - [`void brake(bool state)`](./Methods#void-brakebool-state)
   - [`void coast()`](./Methods#void-coast)
   - [`void setSpeed(unsigned char speed)`](./Methods#void-setspeedunsigned-char-speed)
@@ -14,7 +14,7 @@
   - [`bool isBrakeOn()`](./Methods#bool-isbrakeon)
   - [`unsigned char getSpeed()`](./Methods#unsigned-char-getspeed)
 
-- [Acceleration functionality](./Methods#acceleration-functionality)
+- [Acceleration](./Methods#acceleration-functionality)
   - [`void update()`](./Methods#void-update)
   - [`void setSpeed(unsigned char speed)`](./Methods#void-setspeedunsigned-char-speed-extends-methods-basic-functionality)
   - [`void setAccelerationTime(unsigned long milliSeconds)`](./Methods#void-setaccelerationtimeunsigned-long-milliseconds)
@@ -22,14 +22,14 @@
   - [`bool isDecelerating()`](./Methods#bool-isdecelerating)
   - ~~[`bool isBraking()`](./Methods#bool-isbraking)~~
 
-- [Current functionality](./Methods#current-functionality)
+- [Current](./Methods#current-functionality)
   - [`void configCurrentSense(unsigned char currentPin, double supplyVoltageMax, double senseResistor)`](./Methods#void-configcurrentsenseunsigned-char-currentpin-double-supplyvoltagemax-double-senseresistor)
   - [`double getCurrent()`](./Methods#double-getcurrent)
   - [`bool checkOvercurrent()`](./Methods#bool-checkovercurrent)
   - [`double maxcurrent()`](./Methods#double-maxcurrent)
   - [`void resetCurrent()`](./Methods#void-resetcurrent)
 
-- [Position functionality](./Methods#position-functionality)
+- [Position](./Methods#position-functionality)
   - [Analog]
     - [`void positionPin(unsigned char pin)`](./Methods#void-positionpinunsigned-char-pin)
     - [`void setPositionLimits(int lowerLimit, int upperLimit)`](./Methods#void-setpositionlimitsint-lowerlimit-int-upperlimit)
@@ -101,7 +101,7 @@ for (int thisMotor = 0; thisMotor < numberOfMotors; thisMotor++) {
 ```
 
 
-## Basic functionality
+## Basic
 ### `void brake(bool state)`
 If state is `ON` the motor brakes and the `MOTOR_BRAKE` status flag, returned by [`isBrakeOn()`](./Methods#bool-isbrakeon) method, is **set**.
 
@@ -214,7 +214,7 @@ motor.getSpeed();
 In case the motor is accelerating or braking, then it returns the current speed of the motor, which is the speed of the motor at the time the method is called.
 
 
-## Acceleration functionality
+## Acceleration
 **Enabled by default.**
 
 Disable by commenting out the definition in **L298.h** header file.
@@ -282,13 +282,15 @@ motor.isBraking();
 ```
 
 
-## Current functionality
+## Current
 **Enabled by default.**
 
-**Note: [`update()`](./Methods#void-update-1) method should run periodically in the `void loop()` if current functions are enabled. Make sure your code is non blocking for smooth operation. It can be called multiple times in a loop if needed.**
 
 ### void update
 gfdhdfghfdh
+
+**Note: [`update()`](./Methods#void-update-1) method should run periodically in the `void loop()` if current functions are enabled. Make sure your code is non blocking for smooth operation. It can be called multiple times in a loop if needed.**
+
 
 ### `void configCurrentSense(unsigned char sensePin, double supplyVoltageMax, double senseResistor)`
 - `sensePin` is the Arduino AI pin for current sense
@@ -343,7 +345,7 @@ motor.resetCurrent();
 ```
 
 
-## Limits functionality
+## Limits
 **Enabled by default.**
 
 Disable by commenting out the definition in **L298.h** header file.
@@ -393,7 +395,7 @@ Once this method is called, the pins and its configuration can not be changed in
 Returns `true` if a collision is detected
 
 
-## Position functionality
+## Position
 
 ### `void update()`
 **Note: `update()` method should run periodically in the `void loop()` if current functions are enabled. Make sure your code is non blocking for smooth operation. It can be called multiple times in a loop if needed (rare).**
