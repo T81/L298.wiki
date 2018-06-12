@@ -119,7 +119,7 @@ motor.brake(OFF); // releases motor brake
 ## `void coast()`
 It allows the motor to coast and **sets** the `COAST` status flag, returned by [`isCoasting()`](./Methods#bool-iscoasting) method.
 
-Coast is described in the datasheet as **Free Running Motor Stop**
+Coast is described in the datasheet [[pfd](http://www.st.com/resource/en/datasheet/l298.pdf)] as **Free Running Motor Stop**
 
 Motor **brake** should be **OFF** in order to **coast**.
 
