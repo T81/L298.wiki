@@ -221,7 +221,7 @@ Disable by commenting out the definition in **L298.h** header file.
 #define ACCELERATION_FUNCTIONS
 ```
 
-**The `update()` method should run periodically in the `void loop()` if acceleration functions are enabled. Make sure your code is non blocking for smooth operation. It can be called multiple times in `void loop()` if needed.**
+*The [`update()`](./Methods#void-update-1) method should run periodically in the `void loop()` when acceleration functions are enabled. Make sure your code is non blocking for smooth operation. It can be called multiple times in `void loop()` if needed.*
 
 
 ### `void update()`
