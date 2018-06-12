@@ -47,7 +47,7 @@ Contents
 
 
 # **General**
-## `void L298()`
+## void L298()
 Instantiates an L298 object
 
 ```C++
