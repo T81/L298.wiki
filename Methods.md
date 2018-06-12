@@ -293,6 +293,7 @@ Limits functions are particularly useful in linear motion systems in order to ch
 **Note: `update()` method should run periodically in the `void loop()` if limits functions are enabled. Make sure your code is non blocking for smooth operation. It can be called multiple times in a loop if needed (rare).**
 
 
+## Digital limits
 ### `void setLimitPins(unsigned char limitCWpin, unsigned char limitCCWpin)`
 `limitCWpin` corresponds to Arduino pin used for the absolute `CW`, `BACKWARDS`, `DOWN` or `LEFT` limit
 
