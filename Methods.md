@@ -46,7 +46,7 @@
 
 
 
-## General
+## **General**
 ### `void L298()`
 Instantiates an L298 object
 
@@ -102,7 +102,7 @@ for (int thisMotor = 0; thisMotor < numberOfMotors; thisMotor++) {
 ```
 
 
-## Basic
+## **Basic**
 ### `void brake(bool state)`
 If state is `ON` the motor brakes and the `MOTOR_BRAKE` status flag, returned by [`isBrakeOn()`](./Methods#bool-isbrakeon) method, is **set**.
 
@@ -215,7 +215,7 @@ motor.getSpeed();
 In case the motor is accelerating or braking, then it returns the current speed of the motor, which is the speed of the motor at the time the method is called.
 
 
-## Acceleration
+## **Acceleration**
 **Enabled by default.**
 
 Disable by commenting out the definition in **L298.h** header file.
@@ -283,7 +283,7 @@ motor.isBraking();
 ```
 
 
-## Current
+## **Current**
 **Enabled by default.**
 
 
@@ -306,6 +306,8 @@ motor.configCurrentSense(A3, 24, 0.001);
 ### `void setCurrent(double amperes)`
 Set the maximum current in amperes.
 
+Disable
+
 ```C++
 motor.setCurrent(1.25);
 ```
@@ -323,7 +325,7 @@ motor.getCurrent();
 ### `bool checkOvercurrent()`
 `true` if current is more or equal to the current value set by [`setCurrent(double current)`](./Methods#void-setcurrentdouble-amperes) method
 
-`false` otherwise or if [`setCurrent(double current)`](./Methods#void-setcurrentdouble-amperes) set to zero (0)
+`false` otherwise
 
 ```C++
 motor.checkOvercurrent();
@@ -396,7 +398,7 @@ Once this method is called, the pins and its configuration can not be changed in
 Returns `true` if a collision is detected
 
 
-## Position
+## **Position**
 
 ### `void update()`
 **Note: `update()` method should run periodically in the `void loop()` if current functions are enabled. Make sure your code is non blocking for smooth operation. It can be called multiple times in a loop if needed (rare).**
