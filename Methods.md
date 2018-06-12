@@ -14,22 +14,22 @@
   - [`bool isBrakeOn()`](./Methods#bool-isbrakeon)
   - [`unsigned char getSpeed()`](./Methods#unsigned-char-getspeed)
 
-- [Advanced functionality](./Methods#advanced-functionality)
-  - [Acceleration functionality](./Methods#acceleration-functionality)
-    - [`void update()`](./Methods#void-update)
-    - [`void setSpeed(unsigned char speed)`](./Methods#void-setspeedunsigned-char-speed-extends-methods-basic-functionality)
-    - [`void setAccelerationTime(unsigned long milliSeconds)`](./Methods#void-setaccelerationtimeunsigned-long-milliseconds)
-    - [`bool isAccelerating()`](./Methods#bool-isaccelerating)
-    - [`bool isDecelerating()`](./Methods#bool-isdecelerating)
-    - ~~[`bool isBraking()`](./Methods#bool-isbraking)~~
 
-  - [Limits functionality](./Methods#limits-functionality)
-    - [Digital limits](./Methods#digital-limits)
-      - [`void setLimitPins(unsigned char limitCWpin, unsigned char limitCCWpin)`](./Methods#void-setlimitpinsunsigned-char-limitcwpin-unsigned-char-limitccwpin)
-      - [`void limitsConfiguration(unsigned char pullup)`](./Methods#void-limitsconfigurationunsigned-char-pullup)
-      - [`bool checkCollision(bool limit)`](./Methods#bool-checkcollisionbool-limit)
-    - Analog limits
-      - df
+- [Acceleration functionality](./Methods#acceleration-functionality)
+  - [`void update()`](./Methods#void-update)
+  - [`void setSpeed(unsigned char speed)`](./Methods#void-setspeedunsigned-char-speed-extends-methods-basic-functionality)
+  - [`void setAccelerationTime(unsigned long milliSeconds)`](./Methods#void-setaccelerationtimeunsigned-long-milliseconds)
+  - [`bool isAccelerating()`](./Methods#bool-isaccelerating)
+  - [`bool isDecelerating()`](./Methods#bool-isdecelerating)
+  - ~~[`bool isBraking()`](./Methods#bool-isbraking)~~
+
+- [Limits functionality](./Methods#limits-functionality)
+  - [Digital limits](./Methods#digital-limits)
+    - [`void setLimitPins(unsigned char limitCWpin, unsigned char limitCCWpin)`](./Methods#void-setlimitpinsunsigned-char-limitcwpin-unsigned-char-limitccwpin)
+    - [`void limitsConfiguration(unsigned char pullup)`](./Methods#void-limitsconfigurationunsigned-char-pullup)
+    - [`bool checkCollision(bool limit)`](./Methods#bool-checkcollisionbool-limit)
+  - Analog limits
+    - df
 
 - [Current functionality](./Methods#current-functionality)
   - [`void configCurrentSense(unsigned char currentPin, double supplyVoltageMax, double senseResistor)`](./Methods#void-configcurrentsenseunsigned-char-currentpin-double-supplyvoltagemax-double-senseresistor)
