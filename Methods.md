@@ -465,7 +465,7 @@ Disable by commenting out the definition in L298.h header file.
 
 ```C++
 // comment out the following line to disable DIGITAL functions
-#define DIGITAL_FUNCTION
+#define DIGITAL_FUNCTIONS
 ``` 
 ### void setLimitPins(unsigned char limitCWpin, unsigned char limitCCWpin)
 `limitCWpin` corresponds to Arduino pin used for the absolute `CW`, `BACKWARDS`, `DOWN` or `LEFT` limit
