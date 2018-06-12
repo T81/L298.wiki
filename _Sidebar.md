@@ -1,0 +1,3 @@
+**Note: [`update()`](./Methods#void-update-2) method should run periodically in the `void loop()` if limits functions are enabled. Make sure your code is non blocking for smooth operation. It can be called multiple times in a loop if needed.**
+**Note: [`update()`](./Methods#void-update-2) method should run periodically in the `void loop()` if limits functions are enabled. Make sure your code is non blocking for smooth operation. It can be called multiple times in a loop if needed.**
+**Note: [`update()`](./Methods#void-update-2) method should run periodically in the `void loop()` if limits functions are enabled. Make sure your code is non blocking for smooth operation. It can be called multiple times in a loop if needed.**
