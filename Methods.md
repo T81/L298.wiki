@@ -14,7 +14,6 @@
   - [`bool isBrakeOn()`](./Methods#bool-isbrakeon)
   - [`unsigned char getSpeed()`](./Methods#unsigned-char-getspeed)
 
-
 - [Acceleration functionality](./Methods#acceleration-functionality)
   - [`void update()`](./Methods#void-update)
   - [`void setSpeed(unsigned char speed)`](./Methods#void-setspeedunsigned-char-speed-extends-methods-basic-functionality)
@@ -283,7 +282,12 @@ motor.isBraking();
 
 
 ## Current functionality
-**Note: `update()` method should run periodically in the `void loop()` if current functions are enabled. Make sure your code is non blocking for smooth operation. It can be called multiple times in a loop if needed (rare).**
+**Enabled by default.**
+
+**Note: [`update()`](./Methods#void-update-1) method should run periodically in the `void loop()` if current functions are enabled. Make sure your code is non blocking for smooth operation. It can be called multiple times in a loop if needed.**
+
+### void update
+gfdhdfghfdh
 
 ### `void configCurrentSense(unsigned char sensePin, double supplyVoltageMax, double senseResistor)`
 - `sensePin` is the Arduino AI pin for current sense
@@ -350,11 +354,14 @@ Disable by commenting out the definition in **L298.h** header file.
 
 Limits functions are particularly useful in linear motion systems in order to check for and avoid collisions.
 
-**Note: [`update()`](./Methods#void-update-1) method should run periodically in the `void loop()` if limits functions are enabled. Make sure your code is non blocking for smooth operation. It can be called multiple times in a loop if needed (rare).**
+**Note: [`update()`](./Methods#void-update-2) method should run periodically in the `void loop()` if limits functions are enabled. Make sure your code is non blocking for smooth operation. It can be called multiple times in a loop if needed.**
 
 
 ### `void update()`
-Checks the limit pins set by [`void setLimitPins(unsigned char limitCWpin, unsigned char limitCCWpin)`](./Methods#void-setlimitpinsunsigned-char-limitcwpin-unsigned-char-limitccwpin) method
+Checks the limit pins set by [`void setLimitPins(unsigned char limitCWpin, unsigned char limitCCWpin)`](./Methods#void-setlimitpinsunsigned-char-limitcwpin-unsigned-char-limitccwpin) method.
+
+Sets or Clears the digital limits flags returned by [`checkCollision(bool limit)`](./Methods#bool-checkcollisionbool-limit) method
+
 ## Digital limits
 ### `void setLimitPins(unsigned char limitCWpin, unsigned char limitCCWpin)`
 `limitCWpin` corresponds to Arduino pin used for the absolute `CW`, `BACKWARDS`, `DOWN` or `LEFT` limit
