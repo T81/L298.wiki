@@ -372,6 +372,49 @@ motor.update();
 **Note: [`update()`](./Methods#void-update-2) method should run periodically in the `void loop()` if limits functions are enabled. Make sure your code is non blocking for smooth operation. It can be called multiple times in a loop if needed.**
 
 
+## **Position**
+
+### `void update()`
+**Note: `update()` method should run periodically in the `void loop()` if current functions are enabled. Make sure your code is non blocking for smooth operation. It can be called multiple times in a loop if needed (rare).**
+
+## Analog
+
+### `void positionPin(unsigned char pin)`
+`pin` the Arduino AI pin used for position sensor reading (e.g potentiometer)
+
+```C++
+motor.positionPin(A0);
+```
+
+
+### `int getPosition()`
+Return the current position of the motor in terms of bits (0 - 1023)
+
+```C++
+motor.getPosition();
+```
+
+## Analog limits
+
+### `void setPositionLimits(int lowerLimit, int upperLimit)`
+`lowerLimit` the lower limit of position sensor reading at which or below the motor is stopped. Range: 0 - 1023
+
+`upperLimit` the upper limit of position sensor reading at which or above the motor is stopped. Range: 0 - 1023
+
+`LowerLimit` < `upperLimit`
+
+When called the analog limits are enabled.
+
+
+### `void analogLimits(bool enable)`
+`enable` parameter can be `ON` or `OFF`.
+
+Enable or disable the analog limits.
+
+```C++
+motor.analogLimits(OFF);
+```
+
 ## Digital limits
 ### `void setLimitPins(unsigned char limitCWpin, unsigned char limitCCWpin)`
 `limitCWpin` corresponds to Arduino pin used for the absolute `CW`, `BACKWARDS`, `DOWN` or `LEFT` limit
@@ -396,37 +439,4 @@ Once this method is called, the pins and its configuration can not be changed in
 
 Returns `true` if a collision is detected
 
-
-## **Position**
-
-### `void update()`
-**Note: `update()` method should run periodically in the `void loop()` if current functions are enabled. Make sure your code is non blocking for smooth operation. It can be called multiple times in a loop if needed (rare).**
-
-### `void positionPin(unsigned char pin)`
-`pin` the Arduino AI pin used for position sensor reading (e.g potentiometer)
-
-```C++
-motor.positionPin(A0);
-```
-
-
-### `void setPositionLimits(int lowerLimit, int upperLimit)`
-`lowerLimit` the lower limit of position sensor reading at which or below the motor is stopped. Range: 0 - 1023
-
-`upperLimit` the upper limit of position sensor reading at which or above the motor is stopped. Range: 0 - 1023
-
-`LowerLimit` < `upperLimit`
-
-### `void analogLimits(bool enable)`
-`enable` parameter can be `ON` or `OFF`.
-
-Enable or disable the analog limits.
-
-
-### `int getPosition()`
-Return the current position of the motor in terms of bits (0 - 1023)
-
-```C++
-motor.getPosition();
-```
 
