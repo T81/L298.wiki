@@ -291,6 +291,7 @@ Limits functions are particularly useful in linear motion systems in order to ch
 
 ### `void setLimitPins(unsigned char limitCWpin, unsigned char limitCCWpin)`
 `limitCWpin` corresponds to Arduino pin used for the absolute `CW`, `BACKWARDS`, `DOWN` or `LEFT` limit
+
 `limitCCWpin` corresponds to Arduino pin used for the absolute `CCW`, `FORWARD`, `UP` or `RIGHT` limit
 
 
@@ -308,14 +309,15 @@ Once this method is called, the pins and its configuration can not be changed in
 
 ### `bool checkCollision(bool limit)`
 `limit` parameter accepts the direction literals `CW`, `CCW`, `FORWARD`, `BACKWARDS`, `UP`, `DOWN`, `LEFT`, `RIGHT`
+
 Returns `true` if a collision is detected
 
 
 ## Current functionality
 **Note: `update()` method should run periodically in the `void loop()` if current functions are enabled. Make sure your code is non blocking for smooth operation. It can be called multiple times in a loop if needed (rare).**
 
-### `void configCurrentSense(unsigned char currentPin, double supplyVoltageMax, double senseResistor)`
-- `currentPin` is the Arduino AI pin for current sense
+### `void configCurrentSense(unsigned char sensePin, double supplyVoltageMax, double senseResistor)`
+- `sensePin` is the Arduino AI pin for current sense
 - `supplyVoltage` the Vs value of the L298 IC power supply in Volts
 - `senseResistor` the value of the current sense resistor in Ohms
 
@@ -330,6 +332,7 @@ Set the maximum current in amperes.
 ```C++
 motor.setCurrent(1.25);
 ```
+
 
 ### `double getCurrent()`
 returns the current ampere measurement
@@ -363,4 +366,36 @@ resets the maximum recording of current
 
 ```C++
 motor.resetCurrent();
+```
+
+
+## Position functionality
+**Note: `update()` method should run periodically in the `void loop()` if current functions are enabled. Make sure your code is non blocking for smooth operation. It can be called multiple times in a loop if needed (rare).**
+
+### `void positionPin(unsigned char pin)`
+`pin` the Arduino AI pin used for position sensor reading (e.g potentiometer)
+
+```C++
+motor.positionPin(A0);
+```
+
+
+### `void setPositionLimits(int lowerLimit, int upperLimit)`
+`lowerLimit` the lower limit of position sensor reading at which or below the motor is stopped. Range: 0 - 1023
+
+`upperLimit` the upper limit of position sensor reading at which or above the motor is stopped. Range: 0 - 1023
+
+`LowerLimit` < `upperLimit`
+
+### `void analogLimits(bool enable)`
+`enable` parameter can be `ON` or `OFF`.
+
+Enable or disable the analog limits.
+
+
+### `int getPosition()`
+Return the current position of the motor in terms of bits (0 - 1023)
+
+```C++
+motor.getPosition();
 ```
