@@ -221,7 +221,7 @@ Disable by commenting out the definition in **L298.h** header file.
 #define ACCELERATION_FUNCTIONS
 ```
 
-*The [`update()`](./Methods#void-update-1) method should run periodically in the `void loop()` when acceleration functions are enabled. Make sure your code is non blocking for smooth operation. It can be called multiple times in `void loop()` if needed.*
+*The [`update()`](./Methods#void-update) method should run periodically in the `void loop()` when acceleration functions are enabled. Make sure your code is non blocking for smooth operation. It can be called multiple times in `void loop()` if needed.*
 
 
 ### `void update()`
@@ -255,7 +255,7 @@ motor.setAccelerationTime(5000);
 ```
 
 
-### bool isAccelerating()
+### `bool isAccelerating()`
 Returns `true` if motor is accelerating
 
 ```C++
@@ -263,7 +263,7 @@ motor.isAccelerating();
 ```
 
 
-### bool isDecelerating()
+### `bool isDecelerating()`
 Returns `true` if motor is decelerating
 
 ```C++
@@ -271,7 +271,7 @@ motor.isDecelerating();
 ```
 
 
-### ~~bool `isBraking()`~~
+### ~~`bool isBraking()`~~
 ~~Returns `true` if motor is braking~~
 
 ```C++
@@ -291,7 +291,7 @@ Disable by commenting out the definition in **L298.h** header file.
 
 Limits functions are particularly useful in linear motion systems in order to check for and avoid collisions.
 
-**Note: `update()` method should run periodically in the `void loop()` if limits functions are enabled. Make sure your code is non blocking for smooth operation. It can be called multiple times in a loop if needed (rare).**
+**Note: [`update()`](./Methods#void-update-1) method should run periodically in the `void loop()` if limits functions are enabled. Make sure your code is non blocking for smooth operation. It can be called multiple times in a loop if needed (rare).**
 
 
 ### `void update()`
