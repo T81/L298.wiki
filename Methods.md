@@ -455,7 +455,9 @@ Enable or disable the analog limits.
 `enable` parameter can be `ON` or `OFF`.
 
 ```C++
-motor.analogLimits(OFF);
+void loop() {
+    motor.analogLimits(OFF); // disable the analog limits restrictions
+}
 ```
 
 ## Digital limits
