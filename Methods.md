@@ -141,13 +141,13 @@ Clears the `RUNNING` status flag, return by [isRunning()](isRunn) method, if `sp
 
 Sets the `RUNNING` status flag, return by [isRunning()](isRunn) method, if `speed` > 0
 
-```C++
-motor.setSpeed(127); // set motor speed to 50%
-```
-
 Functionality of `setSpeed` method is expanded
 - if [acceleration functions](./Methods#acceleration-functionality) are enabled
 - if [limits functions](./Methods#limits-functionality) are enabled
+
+```C++
+motor.setSpeed(127); // set motor speed to 50%
+```
 
 
 ### void setDirection(bool direction)
@@ -205,21 +205,21 @@ Returns `true` if motor brake has been engaged
 
 Returns `false` if motor brake has been released
 
+**If brake has been engaged, user must release the brake first, by calling the [`brake(bool state)`](./Methods#void-brakebool-state) method with literal `OFF`, in order to restore the motor functionality.**
+
 ```C++
 motor.isBrakeON();
 ```
-
-**If brake has been engaged, user must release the brake first, by calling the [`brake(bool state)`](./Methods#void-brakebool-state) method with literal `OFF`, in order to restore the motor functionality.**
 
 
 ### unsigned char getSpeed()
 Returns the last speed that has been set by `setSpeed()` method.
 
+In case the motor is accelerating or braking, then it returns the current speed of the motor, which is the speed of the motor at the time the method is called.
+
 ```C++
 motor.getSpeed();
 ```
-
-In case the motor is accelerating or braking, then it returns the current speed of the motor, which is the speed of the motor at the time the method is called.
 
 
 # **Acceleration**
@@ -234,19 +234,28 @@ Disable by commenting out the definition in **L298.h** header file.
 
 
 ### void update()
+
+**The [`update()`](./Methods#void-update) method should run periodically in the `void loop()` when acceleration functions are enabled. Make sure your code is non blocking for smooth operation. It can be called multiple times in `void loop()` if needed.**
+
+
 Responsible for the transition of speed between current speed and desired speed, set by [`setSpeed(unsigned char speed)`](./Methods#void-setspeedunsigned-char-speed) method, in the time-frame set by [`setAccelerationTime(unsigned long milliSeconds)`](./Methods#void-setaccelerationtimeunsigned-long-milliseconds) method
 
 ```C++
 void loop() {
     // some code
 
-    motor.update();
+    motor.update(); // run in main loop
 
     // other code
 }
 ```
 
-**The [`update()`](./Methods#void-update) method should run periodically in the `void loop()` when acceleration functions are enabled. Make sure your code is non blocking for smooth operation. It can be called multiple times in `void loop()` if needed.**
+### void setAccelerationTime(unsigned long milliSeconds)
+Sets the transition time between the current speed and the desired speed, set by calling `setSpeed()` method, in milliseconds.
+
+```C++
+motor.setAccelerationTime(5000);
+```
 
 
 ### void setSpeed(unsigned char speed)
@@ -254,16 +263,16 @@ void loop() {
 
 Computes the slope (dV/dt) for the transition from current speed to selected `speed`, in time (ms) set by [`setAccelerationTime(unsigned long milliSeconds)`](./Methods#void-setaccelerationtimeunsigned-long-milliseconds) method.
 
-This slope then is used by the [`update()`](./Methods#void-update) method, responsible for the speed transition. 
+The slope then is used by the [`update()`](./Methods#void-update) method, responsible for the speed transition. 
 
-Calling [`setAccelerationTime(unsigned long milliSeconds)`](./Methods#void-setaccelerationtimeunsigned-long-milliseconds) with parameter `milliSeconds` set to **0**, reverts functionality back to [basic](./Methods#void-setspeedunsigned-char-speed).
-
-
-### void setAccelerationTime(unsigned long milliSeconds)
-Sets the transition time between the current speed and the desired speed, set by calling `setSpeed()` method, in milliseconds.
+Calling [`setAccelerationTime(0)`](./Methods#void-setaccelerationtimeunsigned-long-milliseconds)`, reverts functionality back to [basic](./Methods#void-setspeedunsigned-char-speed).
 
 ```C++
-motor.setAccelerationTime(5000);
+motor.SetAccelerationTime(5000); // set transition time from current speed to set speed @ 5s
+
+motor.speed(127) // set speed to reach 50% of max speed
+
+motor.update();  // update must run in main loop
 ```
 
 
@@ -293,13 +302,6 @@ motor.isBraking();
 
 # **Current**
 **Enabled by default.**
-
-
-### void update
-gfdhdfghfdh
-
-**Note: [`update()`](./Methods#void-update-1) method should run periodically in the `void loop()` if current functions are enabled. Make sure your code is non blocking for smooth operation. It can be called multiple times in a loop if needed.**
-
 
 ### void configCurrentSense(unsigned char sensePin, double supplyVoltageMax, double senseResistor)
 - `sensePin` is the Arduino AI pin for current sense
@@ -356,6 +358,16 @@ motor.resetCurrent();
 ```
 
 
+### void update()
+Updates the current measurement variable, returned by [`getCurrent()`](./Methods#double-getcurrent) method
+
+Updates the OVERCURRENT status flag returned by [`bool checkOvercurrent()`](./Methods#bool-checkovercurrent)
+
+Updates the maximum current variable returned by [`double maxCurrent()`](./Methods#double-maxcurrent)
+
+**Note: [`update()`](./Methods#void-update-1) method should run periodically in the `void loop()` if CURRENT functions are enabled. Make sure your code is non blocking for smooth operation. It can be called multiple times in a loop if needed.**
+
+
 # **Position**
 
 # Analog
@@ -368,14 +380,6 @@ Disable by commenting out the definition in L298.h header file.
 // comment out the following line to disable ANALOG functions
 #define ANALOG_FUNCTIONS
 ```
-
-### void update()
-Updates the position value.
-
-Restricts motion according the limits set by [`void setPositionLimits(int lowerLimit, int upperLimit)`](./Methods#void-setpositionlimitsint-lowerlimit-int-upperlimit) method
-
-**Note: `update()` method should run periodically in the `void loop()` if current functions are enabled. Make sure your code is non blocking for smooth operation. It can be called multiple times in a loop if needed (rare).**
-
 
 ### void positionPin(unsigned char pin)
 `pin` the Arduino AI pin used for position sensor reading (e.g potentiometer)
@@ -426,11 +430,17 @@ motor.update();
 ```
 
 **Note: [`update()`](./Methods#void-update-2) method should run periodically in the `void loop()` if limits functions are enabled. Make sure your code is non blocking for smooth operation. It can be called multiple times in a loop if needed.**
+
 ### void setLimitPins(unsigned char limitCWpin, unsigned char limitCCWpin)
 `limitCWpin` corresponds to Arduino pin used for the absolute `CW`, `BACKWARDS`, `DOWN` or `LEFT` limit
 
 `limitCCWpin` corresponds to Arduino pin used for the absolute `CCW`, `FORWARD`, `UP` or `RIGHT` limit
 
+```C++
+void Setup() {
+    motor.setLimitPins(6, 7); // set pins 6, 7 as lower and upper digital limit pins, respectively
+}
+```
 
 ### void limitsConfiguration(unsigned char pullup)
 Configures the pins selected by `setLimitPins(unsigned char limitCWpin, unsigned char limitCCWpin)` method.
@@ -443,8 +453,24 @@ Once this method is called, the pins and its configuration can not be changed in
 - `EXTERNAL_PULLUP`: External pullup resistors are in use. A collision condition is detected if reading `LOW` on digital pins `limitCWpin`, `limitCCWpin`.
 - `INTERNAL_PULLUP`: Sets up Arduino's internal pullup resistors. A collision condition is detected if reading `LOW` on digital pins `limitCWpin`, `limitCCWpin`.
 
+```C++
+void Setup() {
+    motor.limitsConfiguration(INTERNAL_PULLUP);
+}
+```
 
 ### bool checkCollision(bool limit)
 `limit` parameter accepts the direction literals `CW`, `CCW`, `FORWARD`, `BACKWARDS`, `UP`, `DOWN`, `LEFT`, `RIGHT`
 
 Returns `true` if a collision is detected
+
+```C++
+motor.checkCollision(LEFT);
+```
+
+### void update()
+Updates the position variable returned by [`getPosition()`](./Methods#int-getposition) method
+
+Restricts motion according the limits set by [`void setPositionLimits(int lowerLimit, int upperLimit)`](./Methods#void-setpositionlimitsint-lowerlimit-int-upperlimit) method
+
+**Note: `update()` method should run periodically in the `void loop()` if current functions are enabled. Make sure your code is non blocking for smooth operation. It can be called multiple times in a loop if needed (rare).**
