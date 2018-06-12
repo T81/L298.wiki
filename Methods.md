@@ -17,7 +17,7 @@
 - [Acceleration functionality](./Methods#acceleration-functionality)
   - [`void update()`](./Methods#void-update)
   - [`void setSpeed(unsigned char speed)`](./Methods#void-setspeedunsigned-char-speed-extends-methods-basic-functionality)
-  - [`setAccelerationTime(unsigned long milliSeconds)`](./Methods#void-setaccelerationtimeunsigned-long-milliseconds)
+  - [`void setAccelerationTime(unsigned long milliSeconds)`](./Methods#void-setaccelerationtimeunsigned-long-milliseconds)
   - [`bool isAccelerating()`](./Methods#bool-isaccelerating)
   - [`bool isDecelerating()`](./Methods#bool-isdecelerating)
   - ~~[`bool isBraking()`](./Methods#bool-isbraking)~~
@@ -35,9 +35,10 @@
   - [`void resetCurrent()`](./Methods#void-resetcurrent)
 
 - [Position functionality](./Methods#position-functionality)
-  - [`void positionPin(unsigned char pin)`]()
-  - [`void positionLimits(int lowerLimit, int upperLimit)`]()
-  - [`int getPosition()`]()
+  - [`void positionPin(unsigned char pin)`](./Methods#void-positionpinunsigned-char-pin)
+  - [`void setPositionLimits(int lowerLimit, int upperLimit)`](./wiki/Methods#void-setpositionlimitsint-lowerlimit-int-upperlimit)
+  - [`void analogLimits(bool enable`](./wiki/Methods#void-analoglimitsbool-enable)
+  - [`int getPosition()`](./wiki/Methods#int-getposition)
 
 ## General
 ### `void L298()`
