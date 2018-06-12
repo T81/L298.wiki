@@ -32,13 +32,13 @@ Contents
   - [`void resetCurrent()`](./Methods#void-resetcurrent)
 
 - **[Position](./Methods#position-functionality)**
-  - **[Analog]**
+  - **[Analog](./wiki/Methods#analog)**
     - [`void positionPin(unsigned char pin)`](./Methods#void-positionpinunsigned-char-pin)
     - [`void setPositionLimits(int lowerLimit, int upperLimit)`](./Methods#void-setpositionlimitsint-lowerlimit-int-upperlimit)
     - [`int getPosition()`](./Methods#int-getposition)
-  - **[Analog limits]**
+  - **[Analog limits](./Methods#analog-limits)**
     - [`void analogLimits(bool enable)`](./Methods#void-analoglimitsbool-enable)
-  - **[Digital limits]**
+  - **[Digital limits](./Methods#digital-limits)**
     - [`void setLimitPins(unsigned char limitCWpin, unsigned char limitCCWpin)`](./Methods#void-setlimitpinsunsigned-char-limitcwpin-unsigned-char-limitccwpin)
     - [`void configLimitPins(unsigned char pullup)`](./Methods#void-limitsconfigurationunsigned-char-pullup)
     - [`bool checkCollision(bool limit)`](./Methods#bool-checkcollisionbool-limit)
@@ -396,7 +396,7 @@ Return the current position of the motor in terms of bits (0 - 1023)
 motor.getPosition();
 ```
 
-# Analog limits
+## Analog limits
 
 ### void setPositionLimits(int lowerLimit, int upperLimit)
 Set the boundaries of motor motion.
@@ -419,7 +419,7 @@ Enable or disable the analog limits.
 motor.analogLimits(OFF);
 ```
 
-# Digital limits
+## Digital limits
 ### void update()
 Checks the limit pins set by [`void setLimitPins(unsigned char limitCWpin, unsigned char limitCCWpin)`](./Methods#void-setlimitpinsunsigned-char-limitcwpin-unsigned-char-limitccwpin) method.
 
