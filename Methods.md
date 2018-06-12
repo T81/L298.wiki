@@ -23,7 +23,7 @@
   - ~~[`bool isBraking()`](./Methods#bool-isbraking)~~
 
 - [Limits functionality](./Methods#limits-functionality)
-  - Digital limits
+  - [Digital limits](./wiki/Methods#digital-limits)
     - [`void setLimitPins(unsigned char limitCWpin, unsigned char limitCCWpin)`](./Methods#void-setlimitpinsunsigned-char-limitcwpin-unsigned-char-limitccwpin)
     - [`void limitsConfiguration(unsigned char pullup)`](./Methods#void-limitsconfigurationunsigned-char-pullup)
     - [`bool checkCollision(bool limit)`](./Methods#bool-checkcollisionbool-limit)
