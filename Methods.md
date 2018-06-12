@@ -367,6 +367,11 @@ Updates the maximum current variable returned by [`double maxCurrent()`](./Metho
 
 **Note: [`update()`](./Methods#void-update-1) method should run periodically in the `void loop()` if CURRENT functions are enabled. Make sure your code is non blocking for smooth operation. It can be called multiple times in a loop if needed.**
 
+```C++
+void loop() {
+    motor.update(); // update should run in the main loop
+}
+```
 
 # **Position**
 
@@ -425,11 +430,15 @@ Checks the limit pins set by [`void setLimitPins(unsigned char limitCWpin, unsig
 
 Sets or Clears the digital limits flags returned by [`checkCollision(bool limit)`](./Methods#bool-checkcollisionbool-limit) method
 
-```C++
-motor.update();
-```
 
 **Note: [`update()`](./Methods#void-update-2) method should run periodically in the `void loop()` if limits functions are enabled. Make sure your code is non blocking for smooth operation. It can be called multiple times in a loop if needed.**
+
+```C++
+void loop() {
+    motor.update(); // update should run in the main loop
+}
+```
+
 
 ### void setLimitPins(unsigned char limitCWpin, unsigned char limitCCWpin)
 `limitCWpin` corresponds to Arduino pin used for the absolute `CW`, `BACKWARDS`, `DOWN` or `LEFT` limit
@@ -473,4 +482,10 @@ Updates the position variable returned by [`getPosition()`](./Methods#int-getpos
 
 Restricts motion according the limits set by [`void setPositionLimits(int lowerLimit, int upperLimit)`](./Methods#void-setpositionlimitsint-lowerlimit-int-upperlimit) method
 
-**Note: `update()` method should run periodically in the `void loop()` if current functions are enabled. Make sure your code is non blocking for smooth operation. It can be called multiple times in a loop if needed (rare).**
+**Note: `update()` method should run periodically in the `void loop()` if current functions are enabled. Make sure your code is non blocking for smooth operation. It can be called multiple times in a loop if needed.**
+
+```C++
+void loop() {
+    motor.update(); // update should run in the main loop
+}
+```
