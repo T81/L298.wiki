@@ -3,7 +3,7 @@
   - [`void L298()`](./Methods#void-l298)
   - [`void begin(unsigned char enable, unsigned char inputA, unsigned char inputB)`](./Methods#void-beginunsigned-char-enable-unsigned-char-inputa-unsigned-char-inputb)
 
-- [Basic functionality](./Methods#basic-functionality)
+- [Basic functionality](./Methods#basic-functionality) 
   - [`void brake(bool state)`](./Methods#void-brakebool-state)
   - [`void coast()`](./Methods#void-coast)
   - [`void setSpeed(unsigned char speed)`](./Methods#void-setspeedunsigned-char-speed)
@@ -23,6 +23,13 @@
   - [`bool isDecelerating()`](./Methods#bool-isdecelerating)
   - ~~[`bool isBraking()`](./Methods#bool-isbraking)~~
 
+- [Current functionality](./Methods#current-functionality)
+  - [`void configCurrentSense(unsigned char currentPin, double supplyVoltageMax, double senseResistor)`](./Methods#void-configcurrentsenseunsigned-char-currentpin-double-supplyvoltagemax-double-senseresistor)
+  - [`double getCurrent()`](./Methods#double-getcurrent)
+  - [`bool checkOvercurrent()`](./Methods#bool-checkovercurrent)
+  - [`double maxcurrent()`](./Methods#double-maxcurrent)
+  - [`void resetCurrent()`](./Methods#void-resetcurrent)
+
 - [Limits functionality](./Methods#limits-functionality)
   - [Digital limits](./Methods#digital-limits)
     - [`void setLimitPins(unsigned char limitCWpin, unsigned char limitCCWpin)`](./Methods#void-setlimitpinsunsigned-char-limitcwpin-unsigned-char-limitccwpin)
@@ -31,17 +38,10 @@
   - Analog limits
     - df
 
-- [Current functionality](./Methods#current-functionality)
-  - [`void configCurrentSense(unsigned char currentPin, double supplyVoltageMax, double senseResistor)`](./Methods#void-configcurrentsenseunsigned-char-currentpin-double-supplyvoltagemax-double-senseresistor)
-  - [`double getCurrent()`](./Methods#double-getcurrent)
-  - [`bool checkOvercurrent()`](./Methods#bool-checkovercurrent)
-  - [`double maxcurrent()`](./Methods#double-maxcurrent)
-  - [`void resetCurrent()`](./Methods#void-resetcurrent)
-
 - [Position functionality](./Methods#position-functionality)
   - [`void positionPin(unsigned char pin)`](./Methods#void-positionpinunsigned-char-pin)
   - [`void setPositionLimits(int lowerLimit, int upperLimit)`](./Methods#void-setpositionlimitsint-lowerlimit-int-upperlimit)
-  - [`void analogLimits(bool enable`](./Methods#void-analoglimitsbool-enable)
+  - [`void analogLimits(bool enable)`](./Methods#void-analoglimitsbool-enable)
   - [`int getPosition()`](./Methods#int-getposition)
 
 ## General
@@ -294,6 +294,8 @@ Limits functions are particularly useful in linear motion systems in order to ch
 **Note: `update()` method should run periodically in the `void loop()` if limits functions are enabled. Make sure your code is non blocking for smooth operation. It can be called multiple times in a loop if needed (rare).**
 
 
+### `void update()`
+dsfsdf
 ## Digital limits
 ### `void setLimitPins(unsigned char limitCWpin, unsigned char limitCCWpin)`
 `limitCWpin` corresponds to Arduino pin used for the absolute `CW`, `BACKWARDS`, `DOWN` or `LEFT` limit
@@ -405,3 +407,4 @@ Return the current position of the motor in terms of bits (0 - 1023)
 ```C++
 motor.getPosition();
 ```
+
