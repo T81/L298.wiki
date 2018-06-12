@@ -32,7 +32,7 @@
 - [Limits functionality](./Methods#limits-functionality)
   - [Digital limits](./Methods#digital-limits)
     - [`void setLimitPins(unsigned char limitCWpin, unsigned char limitCCWpin)`](./Methods#void-setlimitpinsunsigned-char-limitcwpin-unsigned-char-limitccwpin)
-    - [`void limitsConfiguration(unsigned char pullup)`](./Methods#void-limitsconfigurationunsigned-char-pullup)
+    - [`void configLimitPins(unsigned char pullup)`](./Methods#void-limitsconfigurationunsigned-char-pullup)
     - [`bool checkCollision(bool limit)`](./Methods#bool-checkcollisionbool-limit)
   - Analog limits
     - df
@@ -223,8 +223,6 @@ Disable by commenting out the definition in **L298.h** header file.
 #define ACCELERATION_FUNCTIONS
 ```
 
-**The [`update()`](./Methods#void-update) method should run periodically in the `void loop()` when acceleration functions are enabled. Make sure your code is non blocking for smooth operation. It can be called multiple times in `void loop()` if needed.**
-
 
 ### `void update()`
 Responsible for the transition of speed between current speed and desired speed, set by [`setSpeed(unsigned char speed)`](./Methods#void-setspeedunsigned-char-speed) method, in the time-frame set by [`setAccelerationTime(unsigned long milliSeconds)`](./Methods#void-setaccelerationtimeunsigned-long-milliseconds) method
@@ -238,6 +236,8 @@ void loop() {
     // other code
 }
 ```
+
+**The [`update()`](./Methods#void-update) method should run periodically in the `void loop()` when acceleration functions are enabled. Make sure your code is non blocking for smooth operation. It can be called multiple times in `void loop()` if needed.**
 
 
 ### `void setSpeed(unsigned char speed)` (extends method's [basic](./Methods#void-setspeedunsigned-char-speed) functionality)
