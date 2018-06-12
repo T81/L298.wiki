@@ -68,7 +68,6 @@ or
 ```C++
 // declaring an array of instances
 const int numberOfMotors = 3;
-
 L298 motor[numberOfMotors] = {
     L298(),
     L298(),
