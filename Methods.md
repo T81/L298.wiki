@@ -44,6 +44,7 @@
   - [`void analogLimits(bool enable)`](./Methods#void-analoglimitsbool-enable)
   - [`int getPosition()`](./Methods#int-getposition)
 
+
 ## General
 ### `void L298()`
 Instantiates an L298 object
@@ -54,17 +55,18 @@ L298() motor;
 
 Even though the L298 IC supports two motors, the library does not has this constrain.
 
-Using for example two L298 ICs with three motors
 
 ```C++
+// two L298 ICs with three motors
 L298() motorX;
 L298() motorY;
 L298() motorZ;
 ```
 
-or by declaring an array of instances
+or
 
 ```C++
+// declaring an array of instances
 const int numberOfMotors = 3;
 
 L298 motor[numberOfMotors] = {
