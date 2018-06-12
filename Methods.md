@@ -103,7 +103,8 @@ for (int thisMotor = 0; thisMotor < numberOfMotors; thisMotor++) {
 ```
 
 
-# **Basic**
+**Basic**
+=========
 ### void brake(bool state)
 
 Brake is described in the datasheet [[pdf](http://www.st.com/resource/en/datasheet/l298.pdf)] as **Fast Motor Stop**
@@ -223,7 +224,8 @@ motor.getSpeed();
 ```
 
 
-# **Acceleration**
+**Acceleration**
+================
 **Enabled by default.**
 
 Disable by commenting out the definition in **L298.h** header file.
@@ -281,7 +283,9 @@ motor.update();  // update must run in main loop
 Returns `true` if motor is accelerating
 
 ```C++
-motor.isAccelerating();
+void loop() {
+    motor.isAccelerating();
+}
 ```
 
 
@@ -289,7 +293,9 @@ motor.isAccelerating();
 Returns `true` if motor is decelerating
 
 ```C++
-motor.isDecelerating();
+void loop() {
+    motor.isDecelerating();
+}
 ```
 
 
@@ -297,11 +303,14 @@ motor.isDecelerating();
 ~~Returns `true` if motor is braking~~
 
 ```C++
-motor.isBraking();
+void loop() {
+    motor.isBraking();
+}
 ```
 
 
-# **Current**
+**Current**
+===========
 **Enabled by default.**
 
 ### void configCurrentSense(unsigned char sensePin, double supplyVoltageMax, double senseResistor)
@@ -310,7 +319,9 @@ motor.isBraking();
 - `senseResistor` the value of the current sense resistor in Ohms
 
 ```C++
-motor.configCurrentSense(A3, 24, 0.001);
+void setup() {
+    motor.configCurrentSense(A3, 24, 0.001); // can not run in run-time
+}
 ```
 
 
@@ -320,7 +331,9 @@ Set the maximum current in amperes.
 Disable
 
 ```C++
-motor.setCurrent(1.25);
+void setup() {
+    motor.setCurrent(1.25);  // can also run in main loop()
+}
 ```
 
 
@@ -329,7 +342,9 @@ returns the current ampere measurement
 
 
 ```C++
-motor.getCurrent();
+void loop() {
+    motor.getCurrent();
+}
 ```
 
 
@@ -339,7 +354,9 @@ motor.getCurrent();
 `false` otherwise
 
 ```C++
-motor.checkOvercurrent();
+void loop() {
+    motor.checkOvercurrent();
+}
 ```
 
 
@@ -347,7 +364,9 @@ motor.checkOvercurrent();
 returns the maximum recording of current in amperes
 
 ```C++
-motor.maxCurrent();
+void loop() {
+    motor.maxCurrent();
+}
 ```
 
 
@@ -355,7 +374,9 @@ motor.maxCurrent();
 resets the maximum recording of current
 
 ```C++
-motor.resetCurrent();
+void loop() {
+    motor.resetCurrent();
+}
 ```
 
 
@@ -391,7 +412,9 @@ Disable by commenting out the definition in L298.h header file.
 `pin` the Arduino AI pin used for position sensor reading (e.g potentiometer)
 
 ```C++
-motor.positionPin(A0);
+void setup() {
+    motor.positionPin(A0); // CHECK ME AGAIN if running in runtime
+}
 ```
 
 
@@ -399,7 +422,9 @@ motor.positionPin(A0);
 Return the current position of the motor in terms of bits (0 - 1023)
 
 ```C++
-motor.getPosition();
+void loop() {
+    motor.getPosition();
+}
 ```
 
 ## Analog limits
@@ -434,7 +459,12 @@ motor.analogLimits(OFF);
 ```
 
 ## Digital limits
+Disable by commenting out the definition in L298.h header file.
 
+```C++
+// comment out the following line to disable DIGITAL functions
+#define DIGITAL_FUNCTION
+``` 
 ### void setLimitPins(unsigned char limitCWpin, unsigned char limitCCWpin)
 `limitCWpin` corresponds to Arduino pin used for the absolute `CW`, `BACKWARDS`, `DOWN` or `LEFT` limit
 
@@ -442,6 +472,7 @@ motor.analogLimits(OFF);
 
 ```C++
 void Setup() {
+    // once called in Setup() loop, it cannot change 
     motor.setLimitPins(6, 7); // set pins 6, 7 as lower and upper digital limit pins, respectively
 }
 ```
@@ -469,13 +500,15 @@ void Setup() {
 Returns `true` if a collision is detected
 
 ```C++
-motor.checkCollision(LEFT);
+void loop() {
+    motor.checkCollision(LEFT);
+}
 ```
 
-### void update()
+### void update() CHECK ME AGAIN
 Updates the position variable returned by [`getPosition()`](./Methods#int-getposition) method
 
-Restricts motion according the limits set by [`void setPositionLimits(int lowerLimit, int upperLimit)`](./Methods#void-setpositionlimitsint-lowerlimit-int-upperlimit) method
+Restricts motion according the ANALOG limits set by [`void setPositionLimits(int lowerLimit, int upperLimit)`](./Methods#void-setpositionlimitsint-lowerlimit-int-upperlimit) method
 
 **Note: `update()` method should run periodically in the `void loop()` if current functions are enabled. Make sure your code is non blocking for smooth operation. It can be called multiple times in a loop if needed.**
 
