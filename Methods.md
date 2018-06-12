@@ -46,7 +46,8 @@ Contents
 
 
 
-# **General**
+**General**
+===========
 ### void L298()
 Instantiates an L298 object
 
@@ -143,7 +144,7 @@ Sets the `RUNNING` status flag, return by [isRunning()](isRunn) method, if `spee
 
 Functionality of `setSpeed` method is expanded
 - if [acceleration functions](./Methods#acceleration-functionality) are enabled
-- if [limits functions](./Methods#limits-functionality) are enabled
+- if [Position functions](./Methods#position) are enabled
 
 ```C++
 motor.setSpeed(127); // set motor speed to 50%
@@ -404,15 +405,23 @@ motor.getPosition();
 ## Analog limits
 
 ### void setPositionLimits(int lowerLimit, int upperLimit)
-Set the boundaries of motor motion.
+Sets the boundaries of motor motion.
+
+Can change in run-time.
  
 `lowerLimit` the lower limit of position sensor reading at which or below the motor is stopped. Range: 0 - 1023
 
 `upperLimit` the upper limit of position sensor reading at which or above the motor is stopped. Range: 0 - 1023
 
-`LowerLimit` < `upperLimit`
+`LowerLimit` must always be less than `upperLimit`
 
-Enables the analog limits.
+**Enables the analog limits. CHECK ME AGAAIIIIINNNNN**
+
+Defaults to `0 - 1023` range when [`begin()`](./Methods#void-beginunsigned-char-enable-unsigned-char-inputa-unsigned-char-inputb) method is called.
+
+```C++
+motor.setPositionLimits(400, 850);
+```
 
 
 ### void analogLimits(bool enable)
@@ -425,20 +434,6 @@ motor.analogLimits(OFF);
 ```
 
 ## Digital limits
-### void update()
-Checks the limit pins set by [`void setLimitPins(unsigned char limitCWpin, unsigned char limitCCWpin)`](./Methods#void-setlimitpinsunsigned-char-limitcwpin-unsigned-char-limitccwpin) method.
-
-Sets or Clears the digital limits flags returned by [`checkCollision(bool limit)`](./Methods#bool-checkcollisionbool-limit) method
-
-
-**Note: [`update()`](./Methods#void-update-2) method should run periodically in the `void loop()` if limits functions are enabled. Make sure your code is non blocking for smooth operation. It can be called multiple times in a loop if needed.**
-
-```C++
-void loop() {
-    motor.update(); // update should run in the main loop
-}
-```
-
 
 ### void setLimitPins(unsigned char limitCWpin, unsigned char limitCCWpin)
 `limitCWpin` corresponds to Arduino pin used for the absolute `CW`, `BACKWARDS`, `DOWN` or `LEFT` limit
