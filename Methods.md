@@ -357,7 +357,7 @@ motor.resetCurrent();
 ## `void update()`
 **Note: `update()` method should run periodically in the `void loop()` if current functions are enabled. Make sure your code is non blocking for smooth operation. It can be called multiple times in a loop if needed (rare).**
 
-## Analog
+# Analog
 
 ## `void positionPin(unsigned char pin)`
 `pin` the Arduino AI pin used for position sensor reading (e.g potentiometer)
@@ -377,19 +377,21 @@ motor.getPosition();
 # Analog limits
 
 ## `void setPositionLimits(int lowerLimit, int upperLimit)`
+Set the boundaries of motor motion.
+ 
 `lowerLimit` the lower limit of position sensor reading at which or below the motor is stopped. Range: 0 - 1023
 
 `upperLimit` the upper limit of position sensor reading at which or above the motor is stopped. Range: 0 - 1023
 
 `LowerLimit` < `upperLimit`
 
-When called the analog limits are enabled.
+Enables the analog limits.
 
 
 ## `void analogLimits(bool enable)`
-`enable` parameter can be `ON` or `OFF`.
-
 Enable or disable the analog limits.
+
+`enable` parameter can be `ON` or `OFF`.
 
 ```C++
 motor.analogLimits(OFF);
