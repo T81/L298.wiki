@@ -23,9 +23,12 @@
   - ~~[`bool isBraking()`](./Methods#bool-isbraking)~~
 
 - [Limits functionality](./Methods#limits-functionality)
-  - [`void setLimitPins(unsigned char limitCWpin, unsigned char limitCCWpin)`](./Methods#void-setlimitpinsunsigned-char-limitcwpin-unsigned-char-limitccwpin)
-  - [`void limitsConfiguration(unsigned char pullup)`](./Methods#void-limitsconfigurationunsigned-char-pullup)
-  - [`bool checkCollision(bool limit)`](./Methods#bool-checkcollisionbool-limit)
+  - Digital limits
+    - [`void setLimitPins(unsigned char limitCWpin, unsigned char limitCCWpin)`](./Methods#void-setlimitpinsunsigned-char-limitcwpin-unsigned-char-limitccwpin)
+    - [`void limitsConfiguration(unsigned char pullup)`](./Methods#void-limitsconfigurationunsigned-char-pullup)
+    - [`bool checkCollision(bool limit)`](./Methods#bool-checkcollisionbool-limit)
+  - Analog limits
+    - df
 
 - [Current functionality](./Methods#current-functionality)
   - [`void configCurrentSense(unsigned char currentPin, double supplyVoltageMax, double senseResistor)`](./Methods#void-configcurrentsenseunsigned-char-currentpin-double-supplyvoltagemax-double-senseresistor)
