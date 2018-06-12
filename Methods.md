@@ -67,7 +67,9 @@ or
 
 ```C++
 // declaring an array of instances
+
 const int numberOfMotors = 3;
+
 L298 motor[numberOfMotors] = {
     L298(),
     L298(),
@@ -230,11 +232,11 @@ Responsible for the transition of speed between current speed and desired speed,
 
 ```C++
 void loop() {
-// maybe other code
+    // some code
 
-motor.update();
+    motor.update();
 
-// other code
+    // other code
 }
 ```
 
@@ -296,7 +298,7 @@ Limits functions are particularly useful in linear motion systems in order to ch
 
 
 ### `void update()`
-dsfsdf
+Checks the limit pins set by [`void setLimitPins(unsigned char limitCWpin, unsigned char limitCCWpin)`](./Methods#void-setlimitpinsunsigned-char-limitcwpin-unsigned-char-limitccwpin) method
 ## Digital limits
 ### `void setLimitPins(unsigned char limitCWpin, unsigned char limitCCWpin)`
 `limitCWpin` corresponds to Arduino pin used for the absolute `CW`, `BACKWARDS`, `DOWN` or `LEFT` limit
