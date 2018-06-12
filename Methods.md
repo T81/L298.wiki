@@ -223,7 +223,7 @@ Disable by commenting out the definition in **L298.h** header file.
 #define ACCELERATION_FUNCTIONS
 ```
 
-*The [`update()`](./Methods#void-update) method should run periodically in the `void loop()` when acceleration functions are enabled. Make sure your code is non blocking for smooth operation. It can be called multiple times in `void loop()` if needed.*
+**The [`update()`](./Methods#void-update) method should run periodically in the `void loop()` when acceleration functions are enabled. Make sure your code is non blocking for smooth operation. It can be called multiple times in `void loop()` if needed.**
 
 
 ### `void update()`
@@ -343,7 +343,7 @@ motor.resetCurrent();
 
 
 ## Limits functionality
-Enabled by default.
+**Enabled by default.**
 
 Disable by commenting out the definition in **L298.h** header file.
 
@@ -354,13 +354,18 @@ Disable by commenting out the definition in **L298.h** header file.
 
 Limits functions are particularly useful in linear motion systems in order to check for and avoid collisions.
 
-**Note: [`update()`](./Methods#void-update-2) method should run periodically in the `void loop()` if limits functions are enabled. Make sure your code is non blocking for smooth operation. It can be called multiple times in a loop if needed.**
-
 
 ### `void update()`
 Checks the limit pins set by [`void setLimitPins(unsigned char limitCWpin, unsigned char limitCCWpin)`](./Methods#void-setlimitpinsunsigned-char-limitcwpin-unsigned-char-limitccwpin) method.
 
 Sets or Clears the digital limits flags returned by [`checkCollision(bool limit)`](./Methods#bool-checkcollisionbool-limit) method
+
+```C++
+motor.update();
+```
+
+**Note: [`update()`](./Methods#void-update-2) method should run periodically in the `void loop()` if limits functions are enabled. Make sure your code is non blocking for smooth operation. It can be called multiple times in a loop if needed.**
+
 
 ## Digital limits
 ### `void setLimitPins(unsigned char limitCWpin, unsigned char limitCCWpin)`
@@ -388,6 +393,8 @@ Returns `true` if a collision is detected
 
 
 ## Position functionality
+
+### `void update()`
 **Note: `update()` method should run periodically in the `void loop()` if current functions are enabled. Make sure your code is non blocking for smooth operation. It can be called multiple times in a loop if needed (rare).**
 
 ### `void positionPin(unsigned char pin)`
