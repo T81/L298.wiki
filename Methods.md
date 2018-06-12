@@ -39,9 +39,9 @@
 
 - [Position functionality](./Methods#position-functionality)
   - [`void positionPin(unsigned char pin)`](./Methods#void-positionpinunsigned-char-pin)
-  - [`void setPositionLimits(int lowerLimit, int upperLimit)`](./wiki/Methods#void-setpositionlimitsint-lowerlimit-int-upperlimit)
-  - [`void analogLimits(bool enable`](./wiki/Methods#void-analoglimitsbool-enable)
-  - [`int getPosition()`](./wiki/Methods#int-getposition)
+  - [`void setPositionLimits(int lowerLimit, int upperLimit)`](./Methods#void-setpositionlimitsint-lowerlimit-int-upperlimit)
+  - [`void analogLimits(bool enable`](./Methods#void-analoglimitsbool-enable)
+  - [`int getPosition()`](./Methods#int-getposition)
 
 ## General
 ### `void L298()`
