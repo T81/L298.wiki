@@ -40,14 +40,15 @@ Contents
     - [`void positionPin(unsigned char pin)`](./Methods#void-positionpinunsigned-char-pin)
     - [`void setPositionLimits(int lowerLimit, int upperLimit)`](./Methods#void-setpositionlimitsint-lowerlimit-int-upperlimit)
     - [`int getPosition()`](./Methods#int-getposition)
-  - **[Analog limits](./Methods#analog-limits)**
-    - [`bool checkPositionLimits(bool direction)`]
-    - [`void analogLimits(bool enable)`](./Methods#void-analoglimitsbool-enable)
-  - **[Digital limits](./Methods#digital-limits)**
-    - [`void update`()](./Methods#void-update-3)
-    - [`void setLimitPins(unsigned char limitCWpin, unsigned char limitCCWpin)`](./Methods#void-setlimitpinsunsigned-char-limitcwpin-unsigned-char-limitccwpin)
-    - [`void configLimitPins(unsigned char pullup)`](./Methods#void-limitsconfigurationunsigned-char-pullup)
-    - [`bool checkCollision(bool direction)`](./Methods#bool-checkcollisionbool-direction)
+    - **[limits](./Methods#analog-limits)**
+      - [`bool checkPositionLimits(bool direction)`]
+      - [`void analogLimits(bool enable)`](./Methods#void-analoglimitsbool-enable)
+  - [Digital]
+    - **[Limits](./Methods#digital-limits)**
+      - [`void update`()](./Methods#void-update-3)
+      - [`void setLimitPins(unsigned char limitCWpin, unsigned char limitCCWpin)`](./Methods#void-setlimitpinsunsigned-char-limitcwpin-unsigned-char-limitccwpin)
+      - [`void configLimitPins(unsigned char pullup)`](./Methods#void-limitsconfigurationunsigned-char-pullup)
+      - [`bool checkCollision(bool direction)`](./Methods#bool-checkcollisionbool-direction)
 
 
 **General**
