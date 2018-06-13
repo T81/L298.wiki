@@ -11,7 +11,7 @@ Contents
   - [`void coast()`](./Methods#void-coast)
   - [`bool isCoasting()`](./Methods#bool-isrunning)
   - [`void setDirection(bool direction)`](./Methods#void-setdirectionbool-direction)
-  - [`void safeDirectionChange(bool directionRestriction)`] 
+  - [`void safeDirectionChange(bool directionRestriction)`](./Methods#void-safedirectionchangebool-directionrestriction)
   - [`bool getDirection()`](./Methods#bool-getdirection)
   - [`void setSpeed(unsigned char speed)`](./Methods#void-setspeedunsigned-char-speed)
   - [`unsigned char getSpeed()`](./Methods#unsigned-char-getspeed)
@@ -47,7 +47,7 @@ Contents
     - [`void update`](./Methods#void-update-3)
     - [`void setLimitPins(unsigned char limitCWpin, unsigned char limitCCWpin)`](./Methods#void-setlimitpinsunsigned-char-limitcwpin-unsigned-char-limitccwpin)
     - [`void configLimitPins(unsigned char pullup)`](./Methods#void-limitsconfigurationunsigned-char-pullup)
-    - [`bool checkCollision(bool limit)`](./Methods#bool-checkcollisionbool-limit)
+    - [`bool checkCollision(bool direction)`](./Methods#bool-checkcollisionbool-direction)
 
 
 **General**
@@ -523,12 +523,28 @@ void loop() {
 ```
 
 ## Digital limits
-Disable by commenting out the definition in L298.h header file.
+Disable by commenting out the `DIGITAL_FUNCTIONS` definition in L298.h header file.
 
 ```C++
 // comment out the following line to disable DIGITAL functions
 #define DIGITAL_FUNCTIONS
 ``` 
+
+
+### void update() CHECK ME AGAIN
+Updates the position variable returned by [`getPosition()`](./Methods#int-getposition) method
+
+Restricts motion according the ANALOG limits set by [`void setPositionLimits(int lowerLimit, int upperLimit)`](./Methods#void-setpositionlimitsint-lowerlimit-int-upperlimit) method
+
+**Note: `update()` method should run periodically in the `void loop()` if current functions are enabled. Make sure your code is non blocking for smooth operation. It can be called multiple times in a loop if needed.**
+
+```C++
+void loop() {
+    motor.update(); // update should run in the main loop
+}
+```
+
+
 ### void setLimitPins(unsigned char limitCWpin, unsigned char limitCCWpin)
 `limitCWpin` corresponds to Arduino pin used for the absolute `CW`, `BACKWARDS`, `DOWN` or `LEFT` limit
 
@@ -557,26 +573,15 @@ void Setup() {
 }
 ```
 
-### bool checkCollision(bool limit)
-`limit` parameter accepts the direction literals `CW`, `CCW`, `FORWARD`, `BACKWARDS`, `UP`, `DOWN`, `LEFT`, `RIGHT`
+### bool checkCollision(bool direction)
+`direction` parameter accepts the direction literals `CW`, `CCW`, `FORWARD`, `BACKWARDS`, `UP`, `DOWN`, `LEFT`, `RIGHT`
 
-Returns `true` if a collision is detected
+`true` if collision in chosen is detected
+
+`fasle` otherwise
 
 ```C++
 void loop() {
     motor.checkCollision(LEFT);
-}
-```
-
-### void update() CHECK ME AGAIN
-Updates the position variable returned by [`getPosition()`](./Methods#int-getposition) method
-
-Restricts motion according the ANALOG limits set by [`void setPositionLimits(int lowerLimit, int upperLimit)`](./Methods#void-setpositionlimitsint-lowerlimit-int-upperlimit) method
-
-**Note: `update()` method should run periodically in the `void loop()` if current functions are enabled. Make sure your code is non blocking for smooth operation. It can be called multiple times in a loop if needed.**
-
-```C++
-void loop() {
-    motor.update(); // update should run in the main loop
 }
 ```
