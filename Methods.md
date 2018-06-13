@@ -37,7 +37,7 @@ Contents
     - [`int getPosition()`](./Methods#int-getposition)
     - [Limits](./Methods#limits)
       - [`void setPositionLimits(int lowerLimit, int upperLimit)`](./Methods#void-setpositionlimitsint-lowerlimit-int-upperlimit)
-      - [`bool checkPositionLimits(bool direction)`]
+      - [`bool checkPositionLimit(bool direction)`](./Methods#bool-checkpositionlimitbool-direction)
       - [`void analogLimits(bool enable)`](./Methods#void-analoglimitsbool-enable)
   - **[Digital](./Methods#digital)**
     - [Limits](./Methods#limits-1)
