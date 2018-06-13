@@ -5,6 +5,7 @@ Contents
   - [`void begin(unsigned char enable, unsigned char inputA, unsigned char inputB)`](./Methods#void-beginunsigned-char-enable-unsigned-char-inputa-unsigned-char-inputb)
 
 - **[Basic](./Methods#basic-functionality)**
+  - [void brakePressure(unsigned char)]()
   - [`void brake(bool state)`](./Methods#void-brakebool-state)
   - [`void coast()`](./Methods#void-coast)
   - [`void setSpeed(unsigned char speed)`](./Methods#void-setspeedunsigned-char-speed)
@@ -476,7 +477,6 @@ Disable by commenting out the definition in L298.h header file.
 
 ```C++
 void Setup() {
-    // once called in Setup() loop, it cannot change 
     motor.setLimitPins(6, 7); // set pins 6, 7 as lower and upper digital limit pins, respectively
 }
 ```
@@ -486,7 +486,7 @@ Configures the pins selected by `setLimitPins(unsigned char limitCWpin, unsigned
 
 `pullup` parameter can be either literal `NO_PULLUP`, `EXTERNAL_PULLUP` or `INTERNAL_PULLUP`
 
-Once this method is called, the pins and its configuration can not be changed in runtime (while program is running).
+Once this method is called, the pins and its configuration can not be changed in run-time (while program is running).
 
 - `NO_PULLUP`: No pullup resistors are used. Reading `HIGH` on digital pins `limitCWpin`, `limitCCWpin` means collision is detected.
 - `EXTERNAL_PULLUP`: External pullup resistors are in use. A collision condition is detected if reading `LOW` on digital pins `limitCWpin`, `limitCCWpin`.
