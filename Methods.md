@@ -20,12 +20,13 @@ Contents
 - **[Acceleration](./Methods#acceleration)**
   - [`void update()`](./Methods#void-update)
   - [`void setAccelerationTime(unsigned long milliSeconds)`](./Methods#void-setaccelerationtimeunsigned-long-milliseconds)
-  - [`void setSpeed(unsigned char speed)`](./Methods#void-setspeedunsigned-char-speed-extends-methods-basic-functionality)
+  - [`void setSpeed(unsigned char speed)`](./Methods#void-setspeedunsigned-char-speed-1)
   - [`bool isAccelerating()`](./Methods#bool-isaccelerating)
   - [`bool isDecelerating()`](./Methods#bool-isdecelerating)
   - ~~[`bool isBraking()`](./Methods#bool-isbraking)~~
 
 - **[Current](./Methods#current)**
+   -[`void update()`](./Methods#void-update-1)
   - [`void configCurrentSense(unsigned char currentPin, double supplyVoltageMax, double senseResistor)`](./Methods#void-configcurrentsenseunsigned-char-currentpin-double-supplyvoltagemax-double-senseresistor)
   - [`void setCurrent(double amperes)`](./Methods#void-setcurrentdouble-amperes)
   - [`double getCurrent()`](./Methods#double-getcurrent)
@@ -35,6 +36,7 @@ Contents
 
 - **[Position](./Methods#position)**
   - **[Analog](./wiki/Methods#analog)**
+    - [`void update`](./Methods#void-update-2)
     - [`void positionPin(unsigned char pin)`](./Methods#void-positionpinunsigned-char-pin)
     - [`void setPositionLimits(int lowerLimit, int upperLimit)`](./Methods#void-setpositionlimitsint-lowerlimit-int-upperlimit)
     - [`int getPosition()`](./Methods#int-getposition)
@@ -42,6 +44,7 @@ Contents
     - [`bool checkPositionLimits(bool direction)`]
     - [`void analogLimits(bool enable)`](./Methods#void-analoglimitsbool-enable)
   - **[Digital limits](./Methods#digital-limits)**
+    - [`void update`](./Methods#void-update-3)
     - [`void setLimitPins(unsigned char limitCWpin, unsigned char limitCCWpin)`](./Methods#void-setlimitpinsunsigned-char-limitcwpin-unsigned-char-limitccwpin)
     - [`void configLimitPins(unsigned char pullup)`](./Methods#void-limitsconfigurationunsigned-char-pullup)
     - [`bool checkCollision(bool limit)`](./Methods#bool-checkcollisionbool-limit)
@@ -209,6 +212,19 @@ void loop() {
 ```
 
 
+### void safeDirectionChange(bool directionRestriction)
+`directionRestriction` accepts `ON`, `OFF` literals.
+
+`ON`: Default. Change motor direction only if motor speed is zero, by calling [`setSpeed(0)`](./Methods#void-setspeedunsigned-char-speed) first.
+`OFF`: Bypass the default restriction of changing direction, without having to zero the motor speed.
+
+```C++
+void loop() {
+    motor.safeDirectionChange(OFF);
+}
+```
+
+
 ### bool getDirection()
 Returns `true` if direction is set either to `CCW`, `FORWARD`, `UP` or `RIGHT`
 
@@ -232,21 +248,11 @@ Sets the `RUNNING` status flag, return by [isRunning()](isRunn) method, if `spee
 
 Functionality of `setSpeed` method is expanded
 - if [acceleration functions](./Methods#acceleration-functionality) are enabled
-- if [Position functions](./Methods#position) are enabled
+- if [position functions](./Methods#position) are enabled
 
 ```C++
 void loop() {
     motor.setSpeed(127); // set motor speed to 50%
-}
-```
-
-
-### bool isRunning()
-Returns `true` if motor is running, `false` otherwise.
-
-```C++
-void loop() {
-    motor.isRunning();
 }
 ```
 
@@ -263,11 +269,24 @@ void loop() {
 ```
 
 
+
+### bool isRunning()
+`true` if motor is running
+
+`false` otherwise.
+
+```C++
+void loop() {
+    motor.isRunning();
+}
+```
+
+
 **Acceleration**
 ================
 **Enabled by default.**
 
-Disable by commenting out the definition in **L298.h** header file.
+Disable by commenting out the `ACCELERATION_FUNCTIONS` definition in **L298.h** header file.
 
 ```C++
 // comment out the following line to disable "ACCELERATION" functions
@@ -279,8 +298,9 @@ Disable by commenting out the definition in **L298.h** header file.
 
 **The [`update()`](./Methods#void-update) method should run periodically in the `void loop()` when acceleration functions are enabled. Make sure your code is non blocking for smooth operation. It can be called multiple times in `void loop()` if needed.**
 
+This method is responsible for the transition of speed between current speed and desired speed, set by [`setSpeed(unsigned char speed)`](./Methods#void-setspeedunsigned-char-speed) method, in the time-frame set by [`setAccelerationTime(unsigned long milliSeconds)`](./Methods#void-setaccelerationtimeunsigned-long-milliseconds) method
 
-Responsible for the transition of speed between current speed and desired speed, set by [`setSpeed(unsigned char speed)`](./Methods#void-setspeedunsigned-char-speed) method, in the time-frame set by [`setAccelerationTime(unsigned long milliSeconds)`](./Methods#void-setaccelerationtimeunsigned-long-milliseconds) method
+The `update()` method extends in case the [CURRENT](./Methods#void-update-1), [ANALOG](./Methods#void-update-2) or [DIGITAL](./Methods#void-update-3) functions are enabled
 
 ```C++
 void loop() {
@@ -291,7 +311,7 @@ void loop() {
 ```
 
 ### void setAccelerationTime(unsigned long milliSeconds)
-Sets the transition time between the current speed and the desired speed, set by calling `setSpeed()` method, in milliseconds.
+Sets the transition time between the current speed and the desired speed, set by calling [`setSpeed()`](./Methods#void-setspeedunsigned-char-speed-1) method, in milliseconds.
 
 ```C++
 void loop() {
@@ -303,7 +323,7 @@ void loop() {
 ### void setSpeed(unsigned char speed)
 ###### (extends method's [basic](./Methods#void-setspeedunsigned-char-speed) functionality)
 
-Computes the slope (dV/dt) for the transition from current speed to selected `speed`, in time (ms) set by [`setAccelerationTime(unsigned long milliSeconds)`](./Methods#void-setaccelerationtimeunsigned-long-milliseconds) method.
+Computes the slope (dV/dt) for the transition from current speed to selected speed, in time (ms) set by [`setAccelerationTime(unsigned long milliSeconds)`](./Methods#void-setaccelerationtimeunsigned-long-milliseconds) method.
 
 The slope then is used by the [`update()`](./Methods#void-update) method, responsible for the speed transition. 
 
@@ -319,7 +339,9 @@ void loop() {
 
 
 ### bool isAccelerating()
-Returns `true` if motor is accelerating
+`true` if motor is accelerating
+
+`false` otherwise
 
 ```C++
 void loop() {
@@ -329,7 +351,9 @@ void loop() {
 
 
 ### bool isDecelerating()
-Returns `true` if motor is decelerating
+`true` if motor is decelerating
+
+`false` otherwise
 
 ```C++
 void loop() {
