@@ -84,7 +84,7 @@ L298 motor[numberOfMotors] = {
 ### void begin(unsigned char enable, unsigned char inputA, unsigned char inputB)
 Run once in `Setup()` loop.
 
-Select which Arduino pins are connected to IC's `Enable`, `Input 1` and `Input 2` pins, respectively.
+Select which Arduino pins are connected to L298 IC's `Enable`, `Input 1` and `Input 2` pins, respectively.
 
 `Enable` pin should be a **PWM** capable pin.
 
