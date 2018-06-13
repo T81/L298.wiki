@@ -5,7 +5,7 @@ Contents
   - [`void begin(unsigned char enable, unsigned char inputA, unsigned char inputB)`](./Methods#void-beginunsigned-char-enable-unsigned-char-inputa-unsigned-char-inputb)
 
 - **[Basic](./Methods#basic-functionality)**
-  - [void brakePressure(unsigned char)]()
+  - [`void brakePressure(unsigned char)`]()
   - [`void brake(bool state)`](./Methods#void-brakebool-state)
   - [`void coast()`](./Methods#void-coast)
   - [`void setSpeed(unsigned char speed)`](./Methods#void-setspeedunsigned-char-speed)
@@ -110,6 +110,7 @@ void setup() {
 
 **Basic**
 =========
+
 ### void brake(bool state)
 
 Brake is described in the datasheet [[pdf](http://www.st.com/resource/en/datasheet/l298.pdf)] as **Fast Motor Stop**
@@ -123,6 +124,16 @@ When called with the `OFF` literal, the motor gets in **coast** mode, the `MOTOR
 ```C++
 motor.brake(ON);  // engages motor brake
 motor.brake(OFF); // releases motor brake
+```
+
+### void brakePressure(unsigned char pressure)
+
+`pressure` parameter is the Duty Cycle applied to **Enable** pin when [`brake(ON)`](./Methods#void-brakebool-state) is called
+
+```C++
+void setup() {
+    motor.brakePressure(127); // motor brake pressure set to 50%
+}
 ```
 
 
