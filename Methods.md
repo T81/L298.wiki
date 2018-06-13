@@ -26,7 +26,7 @@ Contents
   - ~~[`bool isBraking()`](./Methods#bool-isbraking)~~
 
 - **[Current](./Methods#current)**
-   -[`void update()`](./Methods#void-update-1)
+  - [`void update()`](./Methods#void-update-1)
   - [`void configCurrentSense(unsigned char currentPin, double supplyVoltageMax, double senseResistor)`](./Methods#void-configcurrentsenseunsigned-char-currentpin-double-supplyvoltagemax-double-senseresistor)
   - [`void setCurrent(double amperes)`](./Methods#void-setcurrentdouble-amperes)
   - [`double getCurrent()`](./Methods#double-getcurrent)
