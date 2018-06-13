@@ -7,19 +7,20 @@ Contents
 - **[Basic](./Methods#basic)**
   - [`void brake(bool state)`](./Methods#void-brakebool-state)
   - [`void brakePressure(unsigned char)`](./Methods#void-brakepressureunsigned-char-pressure)
-  - [`void coast()`](./Methods#void-coast)
-  - [`void setSpeed(unsigned char speed)`](./Methods#void-setspeedunsigned-char-speed)
-  - [`void setDirection(bool direction)`](./Methods#void-setdirectionbool-direction)
-  - [`bool getDirection()`](./Methods#bool-getdirection)
-  - [`bool isRunning()`](./Methods#bool-isrunning)
-  - [`bool isCoasting()`](./Methods#bool-isrunning)
   - [`bool isBrakeOn()`](./Methods#bool-isbrakeon)
+  - [`void coast()`](./Methods#void-coast)
+  - [`bool isCoasting()`](./Methods#bool-isrunning)
+  - [`void setDirection(bool direction)`](./Methods#void-setdirectionbool-direction)
+  - [`void safeDirectionChange(bool directionRestriction)`] 
+  - [`bool getDirection()`](./Methods#bool-getdirection)
+  - [`void setSpeed(unsigned char speed)`](./Methods#void-setspeedunsigned-char-speed)
   - [`unsigned char getSpeed()`](./Methods#unsigned-char-getspeed)
+  - [`bool isRunning()`](./Methods#bool-isrunning)
 
 - **[Acceleration](./Methods#acceleration)**
   - [`void update()`](./Methods#void-update)
-  - [`void setSpeed(unsigned char speed)`](./Methods#void-setspeedunsigned-char-speed-extends-methods-basic-functionality)
   - [`void setAccelerationTime(unsigned long milliSeconds)`](./Methods#void-setaccelerationtimeunsigned-long-milliseconds)
+  - [`void setSpeed(unsigned char speed)`](./Methods#void-setspeedunsigned-char-speed-extends-methods-basic-functionality)
   - [`bool isAccelerating()`](./Methods#bool-isaccelerating)
   - [`bool isDecelerating()`](./Methods#bool-isdecelerating)
   - ~~[`bool isBraking()`](./Methods#bool-isbraking)~~
@@ -38,13 +39,12 @@ Contents
     - [`void setPositionLimits(int lowerLimit, int upperLimit)`](./Methods#void-setpositionlimitsint-lowerlimit-int-upperlimit)
     - [`int getPosition()`](./Methods#int-getposition)
   - **[Analog limits](./Methods#analog-limits)**
+    - [`bool checkPositionLimits(bool direction)`]
     - [`void analogLimits(bool enable)`](./Methods#void-analoglimitsbool-enable)
   - **[Digital limits](./Methods#digital-limits)**
     - [`void setLimitPins(unsigned char limitCWpin, unsigned char limitCCWpin)`](./Methods#void-setlimitpinsunsigned-char-limitcwpin-unsigned-char-limitccwpin)
     - [`void configLimitPins(unsigned char pullup)`](./Methods#void-limitsconfigurationunsigned-char-pullup)
     - [`bool checkCollision(bool limit)`](./Methods#bool-checkcollisionbool-limit)
-
-
 
 
 **General**
@@ -126,6 +126,8 @@ motor.brake(ON);  // engages motor brake
 motor.brake(OFF); // releases motor brake
 ```
 
+
+
 ### void brakePressure(unsigned char pressure)
 
 `pressure` parameter is the Duty Cycle applied to **Enable** pin when [`brake(ON)`](./Methods#void-brakebool-state) is called
@@ -133,6 +135,20 @@ motor.brake(OFF); // releases motor brake
 ```C++
 void loop() {
     motor.brakePressure(127); // motor brake pressure set to 50%
+}
+```
+
+
+### bool isBrakeOn()
+Returns `true` if motor brake has been engaged
+
+Returns `false` if motor brake has been released
+
+**If brake has been engaged, user must release the brake first, by calling the [`brake(bool state)`](./Methods#void-brakebool-state) method with literal `OFF`, in order to restore the motor functionality.**
+
+```C++
+void loop() {
+    motor.isBrakeON();
 }
 ```
 
@@ -152,27 +168,24 @@ void loop() {
 ```
 
 
-### void setSpeed(unsigned char speed)
-`speed` parameter sets the speed of of the motor by changing the duty cycle of `enable` pin.
+### bool isCoasting()
+Returns `true` if motor is coasting
 
-It accepts values between **0 - 255**, mapped to **0% - 100%** speed, respectively.
-
-Clears the `RUNNING` status flag, return by [isRunning()](isRunn) method, if `speed` = 0
-
-Sets the `RUNNING` status flag, return by [isRunning()](isRunn) method, if `speed` > 0
-
-Functionality of `setSpeed` method is expanded
-- if [acceleration functions](./Methods#acceleration-functionality) are enabled
-- if [Position functions](./Methods#position) are enabled
+`false` on all other cases
 
 ```C++
 void loop() {
-    motor.setSpeed(127); // set motor speed to 50%
+    motor.isCoasting();
 }
 ```
 
-
 ### void setDirection(bool direction)
+Set the motor direction.
+
+Motor speed should be 0 in order to change direction.
+
+Bypass by calling [`safeDirectionChange(OFF)`](./#Methods/void-safeDirectionChangebool-directionRestriction)
+
 `direction` parameter accepts the following literals:
 - `CW`
 - `CCW`
@@ -208,38 +221,32 @@ void loop() {
 ```
 
 
+### void setSpeed(unsigned char speed)
+`speed` parameter sets the speed of of the motor by changing the duty cycle of `enable` pin.
+
+It accepts values between **0 - 255**, mapped to **0% - 100%** speed, respectively.
+
+Clears the `RUNNING` status flag, return by [isRunning()](isRunn) method, if `speed` = 0
+
+Sets the `RUNNING` status flag, return by [isRunning()](isRunn) method, if `speed` > 0
+
+Functionality of `setSpeed` method is expanded
+- if [acceleration functions](./Methods#acceleration-functionality) are enabled
+- if [Position functions](./Methods#position) are enabled
+
+```C++
+void loop() {
+    motor.setSpeed(127); // set motor speed to 50%
+}
+```
+
+
 ### bool isRunning()
 Returns `true` if motor is running, `false` otherwise.
 
 ```C++
 void loop() {
     motor.isRunning();
-}
-```
-
-
-### bool isCoasting()
-Returns `true` if motor is coasting
-
-`false` on all other cases
-
-```C++
-void loop() {
-    motor.isCoasting();
-}
-```
-
-
-### bool isBrakeOn()
-Returns `true` if motor brake has been engaged
-
-Returns `false` if motor brake has been released
-
-**If brake has been engaged, user must release the brake first, by calling the [`brake(bool state)`](./Methods#void-brakebool-state) method with literal `OFF`, in order to restore the motor functionality.**
-
-```C++
-void loop() {
-    motor.isBrakeON();
 }
 ```
 
