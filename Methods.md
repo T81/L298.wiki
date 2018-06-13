@@ -56,7 +56,7 @@ Instantiates an L298 object
 L298() motor;
 ```
 
-Even though the L298 IC supports two motors, the library does not has this constrain.
+Even though the L298 IC supports two motors, the library does not has this constrain
 
 
 ```C++
@@ -85,11 +85,11 @@ L298 motor[numberOfMotors] = {
 ### void begin(unsigned char enable, unsigned char inputA, unsigned char inputB)
 Run once in `Setup()` loop.
 
-Select which Arduino pins are connected to L298 IC's `Enable`, `Input 1` and `Input 2` pins, respectively.
+Select which Arduino pins are connected to L298 IC's `Enable`, `Input 1` and `Input 2` pins, respectively
 
-`Enable` pin should be a **PWM** capable pin.
+`Enable` pin should be a **PWM** capable pin
 
-Configures the pins, sets direction to `CW` and [coasts](./Methods#void-coast) the motor.
+Configures the pins, sets direction to `CW` and [coasts](./Methods#void-coast) the motor
 
 ```C++
 void setup() {
@@ -115,11 +115,11 @@ void setup() {
 
 Brake is described in the datasheet [[pdf](http://www.st.com/resource/en/datasheet/l298.pdf)] as **Fast Motor Stop**
 
-If state is `ON` the motor brakes and the `MOTOR_BRAKE` status flag, returned by [`isBrakeOn()`](./Methods#bool-isbrakeon) method, is **set**.
+If state is `ON` the motor brakes and the `MOTOR_BRAKE` status flag, returned by [`isBrakeOn()`](./Methods#bool-isbrakeon) method, is **set**
 
-Every other command is **discarded** unless the user explicitly calls the function with the `OFF` literal.
+Every other command is **discarded** unless the user explicitly calls the function with the `OFF` literal
 
-When called with the `OFF` literal, the motor gets in **coast** mode, the `MOTOR_BRAKE` status flag is **cleared** and the motor functionality is restored.
+When called with the `OFF` literal, the motor gets in **coast** mode, the `MOTOR_BRAKE` status flag is **cleared** and the motor functionality is restored
 
 ```C++
 motor.brake(ON);  // engages motor brake
@@ -144,7 +144,7 @@ Returns `true` if motor brake has been engaged
 
 Returns `false` if motor brake has been released
 
-**If brake has been engaged, user must release the brake first, by calling the [`brake(bool state)`](./Methods#void-brakebool-state) method with literal `OFF`, in order to restore the motor functionality.**
+**If brake has been engaged, user must release the brake first, by calling the [`brake(bool state)`](./Methods#void-brakebool-state) method with literal `OFF`, in order to restore the motor functionality**
 
 ```C++
 void loop() {
@@ -155,11 +155,11 @@ void loop() {
 
 ### void coast()
 
-It allows the motor to coast and **sets** the `COAST` status flag, returned by [`isCoasting()`](./Methods#bool-iscoasting) method.
+It allows the motor to coast and **sets** the `COAST` status flag, returned by [`isCoasting()`](./Methods#bool-iscoasting) method
 
 Coast is described in the datasheet [[pdf](http://www.st.com/resource/en/datasheet/l298.pdf)] as **Free Running Motor Stop**
 
-Motor **brake** should be **OFF** in order to **coast**.
+Motor **brake** should be **OFF** in order to **coast**
 
 ```C++
 void loop() {
@@ -210,10 +210,10 @@ void loop() {
 
 
 ### void safeDirectionChange(bool directionRestriction)
-`directionRestriction` accepts `ON`, `OFF` literals.
+`directionRestriction` accepts the `ON` and `OFF` literals
 
-`ON`: Default. Change motor direction only if motor speed is zero, by calling [`setSpeed(0)`](./Methods#void-setspeedunsigned-char-speed) first.
-`OFF`: Bypass the default restriction of changing direction, without having to zero the motor speed.
+`ON`: Default. Change motor direction only if motor speed is zero, by calling [`setSpeed(0)`](./Methods#void-setspeedunsigned-char-speed) first
+`OFF`: Bypass the default restriction of changing direction, without having to zero the motor speed
 
 ```C++
 void loop() {
@@ -235,9 +235,9 @@ void loop() {
 
 
 ### void setSpeed(unsigned char speed)
-`speed` parameter sets the speed of of the motor by changing the duty cycle of `enable` pin.
+`speed` parameter sets the speed of of the motor by changing the duty cycle of `enable` pin
 
-It accepts values between **0 - 255**, mapped to **0% - 100%** speed, respectively.
+It accepts values between **0 - 255**, mapped to **0% - 100%** speed, respectively
 
 Clears the `RUNNING` status flag, return by [isRunning()](isRunn) method, if `speed` = 0
 
@@ -255,7 +255,7 @@ void loop() {
 
 
 ### unsigned char getSpeed()
-Returns the last speed that has been set by `setSpeed()` method.
+Returns the last speed that has been set by `setSpeed()` method
 
 In case the motor is accelerating or decelerating, then it returns the current speed of the motor, which is the speed of the motor at the time the method is called.
 
@@ -283,7 +283,7 @@ void loop() {
 ================
 **Enabled by default.**
 
-Disable by commenting out the `ACCELERATION_FUNCTIONS` definition in **L298.h** header file.
+Disable by commenting out the `ACCELERATION_FUNCTIONS` definition in **L298.h** header file
 
 ```C++
 // comment out the following line to disable "ACCELERATION" functions
@@ -293,7 +293,7 @@ Disable by commenting out the `ACCELERATION_FUNCTIONS` definition in **L298.h** 
 
 ### void update()
 
-**The [`update()`](./Methods#void-update) method should run periodically in the `void loop()` when acceleration functions are enabled. Make sure your code is non blocking for smooth operation. It can be called multiple times in `void loop()` if needed.**
+**The [`update()`](./Methods#void-update) method should run periodically in the `void loop()` when acceleration functions are enabled. Make sure your code is non blocking for smooth operation. It can be called multiple times in `void loop()` if needed**
 
 This method is responsible for the transition of speed between current speed and desired speed, set by [`setSpeed(unsigned char speed)`](./Methods#void-setspeedunsigned-char-speed) method, in the time-frame set by [`setAccelerationTime(unsigned long milliSeconds)`](./Methods#void-setaccelerationtimeunsigned-long-milliseconds) method
 
@@ -308,7 +308,7 @@ void loop() {
 ```
 
 ### void setAccelerationTime(unsigned long milliSeconds)
-Sets the transition time between the current speed and the desired speed, set by calling [`setSpeed()`](./Methods#void-setspeedunsigned-char-speed-1) method, in milliseconds.
+Sets the transition time between the current speed and the desired speed, set by calling [`setSpeed()`](./Methods#void-setspeedunsigned-char-speed-1) method, in milliseconds
 
 ```C++
 void loop() {
@@ -445,7 +445,7 @@ Updates the OVERCURRENT status flag returned by [`bool checkOvercurrent()`](./Me
 
 Updates the maximum current variable returned by [`double maxCurrent()`](./Methods#double-maxcurrent)
 
-**Note: [`update()`](./Methods#void-update-1) method should run periodically in the `void loop()` if CURRENT functions are enabled. Make sure your code is non blocking for smooth operation. It can be called multiple times in a loop if needed.**
+**Note: [`update()`](./Methods#void-update-1) method should run periodically in the `void loop()` if CURRENT functions are enabled. Make sure your code is non blocking for smooth operation. It can be called multiple times in a loop if needed**
 
 ```C++
 void loop() {
@@ -524,7 +524,7 @@ void loop() {
 ### void analogLimits(bool enable)
 Enable or disable the analog limits.
 
-`enable` parameter can be `ON` or `OFF`.
+`enable` parameter accepts literals `ON` and `OFF`
 
 ```C++
 void loop() {
@@ -543,12 +543,12 @@ Disable by commenting out the `DIGITAL_FUNCTIONS` definition in L298.h header fi
 
 ## Limits
 
-### void update() CHECK ME AGAIN
+### void update()
 Updates the position variable returned by [`getPosition()`](./Methods#int-getposition) method
 
-Restricts motion according the ANALOG limits set by [`void setPositionLimits(int lowerLimit, int upperLimit)`](./Methods#void-setpositionlimitsint-lowerlimit-int-upperlimit) method
+Restricts motion according the limits set by [`void setPositionLimits(int lowerLimit, int upperLimit)`](./Methods#void-setpositionlimitsint-lowerlimit-int-upperlimit) method
 
-**Note: `update()` method should run periodically in the `void loop()` if current functions are enabled. Make sure your code is non blocking for smooth operation. It can be called multiple times in a loop if needed.**
+**Note: `update()` method should run periodically in the `void loop()` if ANALOG functions are enabled. Make sure your code is non blocking for smooth operation. It can be called multiple times in a loop if needed**
 
 ```C++
 void loop() {
@@ -588,7 +588,7 @@ void Setup() {
 ### bool checkCollision(bool direction)
 `direction` parameter accepts the direction literals `CW`, `CCW`, `FORWARD`, `BACKWARDS`, `UP`, `DOWN`, `LEFT`, `RIGHT`
 
-`true` if collision in chosen is detected
+`true` if collision in chosen direction is detected
 
 `fasle` otherwise
 
