@@ -4,7 +4,7 @@ Contents
   - [`void L298()`](./Methods#void-l298)
   - [`void begin(unsigned char enable, unsigned char inputA, unsigned char inputB)`](./Methods#void-beginunsigned-char-enable-unsigned-char-inputa-unsigned-char-inputb)
 
-- **[Basic](./Methods#basic-functionality)**
+- **[Basic](./Methods#basic)**
   - [`void brake(bool state)`](./Methods#void-brakebool-state)
   - [`void brakePressure(unsigned char)`](./Methods#void-brakepressureunsigned-char-pressure)
   - [`void coast()`](./Methods#void-coast)
@@ -16,7 +16,7 @@ Contents
   - [`bool isBrakeOn()`](./Methods#bool-isbrakeon)
   - [`unsigned char getSpeed()`](./Methods#unsigned-char-getspeed)
 
-- **[Acceleration](./Methods#acceleration-functionality)**
+- **[Acceleration](./Methods#acceleration)**
   - [`void update()`](./Methods#void-update)
   - [`void setSpeed(unsigned char speed)`](./Methods#void-setspeedunsigned-char-speed-extends-methods-basic-functionality)
   - [`void setAccelerationTime(unsigned long milliSeconds)`](./Methods#void-setaccelerationtimeunsigned-long-milliseconds)
@@ -24,7 +24,7 @@ Contents
   - [`bool isDecelerating()`](./Methods#bool-isdecelerating)
   - ~~[`bool isBraking()`](./Methods#bool-isbraking)~~
 
-- **[Current](./Methods#current-functionality)**
+- **[Current](./Methods#current)**
   - [`void configCurrentSense(unsigned char currentPin, double supplyVoltageMax, double senseResistor)`](./Methods#void-configcurrentsenseunsigned-char-currentpin-double-supplyvoltagemax-double-senseresistor)
   - [`void setCurrent(double amperes)`](./Methods#void-setcurrentdouble-amperes)
   - [`double getCurrent()`](./Methods#double-getcurrent)
@@ -32,7 +32,7 @@ Contents
   - [`double maxcurrent()`](./Methods#double-maxcurrent)
   - [`void resetCurrent()`](./Methods#void-resetcurrent)
 
-- **[Position](./Methods#position-functionality)**
+- **[Position](./Methods#position)**
   - **[Analog](./wiki/Methods#analog)**
     - [`void positionPin(unsigned char pin)`](./Methods#void-positionpinunsigned-char-pin)
     - [`void setPositionLimits(int lowerLimit, int upperLimit)`](./Methods#void-setpositionlimitsint-lowerlimit-int-upperlimit)
@@ -131,7 +131,7 @@ motor.brake(OFF); // releases motor brake
 `pressure` parameter is the Duty Cycle applied to **Enable** pin when [`brake(ON)`](./Methods#void-brakebool-state) is called
 
 ```C++
-void setup() {
+void loop() {
     motor.brakePressure(127); // motor brake pressure set to 50%
 }
 ```
@@ -146,7 +146,9 @@ Coast is described in the datasheet [[pdf](http://www.st.com/resource/en/datashe
 Motor **brake** should be **OFF** in order to **coast**.
 
 ```C++
-motor.coast();
+void loop() {
+    motor.coast();
+}
 ```
 
 
@@ -164,7 +166,9 @@ Functionality of `setSpeed` method is expanded
 - if [Position functions](./Methods#position) are enabled
 
 ```C++
-motor.setSpeed(127); // set motor speed to 50%
+void loop() {
+    motor.setSpeed(127); // set motor speed to 50%
+}
 ```
 
 
@@ -184,9 +188,11 @@ Clears the `DIRECTION`status flag, returned by [`getDirection()`](./Methods#bool
 Sets the `DIRECTION` status flag, returned by [`getDirection()`](./Methods#bool-getdirection), in case of `CCW`, `FORWARD`, `UP` or `RIGHT`
 
 ```C++
-motorX.setDirection(FORWARD);
-motorY.setDirection(DOWN);
-motorZ.setDirection(RIGHT);
+void loop() {
+    motorX.setDirection(FORWARD);
+    motorY.setDirection(DOWN);
+    motorZ.setDirection(RIGHT);
+}
 ```
 
 
@@ -196,7 +202,9 @@ Returns `true` if direction is set either to `CCW`, `FORWARD`, `UP` or `RIGHT`
 Returns `false` if direction is set either to `CW`, `BACKWARDS`, `DOWN` or `LEFT`
 
 ```C++
-motor.getDirection();
+void loop() {
+    motor.getDirection();
+}
 ```
 
 
@@ -204,7 +212,9 @@ motor.getDirection();
 Returns `true` if motor is running, `false` otherwise.
 
 ```C++
-motor.isRunning();
+void loop() {
+    motor.isRunning();
+}
 ```
 
 
@@ -214,7 +224,9 @@ Returns `true` if motor is coasting
 `false` on all other cases
 
 ```C++
-motor.isCoasting();
+void loop() {
+    motor.isCoasting();
+}
 ```
 
 
@@ -226,17 +238,21 @@ Returns `false` if motor brake has been released
 **If brake has been engaged, user must release the brake first, by calling the [`brake(bool state)`](./Methods#void-brakebool-state) method with literal `OFF`, in order to restore the motor functionality.**
 
 ```C++
-motor.isBrakeON();
+void loop() {
+    motor.isBrakeON();
+}
 ```
 
 
 ### unsigned char getSpeed()
 Returns the last speed that has been set by `setSpeed()` method.
 
-In case the motor is accelerating or braking, then it returns the current speed of the motor, which is the speed of the motor at the time the method is called.
+In case the motor is accelerating or decelerating, then it returns the current speed of the motor, which is the speed of the motor at the time the method is called.
 
 ```C++
-motor.getSpeed();
+void loop() {
+    motor.getSpeed();
+}
 ```
 
 
@@ -262,9 +278,7 @@ Responsible for the transition of speed between current speed and desired speed,
 ```C++
 void loop() {
     // some code
-
     motor.update(); // run in main loop
-
     // other code
 }
 ```
@@ -273,7 +287,9 @@ void loop() {
 Sets the transition time between the current speed and the desired speed, set by calling `setSpeed()` method, in milliseconds.
 
 ```C++
-motor.setAccelerationTime(5000);
+void loop() {
+    motor.setAccelerationTime(5000);
+}
 ```
 
 
@@ -287,11 +303,11 @@ The slope then is used by the [`update()`](./Methods#void-update) method, respon
 Calling [`setAccelerationTime(0)`](./Methods#void-setaccelerationtimeunsigned-long-milliseconds), reverts functionality back to [basic](./Methods#void-setspeedunsigned-char-speed).
 
 ```C++
-motor.SetAccelerationTime(5000); // set transition time from current speed to set speed @ 5s
-
-motor.speed(127) // set speed to reach 50% of max speed
-
-motor.update();  // update must run in main loop
+void loop() {
+    motor.SetAccelerationTime(5000); // set transition time from current speed to set speed @ 5s
+    motor.speed(127) // set speed to reach 50% of max speed
+    motor.update();  // update must run in main loop
+}
 ```
 
 
@@ -343,17 +359,17 @@ void setup() {
 
 ### void setCurrent(double amperes)
 Set the maximum current in amperes.
+Default 2.0 amperes.
 
 ```C++
-void setup() {
-    motor.setCurrent(1.25);  // can also run in main loop()
+void loop() {
+    motor.setCurrent(1.25);
 }
 ```
 
 
 ### double getCurrent()
 returns the current ampere measurement
-
 
 ```C++
 void loop() {
@@ -409,9 +425,10 @@ void loop() {
 }
 ```
 
-# **Position**
+**Position**
+===========
 
-# Analog
+## Analog
 
 **Enabled by default.**
 
