@@ -36,7 +36,7 @@ Contents
 
 - **[Position](./Methods#position)**
   - **[Analog](./wiki/Methods#analog)**
-    - [`void update`](./Methods#void-update-2)
+    - [`void update()`](./Methods#void-update-2)
     - [`void positionPin(unsigned char pin)`](./Methods#void-positionpinunsigned-char-pin)
     - [`void setPositionLimits(int lowerLimit, int upperLimit)`](./Methods#void-setpositionlimitsint-lowerlimit-int-upperlimit)
     - [`int getPosition()`](./Methods#int-getposition)
@@ -44,7 +44,7 @@ Contents
     - [`bool checkPositionLimits(bool direction)`]
     - [`void analogLimits(bool enable)`](./Methods#void-analoglimitsbool-enable)
   - **[Digital limits](./Methods#digital-limits)**
-    - [`void update`](./Methods#void-update-3)
+    - [`void update`()](./Methods#void-update-3)
     - [`void setLimitPins(unsigned char limitCWpin, unsigned char limitCCWpin)`](./Methods#void-setlimitpinsunsigned-char-limitcwpin-unsigned-char-limitccwpin)
     - [`void configLimitPins(unsigned char pullup)`](./Methods#void-limitsconfigurationunsigned-char-pullup)
     - [`bool checkCollision(bool direction)`](./Methods#bool-checkcollisionbool-direction)
