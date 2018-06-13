@@ -99,8 +99,10 @@ void setup() {
 or if an array of instances has been previously declared
 
 ```C++
-for (int thisMotor = 0; thisMotor < numberOfMotors; thisMotor++) {
-   motor[thisMotor].begin();
+void setup() {
+    for (int thisMotor = 0; thisMotor < numberOfMotors; thisMotor++) {
+       motor[thisMotor].begin();
+    }
 }
 ```
 
