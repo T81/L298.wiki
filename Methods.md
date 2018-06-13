@@ -91,7 +91,9 @@ Select which Arduino pins are connected to IC's `Enable`, `Input 1` and `Input 2
 Configures the pins, sets direction to `CW` and [coasts](./Methods#void-coast) the motor.
 
 ```C++
-motor.begin(2, 3, 4);
+void setup() {
+    motor.begin(2, 3, 4);
+}
 ```
 
 or if an array of instances has been previously declared
@@ -268,7 +270,7 @@ Computes the slope (dV/dt) for the transition from current speed to selected `sp
 
 The slope then is used by the [`update()`](./Methods#void-update) method, responsible for the speed transition. 
 
-Calling [`setAccelerationTime(0)`](./Methods#void-setaccelerationtimeunsigned-long-milliseconds)`, reverts functionality back to [basic](./Methods#void-setspeedunsigned-char-speed).
+Calling [`setAccelerationTime(0)`](./Methods#void-setaccelerationtimeunsigned-long-milliseconds), reverts functionality back to [basic](./Methods#void-setspeedunsigned-char-speed).
 
 ```C++
 motor.SetAccelerationTime(5000); // set transition time from current speed to set speed @ 5s
@@ -328,8 +330,6 @@ void setup() {
 ### void setCurrent(double amperes)
 Set the maximum current in amperes.
 
-Disable
-
 ```C++
 void setup() {
     motor.setCurrent(1.25);  // can also run in main loop()
@@ -349,7 +349,7 @@ void loop() {
 
 
 ### bool checkOvercurrent()
-`true` if current is more or equal to the current value set by [`setCurrent(double current)`](./Methods#void-setcurrentdouble-amperes) method
+`true` if current is equal or greater than the current value set by [`setCurrent(double current)`](./Methods#void-setcurrentdouble-amperes) method
 
 `false` otherwise
 
