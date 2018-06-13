@@ -34,9 +34,9 @@ Contents
   - **[Analog](./wiki/Methods#analog)**
     - [`void update()`](./Methods#void-update-2)
     - [`void positionPin(unsigned char pin)`](./Methods#void-positionpinunsigned-char-pin)
-    - [`void setPositionLimits(int lowerLimit, int upperLimit)`](./Methods#void-setpositionlimitsint-lowerlimit-int-upperlimit)
     - [`int getPosition()`](./Methods#int-getposition)
     - [Limits](./Methods#limits)
+      - [`void setPositionLimits(int lowerLimit, int upperLimit)`](./Methods#void-setpositionlimitsint-lowerlimit-int-upperlimit)
       - [`bool checkPositionLimits(bool direction)`]
       - [`void analogLimits(bool enable)`](./Methods#void-analoglimitsbool-enable)
   - **[Digital](./Methods#digital)**
@@ -497,7 +497,7 @@ Can change in run-time.
 
 `upperLimit` the upper limit of position sensor reading at which or above the motor is stopped. Range: 0 - 1023
 
-`LowerLimit` must always be less than `upperLimit`
+`lowerLimit` must always be less than `upperLimit`
 
 **Enables the analog limits. CHECK ME AGAAIIIIINNNNN**
 
@@ -507,6 +507,19 @@ Defaults to `0 - 1023` range when [`begin()`](./Methods#void-beginunsigned-char-
 motor.setPositionLimits(400, 850);
 ```
 
+
+### bool checkPositionLimit(bool direction)
+`direction` parameter accepts the direction literals `CW`, `CCW`, `FORWARD`, `BACKWARDS`, `UP`, `DOWN`, `LEFT` and `RIGHT`
+
+`true` if position value for `direction` is greater of equal to the corresponding value set by [`void setPositionLimits`](./Methods#void-setpositionlimitsint-lowerlimit-int-upperlimit)
+
+`false` otherwise
+
+```C++
+void loop() {
+    motor.checkPositionLimit(UP);
+}
+```
 
 ### void analogLimits(bool enable)
 Enable or disable the analog limits.
