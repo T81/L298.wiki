@@ -40,11 +40,11 @@ Contents
     - [`void positionPin(unsigned char pin)`](./Methods#void-positionpinunsigned-char-pin)
     - [`void setPositionLimits(int lowerLimit, int upperLimit)`](./Methods#void-setpositionlimitsint-lowerlimit-int-upperlimit)
     - [`int getPosition()`](./Methods#int-getposition)
-    - **[limits](./Methods#analog-limits)**
+    - [Limits](./Methods#limits)
       - [`bool checkPositionLimits(bool direction)`]
       - [`void analogLimits(bool enable)`](./Methods#void-analoglimitsbool-enable)
-  - [Digital]
-    - **[Limits](./Methods#digital-limits)**
+  - **[Digital]**
+    - [Limits](./Methods#limits-1)
       - [`void update`()](./Methods#void-update-3)
       - [`void setLimitPins(unsigned char limitCWpin, unsigned char limitCCWpin)`](./Methods#void-setlimitpinsunsigned-char-limitcwpin-unsigned-char-limitccwpin)
       - [`void configLimitPins(unsigned char pullup)`](./Methods#void-limitsconfigurationunsigned-char-pullup)
