@@ -5,8 +5,8 @@ Contents
   - [`void begin(unsigned char enable, unsigned char inputA, unsigned char inputB)`](./Methods#void-beginunsigned-char-enable-unsigned-char-inputa-unsigned-char-inputb)
 
 - **[Basic](./Methods#basic-functionality)**
-  - [`void brakePressure(unsigned char)`]()
   - [`void brake(bool state)`](./Methods#void-brakebool-state)
+  - [`void brakePressure(unsigned char)`](./Methods#void-brakepressureunsigned-char-pressure)
   - [`void coast()`](./Methods#void-coast)
   - [`void setSpeed(unsigned char speed)`](./Methods#void-setspeedunsigned-char-speed)
   - [`void setDirection(bool direction)`](./Methods#void-setdirectionbool-direction)
