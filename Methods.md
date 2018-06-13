@@ -3,7 +3,6 @@ Contents
 - **[General](./Methods#general)**
   - [`void L298()`](./Methods#void-l298)
   - [`void begin(unsigned char enable, unsigned char inputA, unsigned char inputB)`](./Methods#void-beginunsigned-char-enable-unsigned-char-inputa-unsigned-char-inputb)
-
 - **[Basic](./Methods#basic)**
   - [`void brake(bool state)`](./Methods#void-brakebool-state)
   - [`void brakePressure(unsigned char)`](./Methods#void-brakepressureunsigned-char-pressure)
@@ -16,7 +15,6 @@ Contents
   - [`void setSpeed(unsigned char speed)`](./Methods#void-setspeedunsigned-char-speed)
   - [`unsigned char getSpeed()`](./Methods#unsigned-char-getspeed)
   - [`bool isRunning()`](./Methods#bool-isrunning)
-
 - **[Acceleration](./Methods#acceleration)**
   - [`void update()`](./Methods#void-update)
   - [`void setAccelerationTime(unsigned long milliSeconds)`](./Methods#void-setaccelerationtimeunsigned-long-milliseconds)
@@ -24,7 +22,6 @@ Contents
   - [`bool isAccelerating()`](./Methods#bool-isaccelerating)
   - [`bool isDecelerating()`](./Methods#bool-isdecelerating)
   - ~~[`bool isBraking()`](./Methods#bool-isbraking)~~
-
 - **[Current](./Methods#current)**
   - [`void update()`](./Methods#void-update-1)
   - [`void configCurrentSense(unsigned char currentPin, double supplyVoltageMax, double senseResistor)`](./Methods#void-configcurrentsenseunsigned-char-currentpin-double-supplyvoltagemax-double-senseresistor)
@@ -33,7 +30,6 @@ Contents
   - [`bool checkOvercurrent()`](./Methods#bool-checkovercurrent)
   - [`double maxcurrent()`](./Methods#double-maxcurrent)
   - [`void resetCurrent()`](./Methods#void-resetcurrent)
-
 - **[Position](./Methods#position)**
   - **[Analog](./wiki/Methods#analog)**
     - [`void update()`](./Methods#void-update-2)
@@ -43,7 +39,7 @@ Contents
     - [Limits](./Methods#limits)
       - [`bool checkPositionLimits(bool direction)`]
       - [`void analogLimits(bool enable)`](./Methods#void-analoglimitsbool-enable)
-  - **[Digital]**
+  - **[Digital](./Methods#digital)**
     - [Limits](./Methods#limits-1)
       - [`void update`()](./Methods#void-update-3)
       - [`void setLimitPins(unsigned char limitCWpin, unsigned char limitCCWpin)`](./Methods#void-setlimitpinsunsigned-char-limitcwpin-unsigned-char-limitccwpin)
@@ -490,7 +486,7 @@ void loop() {
 }
 ```
 
-## Analog limits
+## Limits
 
 ### void setPositionLimits(int lowerLimit, int upperLimit)
 Sets the boundaries of motor motion.
@@ -523,7 +519,7 @@ void loop() {
 }
 ```
 
-## Digital limits
+## Digital
 Disable by commenting out the `DIGITAL_FUNCTIONS` definition in L298.h header file.
 
 ```C++
@@ -531,6 +527,8 @@ Disable by commenting out the `DIGITAL_FUNCTIONS` definition in L298.h header fi
 #define DIGITAL_FUNCTIONS
 ``` 
 
+
+## Limits
 
 ### void update() CHECK ME AGAIN
 Updates the position variable returned by [`getPosition()`](./Methods#int-getposition) method
