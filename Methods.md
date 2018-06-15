@@ -235,7 +235,7 @@ void loop() {
 
 
 ### void setSpeed(uint8_t speed)
-`speed` parameter sets the speed of of the motor by changing the duty cycle of `enable` pin
+`speed` parameter sets the speed of the motor by changing the duty cycle of `enable` pin
 
 It accepts values between **0 - 255**, mapped to **0% - 100%** speed, respectively
 
