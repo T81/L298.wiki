@@ -2,29 +2,29 @@ Contents
 ========
 - **[General](./Methods#general)**
   - [`void L298()`](./Methods#void-l298)
-  - [`void begin(unsigned char enable, unsigned char inputA, unsigned char inputB)`](./Methods#void-beginunsigned-char-enable-unsigned-char-inputa-unsigned-char-inputb)
+  - [`void begin(uint8_t enable, uint8_t inputA, uint8_t inputB)`](./Methods#void-beginunsigned-char-enable-unsigned-char-inputa-unsigned-char-inputb)
 - **[Basic](./Methods#basic)**
   - [`void brake(bool state)`](./Methods#void-brakebool-state)
-  - [`void brakePressure(unsigned char pressure)`](./Methods#void-brakepressureunsigned-char-pressure)
+  - [`void brakePressure(uint8_t pressure)`](./Methods#void-brakepressureunsigned-char-pressure)
   - [`bool isBrakeOn()`](./Methods#bool-isbrakeon)
   - [`void coast()`](./Methods#void-coast)
   - [`bool isCoasting()`](./Methods#bool-isrunning)
   - [`void setDirection(bool direction)`](./Methods#void-setdirectionbool-direction)
   - [`void safeDirectionChange(bool directionRestriction)`](./Methods#void-safedirectionchangebool-directionrestriction)
   - [`bool getDirection()`](./Methods#bool-getdirection)
-  - [`void setSpeed(unsigned char speed)`](./Methods#void-setspeedunsigned-char-speed)
-  - [`unsigned char getSpeed()`](./Methods#unsigned-char-getspeed)
+  - [`void setSpeed(uint8_t speed)`](./Methods#void-setspeedunsigned-char-speed)
+  - [`uint8_t getSpeed()`](./Methods#unsigned-char-getspeed)
   - [`bool isRunning()`](./Methods#bool-isrunning)
 - **[Acceleration](./Methods#acceleration)**
   - [`void update()`](./Methods#void-update)
-  - [`void setAccelerationTime(unsigned long milliSeconds)`](./Methods#void-setaccelerationtimeunsigned-long-milliseconds)
-  - [`void setSpeed(unsigned char speed)`](./Methods#void-setspeedunsigned-char-speed-1)
+  - [`void setAccelerationTime(uint16_t milliSeconds)`](./Methods#void-setaccelerationtimeunsigned-long-milliseconds)
+  - [`void setSpeed(uint8_t speed)`](./Methods#void-setspeedunsigned-char-speed-1)
   - [`bool isAccelerating()`](./Methods#bool-isaccelerating)
   - [`bool isDecelerating()`](./Methods#bool-isdecelerating)
   - ~~[`bool isBraking()`](./Methods#bool-isbraking)~~
 - **[Current](./Methods#current)**
   - [`void update()`](./Methods#void-update-1)
-  - [`void configCurrentSense(unsigned char currentPin, double supplyVoltageMax, double senseResistor)`](./Methods#void-configcurrentsenseunsigned-char-currentpin-double-supplyvoltagemax-double-senseresistor)
+  - [`void configCurrentSense(uint8_t currentPin, double supplyVoltageMax, double senseResistor)`](./Methods#void-configcurrentsenseunsigned-char-currentpin-double-supplyvoltagemax-double-senseresistor)
   - [`void setCurrent(double amperes)`](./Methods#void-setcurrentdouble-amperes)
   - [`double getCurrent()`](./Methods#double-getcurrent)
   - [`bool checkOvercurrent()`](./Methods#bool-checkovercurrent)
@@ -33,17 +33,17 @@ Contents
 - **[Position](./Methods#position)**
   - **[Analog](./wiki/Methods#analog)**
     - [`void update()`](./Methods#void-update-2)
-    - [`void positionPin(unsigned char pin)`](./Methods#void-positionpinunsigned-char-pin)
-    - [`int getPosition()`](./Methods#int-getposition)
+    - [`void positionPin(uint8_t pin)`](./Methods#void-positionpinunsigned-char-pin)
+    - [`int16_t getPosition()`](./Methods#int16_t-getposition)
     - [Limits](./Methods#limits)
-      - [`void setPositionLimits(int lowerLimit, int upperLimit)`](./Methods#void-setpositionlimitsint-lowerlimit-int-upperlimit)
+      - [`void setPositionLimits(int16_t lowerLimit, int16_t upperLimit)`](./Methods#void-setpositionlimitsint-lowerlimit-int16_t-upperlimit)
       - [`bool checkPositionLimit(bool direction)`](./Methods#bool-checkpositionlimitbool-direction)
       - [`void analogLimits(bool enable)`](./Methods#void-analoglimitsbool-enable)
   - **[Digital](./Methods#digital)**
     - [Limits](./Methods#limits-1)
       - [`void update()`](./Methods#void-update-3)
-      - [`void setLimitPins(unsigned char limitCWpin, unsigned char limitCCWpin)`](./Methods#void-setlimitpinsunsigned-char-limitcwpin-unsigned-char-limitccwpin)
-      - [`void configLimitPins(unsigned char pullup)`](./Methods#void-limitsconfigurationunsigned-char-pullup)
+      - [`void setLimitPins(uint8_t limitCWpin, uint8_t limitCCWpin)`](./Methods#void-setlimitpinsunsigned-char-limitcwpin-unsigned-char-limitccwpin)
+      - [`void configLimitPins(uint8_t pullup)`](./Methods#void-limitsconfigurationunsigned-char-pullup)
       - [`bool checkCollision(bool direction)`](./Methods#bool-checkcollisionbool-direction)
 
 
@@ -71,7 +71,7 @@ or
 ```C++
 // declaring an array of instances
 
-const int numberOfMotors = 3;
+const int16_t numberOfMotors = 3;
 
 L298 motor[numberOfMotors] = {
     L298(),
@@ -82,7 +82,7 @@ L298 motor[numberOfMotors] = {
 ```
 
 
-### void begin(unsigned char enable, unsigned char inputA, unsigned char inputB)
+### void begin(uint8_t enable, uint8_t inputA, uint8_t inputB)
 Run once in `Setup()` loop.
 
 Select which Arduino pins are connected to L298 IC's `Enable`, `Input 1` and `Input 2` pins, respectively
@@ -101,7 +101,7 @@ or if an array of instances has been previously declared
 
 ```C++
 void setup() {
-    for (int thisMotor = 0; thisMotor < numberOfMotors; thisMotor++) {
+    for (int16_t thisMotor = 0; thisMotor < numberOfMotors; thisMotor++) {
        motor[thisMotor].begin();
     }
 }
@@ -128,7 +128,7 @@ motor.brake(OFF); // releases motor brake
 
 
 
-### void brakePressure(unsigned char pressure)
+### void brakePressure(uint8_t pressure)
 
 `pressure` parameter is the Duty Cycle applied to **Enable** pin when [`brake(ON)`](./Methods#void-brakebool-state) is called
 
@@ -234,7 +234,7 @@ void loop() {
 ```
 
 
-### void setSpeed(unsigned char speed)
+### void setSpeed(uint8_t speed)
 `speed` parameter sets the speed of of the motor by changing the duty cycle of `enable` pin
 
 It accepts values between **0 - 255**, mapped to **0% - 100%** speed, respectively
@@ -254,7 +254,7 @@ void loop() {
 ```
 
 
-### unsigned char getSpeed()
+### uint8_t getSpeed()
 Returns the last speed that has been set by `setSpeed()` method
 
 In case the motor is accelerating or decelerating, then it returns the current speed of the motor, which is the speed of the motor at the time the method is called.
@@ -295,7 +295,7 @@ Disable by commenting out the `ACCELERATION_FUNCTIONS` definition in **L298.h** 
 
 **The [`update()`](./Methods#void-update) method should run periodically in the `void loop()` when acceleration functions are enabled. Make sure your code is non blocking for smooth operation. It can be called multiple times in `void loop()` if needed**
 
-This method is responsible for the transition of speed between current speed and desired speed, set by [`setSpeed(unsigned char speed)`](./Methods#void-setspeedunsigned-char-speed) method, in the time-frame set by [`setAccelerationTime(unsigned long milliSeconds)`](./Methods#void-setaccelerationtimeunsigned-long-milliseconds) method
+This method is responsible for the transition of speed between current speed and desired speed, set by [`setSpeed(uint8_t speed)`](./Methods#void-setspeedunsigned-char-speed) method, in the time-frame set by [`setAccelerationTime(uint16_t milliSeconds)`](./Methods#void-setaccelerationtimeunsigned-long-milliseconds) method
 
 The `update()` method extends in case the [CURRENT](./Methods#void-update-1), [ANALOG](./Methods#void-update-2) or [DIGITAL](./Methods#void-update-3) functions are enabled
 
@@ -307,7 +307,7 @@ void loop() {
 }
 ```
 
-### void setAccelerationTime(unsigned long milliSeconds)
+### void setAccelerationTime(uint16_t milliSeconds)
 Sets the transition time between the current speed and the desired speed, set by calling [`setSpeed()`](./Methods#void-setspeedunsigned-char-speed-1) method, in milliseconds
 
 ```C++
@@ -317,10 +317,10 @@ void loop() {
 ```
 
 
-### void setSpeed(unsigned char speed)
+### void setSpeed(uint8_t speed)
 ###### (extends method's [basic](./Methods#void-setspeedunsigned-char-speed) functionality)
 
-Computes the slope (dV/dt) for the transition from current speed to selected speed, in time (ms) set by [`setAccelerationTime(unsigned long milliSeconds)`](./Methods#void-setaccelerationtimeunsigned-long-milliseconds) method.
+Computes the slope (dV/dt) for the transition from current speed to selected speed, in time (ms) set by [`setAccelerationTime(uint16_t milliSeconds)`](./Methods#void-setaccelerationtimeunsigned-long-milliseconds) method.
 
 The slope then is used by the [`update()`](./Methods#void-update) method, responsible for the speed transition. 
 
@@ -373,7 +373,7 @@ void loop() {
 ===========
 **Enabled by default.**
 
-### void configCurrentSense(unsigned char sensePin, double supplyVoltageMax, double senseResistor)
+### void configCurrentSense(uint8_t sensePin, double supplyVoltageMax, double senseResistor)
 - `sensePin` is the Arduino AI pin for current sense
 - `supplyVoltage` the Vs value of the L298 IC power supply in Volts
 - `senseResistor` the value of the current sense resistor in Ohms
@@ -467,7 +467,7 @@ Disable by commenting out the definition in L298.h header file.
 #define ANALOG_FUNCTIONS
 ```
 
-### void positionPin(unsigned char pin)
+### void positionPin(uint8_t pin)
 `pin` the Arduino AI pin used for position sensor reading (e.g potentiometer)
 
 ```C++
@@ -477,7 +477,7 @@ void setup() {
 ```
 
 
-### int getPosition()
+### int16_t getPosition()
 Return the current position of the motor in terms of bits (0 - 1023)
 
 ```C++
@@ -488,7 +488,7 @@ void loop() {
 
 ## Limits
 
-### void setPositionLimits(int lowerLimit, int upperLimit)
+### void setPositionLimits(int16_t lowerLimit, int16_t upperLimit)
 Sets the boundaries of motor motion.
 
 Can change in run-time.
@@ -511,7 +511,7 @@ motor.setPositionLimits(400, 850);
 ### bool checkPositionLimit(bool direction)
 `direction` parameter accepts the direction literals `CW`, `CCW`, `FORWARD`, `BACKWARDS`, `UP`, `DOWN`, `LEFT` and `RIGHT`
 
-`true` if position value for `direction` is greater of equal to the corresponding value set by [`void setPositionLimits`](./Methods#void-setpositionlimitsint-lowerlimit-int-upperlimit)
+`true` if position value for `direction` is greater of equal to the corresponding value set by [`void setPositionLimits`](./Methods#void-setpositionlimitsint-lowerlimit-int16_t-upperlimit)
 
 `false` otherwise
 
@@ -544,9 +544,9 @@ Disable by commenting out the `DIGITAL_FUNCTIONS` definition in L298.h header fi
 ## Limits
 
 ### void update()
-Updates the position variable returned by [`getPosition()`](./Methods#int-getposition) method
+Updates the position variable returned by [`getPosition()`](./Methods#int16_t-getposition) method
 
-Restricts motion according the limits set by [`void setPositionLimits(int lowerLimit, int upperLimit)`](./Methods#void-setpositionlimitsint-lowerlimit-int-upperlimit) method
+Restricts motion according the limits set by [`void setPositionLimits(int16_t lowerLimit, int16_t upperLimit)`](./Methods#void-setpositionlimitsint-lowerlimit-int16_t-upperlimit) method
 
 **Note: `update()` method should run periodically in the `void loop()` if ANALOG functions are enabled. Make sure your code is non blocking for smooth operation. It can be called multiple times in a loop if needed**
 
@@ -557,7 +557,7 @@ void loop() {
 ```
 
 
-### void setLimitPins(unsigned char limitCWpin, unsigned char limitCCWpin)
+### void setLimitPins(uint8_t limitCWpin, uint8_t limitCCWpin)
 `limitCWpin` corresponds to Arduino pin used for the absolute `CW`, `BACKWARDS`, `DOWN` or `LEFT` limit
 
 `limitCCWpin` corresponds to Arduino pin used for the absolute `CCW`, `FORWARD`, `UP` or `RIGHT` limit
@@ -568,8 +568,8 @@ void Setup() {
 }
 ```
 
-### void limitsConfiguration(unsigned char pullup)
-Configures the pins selected by `setLimitPins(unsigned char limitCWpin, unsigned char limitCCWpin)` method.
+### void limitsConfiguration(uint8_t pullup)
+Configures the pins selected by `setLimitPins(uint8_t limitCWpin, uint8_t limitCCWpin)` method.
 
 `pullup` parameter can be either literal `NO_PULLUP`, `EXTERNAL_PULLUP` or `INTERNAL_PULLUP`
 
