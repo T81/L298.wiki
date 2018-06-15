@@ -5,7 +5,7 @@ Contents
   - [`void begin(unsigned char enable, unsigned char inputA, unsigned char inputB)`](./Methods#void-beginunsigned-char-enable-unsigned-char-inputa-unsigned-char-inputb)
 - **[Basic](./Methods#basic)**
   - [`void brake(bool state)`](./Methods#void-brakebool-state)
-  - [`void brakePressure(unsigned char)`](./Methods#void-brakepressureunsigned-char-pressure)
+  - [`void brakePressure(unsigned char pressure)`](./Methods#void-brakepressureunsigned-char-pressure)
   - [`bool isBrakeOn()`](./Methods#bool-isbrakeon)
   - [`void coast()`](./Methods#void-coast)
   - [`bool isCoasting()`](./Methods#bool-isrunning)
