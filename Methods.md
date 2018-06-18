@@ -34,9 +34,9 @@ Contents
   - **[Analog](./wiki/Methods#analog)**
     - [`void update()`](./Methods#void-update-2)
     - [`void positionPin(uint8_t pin)`](./Methods#void-positionpinunsigned-char-pin)
-    - [`int16_t getPosition()`](./Methods#int16_t-getposition)
+    - [`int getPosition()`](./Methods#int-getposition)
     - [Limits](./Methods#limits)
-      - [`void setPositionLimits(int16_t lowerLimit, int16_t upperLimit)`](./Methods#void-setpositionlimitsint-lowerlimit-int16_t-upperlimit)
+      - [`void setPositionLimits(int lowerLimit, int upperLimit)`](./Methods#void-setpositionlimitsint-lowerlimit-int-upperlimit)
       - [`bool checkPositionLimit(bool direction)`](./Methods#bool-checkpositionlimitbool-direction)
       - [`void analogLimits(bool enable)`](./Methods#void-analoglimitsbool-enable)
   - **[Digital](./Methods#digital)**
@@ -71,7 +71,7 @@ or
 ```C++
 // declaring an array of instances
 
-const int16_t numberOfMotors = 3;
+const int numberOfMotors = 3;
 
 L298 motor[numberOfMotors] = {
     L298(),
@@ -101,7 +101,7 @@ or if an array of instances has been previously declared
 
 ```C++
 void setup() {
-    for (int16_t thisMotor = 0; thisMotor < numberOfMotors; thisMotor++) {
+    for (int thisMotor = 0; thisMotor < numberOfMotors; thisMotor++) {
        motor[thisMotor].begin();
     }
 }
@@ -477,7 +477,7 @@ void setup() {
 ```
 
 
-### int16_t getPosition()
+### int getPosition()
 Return the current position of the motor in terms of bits (0 - 1023)
 
 ```C++
@@ -488,7 +488,7 @@ void loop() {
 
 ## Limits
 
-### void setPositionLimits(int16_t lowerLimit, int16_t upperLimit)
+### void setPositionLimits(int lowerLimit, int upperLimit)
 Sets the boundaries of motor motion.
 
 Can change in run-time.
@@ -511,7 +511,7 @@ motor.setPositionLimits(400, 850);
 ### bool checkPositionLimit(bool direction)
 `direction` parameter accepts the direction literals `CW`, `CCW`, `FORWARD`, `BACKWARDS`, `UP`, `DOWN`, `LEFT` and `RIGHT`
 
-`true` if position value for `direction` is greater of equal to the corresponding value set by [`void setPositionLimits`](./Methods#void-setpositionlimitsint-lowerlimit-int16_t-upperlimit)
+`true` if position value for `direction` is greater of equal to the corresponding value set by [`void setPositionLimits`](./Methods#void-setpositionlimitsint-lowerlimit-int-upperlimit)
 
 `false` otherwise
 
@@ -544,9 +544,9 @@ Disable by commenting out the `DIGITAL_FUNCTIONS` definition in `L298_Config.h` 
 ## Limits
 
 ### void update()
-Updates the position variable returned by [`getPosition()`](./Methods#int16_t-getposition) method
+Updates the position variable returned by [`getPosition()`](./Methods#int-getposition) method
 
-Restricts motion according the limits set by [`void setPositionLimits(int16_t lowerLimit, int16_t upperLimit)`](./Methods#void-setpositionlimitsint-lowerlimit-int16_t-upperlimit) method
+Restricts motion according the limits set by [`void setPositionLimits(int lowerLimit, int upperLimit)`](./Methods#void-setpositionlimitsint-lowerlimit-int-upperlimit) method
 
 **Note: `update()` method should run periodically in the `void loop()` if ANALOG functions are enabled. Make sure your code is non blocking for smooth operation. It can be called multiple times in a loop if needed**
 
