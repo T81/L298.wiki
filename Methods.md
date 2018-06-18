@@ -1,8 +1,9 @@
 Contents
 ========
-- **[General](./Methods#general)**
+* **[General](./Methods#general)**
   - [`void L298()`](./Methods#void-l298)
   - [`void begin(uint8_t enable, uint8_t inputA, uint8_t inputB)`](./Methods#void-beginunsigned-char-enable-unsigned-char-inputa-unsigned-char-inputb)
+
 - **[Basic](./Methods#basic)**
   - [`void brake(bool state)`](./Methods#void-brakebool-state)
   - [`void brakePressure(uint8_t pressure)`](./Methods#void-brakepressureunsigned-char-pressure)
@@ -15,13 +16,15 @@ Contents
   - [`void setSpeed(uint8_t speed)`](./Methods#void-setspeedunsigned-char-speed)
   - [`uint8_t getSpeed()`](./Methods#unsigned-char-getspeed)
   - [`bool isRunning()`](./Methods#bool-isrunning)
-- **[Acceleration](./Methods#acceleration)**
+
+* **[Acceleration](./Methods#acceleration)**
   - [`void update()`](./Methods#void-update)
   - [`void setAccelerationTime(uint16_t milliSeconds)`](./Methods#void-setaccelerationtimeunsigned-long-milliseconds)
   - [`void setSpeed(uint8_t speed)`](./Methods#void-setspeedunsigned-char-speed-1)
   - [`bool isAccelerating()`](./Methods#bool-isaccelerating)
   - [`bool isDecelerating()`](./Methods#bool-isdecelerating)
   - ~~[`bool isBraking()`](./Methods#bool-isbraking)~~
+
 - **[Current](./Methods#current)**
   - [`void update()`](./Methods#void-update-1)
   - [`void configCurrentSense(uint8_t currentPin, double supplyVoltageMax, double senseResistor)`](./Methods#void-configcurrentsenseunsigned-char-currentpin-double-supplyvoltagemax-double-senseresistor)
@@ -30,7 +33,8 @@ Contents
   - [`bool checkOvercurrent()`](./Methods#bool-checkovercurrent)
   - [`double maxcurrent()`](./Methods#double-maxcurrent)
   - [`void resetCurrent()`](./Methods#void-resetcurrent)
-- **[Position](./Methods#position)**
+
+* **[Position](./Methods#position)**
   - **[Analog](./wiki/Methods#analog)**
     - [`void update()`](./Methods#void-update-2)
     - [`void positionPin(uint8_t pin)`](./Methods#void-positionpinunsigned-char-pin)
