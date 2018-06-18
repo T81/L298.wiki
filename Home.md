@@ -1,4 +1,5 @@
 Defining the direction of motor rotation
+========================================
 
 In accordance with DIN EN 60034-8, the direction of rotation of a motor is defined as follows:
 * The direction of rotation is the direction viewed from the drive end.
