@@ -283,7 +283,7 @@ void loop() {
 ================
 **Enabled by default.**
 
-Disable by commenting out the `ACCELERATION_FUNCTIONS` definition in **L298.h** header file
+Disable by commenting out the `ACCELERATION_FUNCTIONS` definition in `L298_Config.h` header file
 
 ```C++
 // comment out the following line to disable "ACCELERATION" functions
@@ -460,7 +460,7 @@ void loop() {
 
 **Enabled by default.**
 
-Disable by commenting out the definition in L298.h header file.
+Disable by commenting out the definition in `L298_Config.h` header file.
 
 ```C++
 // comment out the following line to disable ANALOG functions
@@ -533,7 +533,7 @@ void loop() {
 ```
 
 ## Digital
-Disable by commenting out the `DIGITAL_FUNCTIONS` definition in L298.h header file.
+Disable by commenting out the `DIGITAL_FUNCTIONS` definition in `L298_Config.h` header file.
 
 ```C++
 // comment out the following line to disable DIGITAL functions
