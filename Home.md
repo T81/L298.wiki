@@ -1,3 +1,4 @@
+![Clockwise rotation](https://cache.industry.siemens.com/dl/files/536/60605536/img_55322/v1/rechtslauf_76.jpg)
 ## Description
 **L298** is an easy to use Arduino library for driving motors using the **L298 Dual Full-Bridge Driver**.
 
