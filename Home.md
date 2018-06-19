@@ -1,4 +1,4 @@
-## Description
+# L298 Dual Full-Bridge Driver library for Arduino
 **L298** is an easy to use Arduino library for driving motors using the **L298 Dual Full-Bridge Driver**.
 
 It can be used with any **L298N**, **L298HN** or **L298P** IC.
@@ -7,12 +7,6 @@ The main features of this library includes non blocking code, code stripping on 
 
 This library has been creating having the user's comfort in mind...
 
-
-# L298 Dual Full-Bridge Driver library for Arduino
-
-### Yet another L298 Dual H-Bridge driver library for arduino (with advanced functionality though!)
-Eventhough there are a lot of libraries/code out there dealing with this IC,
-the lack of some basic or even advanced functionalities lead to the development of this one.
 
 ### Features
 - [x] Non blocking code
