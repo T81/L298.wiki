@@ -78,4 +78,4 @@ The user has the ability to strip out not needed code by editing the `L298.h` he
 ### Unittests
 
 ### Contributing
-Feel free to fork this repository, mess around and make pull requests.
+Feel free to fork this repository, make changes and create pull requests.
