@@ -16,26 +16,26 @@ This library has been creating having the user's comfort in mind...
 
 * **Basic**
   - [x] Adjustable speed
-  - [x] Coasting
-  - [x] Braking
+  - [x] Coasting (Free Running Motor Stop)
+  - [x] Brake (Fast motor stop)
   - [ ] Motor status indicators
     - [x] Running
     - [x] Direction
     - [x] Accelerating
     - [x] Decelerating
     - [ ] Braking
-    - [x] Coasting (Free Running Motor Stop)
-    - [x] Brake On (Fast motor stop)
-    - [x] CW limit triggered
-    - [x] CCW limit triggered
+    - [x] Coasting
+    - [x] Brake On
+    - [x] Digital Limits
+    - [x] Analog limits
     - [x] Over-current
-    - [ ] Configuration error
 
-* **Advanced / Optional**
+- **Advanced**
   - [x] Acceleration
   - [x] Deceleration
+  - [x] Current measurements
   - [x] Position feedback
-  - [x] Limits setup
+  - [x] Limits
     - [x] Collision detection (digital)
     - [x] Motor position boundaries (analog)
     - [x] Maximum current
