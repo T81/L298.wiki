@@ -10,7 +10,7 @@ This library has been creating having the user's comfort in mind...
 
 ### Features
 - [x] Non blocking code
-- [x] [Unittested](https://github.com/T81/L298/new/master?readme=1#unittests)
+- [x] [Unit-tested](https://github.com/T81/L298/new/master?readme=1#unittests)
 - [x] Adjustable code
 - [x] Optional Debug messages
 
@@ -18,16 +18,17 @@ This library has been creating having the user's comfort in mind...
   - [x] Adjustable speed
   - [x] Coasting
   - [x] Braking
-  - [ ] Motor status flags
+  - [ ] Motor status indicators
     - [x] Running
     - [x] Direction
     - [x] Accelerating
-    - [x] Braking
-    - [x] Coasting
-    - [x] Full stop brake on
+    - [x] Decelerating
+    - [ ] Braking
+    - [x] Coasting (Free Running Motor Stop)
+    - [x] Brake On (Fast motor stop)
     - [x] CW limit triggered
     - [x] CCW limit triggered
-    - [x] Overcurrent
+    - [x] Over-current
     - [ ] Configuration error
 
 * **Advanced / Optional**
@@ -36,8 +37,8 @@ This library has been creating having the user's comfort in mind...
   - [x] Position feedback
   - [x] Limits setup
     - [x] Collision detection (digital)
-    - [x] Motor position (analog)
-    - [x] Max current
+    - [x] Motor position boundaries (analog)
+    - [x] Maximum current
 
 
 
