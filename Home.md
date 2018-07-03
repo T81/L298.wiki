@@ -62,7 +62,7 @@ All time-dependent functions are written without using the delay() function
 Since having a ton of functionality available on your disposal sounds great,
 on the contrary unecessary code adds up to limited resources.
 
-The user has the ability to strip out not needed code by editing the `L298.h` header file.
+The user has the ability to strip out not needed code by editing the `L298_config.h` header file.
 ```
 // comment out the following line to disable "ACCELERATION" functions
 #define ACCELERATION_FUNCTIONS
